@@ -1,0 +1,49 @@
+--- a/src/panfrost/lib/kmod/kbase_kmod.c
++++ b/src/panfrost/lib/kmod/kbase_kmod.c
+@@ -2500,6 +2500,11 @@
+    _IOW(KBASE_IOCTL_TYPE, 43, struct kbase_ioctl_cs_queue_group_term)
+ #define KBASE_IOCTL_CS_TILER_HEAP_INIT                                                            \
+    _IOWR(KBASE_IOCTL_TYPE, 48, union kbase_ioctl_cs_tiler_heap_init)
++/* UAPI 1.5 (the r32p1 DDK) has no buf_desc_va field in the input: its union is 16 bytes and the
++ * ioctl command encodes that size, so the 24-byte command above gets ENOTTY. The first 16 input
++ * bytes and both output fields are laid out identically, so the same request buffer works. */
++#define KBASE_IOCTL_CS_TILER_HEAP_INIT_16                                                         \
++   _IOC(_IOC_READ | _IOC_WRITE, KBASE_IOCTL_TYPE, 48, 16)
+ #define KBASE_IOCTL_CS_TILER_HEAP_TERM                                                            \
+    _IOW(KBASE_IOCTL_TYPE, 49, struct kbase_ioctl_cs_tiler_heap_term)
+ #define KBASE_IOCTL_CS_GET_GLB_IFACE                                                              \
+@@ -2507,12 +2512,13 @@
+ #define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE                                                         \
+    _IOWR(KBASE_IOCTL_TYPE, 58, union kbase_ioctl_cs_queue_group_create)
+ /* Older kbase takes a prefix of the same struct: UAPI 1.9 to 1.20 the first 40 bytes (no padding
+- * array; a reserved word, later dvs_buf, at 32), UAPI 1.6 to 1.8 the first 32 at number 42. The
++ * array; a reserved word, later dvs_buf, at 32), UAPI 1.5 to 1.8 the first 32 at number 42. The
+  * kernel dispatches on the size in the command, so a layout it does not know is ENOTTY. */
+ #define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE_40                                                      \
+    _IOC(_IOC_READ | _IOC_WRITE, KBASE_IOCTL_TYPE, 58, 40)
+-#define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE_1_6                                                     \
++#define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE_1_5                                                     \
+    _IOC(_IOC_READ | _IOC_WRITE, KBASE_IOCTL_TYPE, 42, 32)
++#define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE_1_6 KBASE_IOCTL_CS_QUEUE_GROUP_CREATE_1_5
+ 
+ /* BASE_CSF_NOTIFICATION_*: what a read() of the context's fd returns, 64 bytes each. */
+ #define KBASE_CSF_NOTIFICATION_SIZE              64
+@@ -3101,7 +3107,17 @@
+          .target_in_flight = target_in_flight,
+       },
+    };
+-   if (pan_kmod_ioctl(dev->fd, KBASE_IOCTL_CS_TILER_HEAP_INIT, &req)) {
++   int ret = pan_kmod_ioctl(dev->fd, KBASE_IOCTL_CS_TILER_HEAP_INIT, &req);
++   if (ret && errno == ENOTTY) {
++      /* Older CSF kbase (UAPI 1.5 and earlier, e.g. r32p1): 16-byte request at the same number. */
++      memset(&req, 0, sizeof(req));
++      req.in.chunk_size = chunk_size;
++      req.in.initial_chunks = initial_chunks;
++      req.in.max_chunks = max_chunks;
++      req.in.target_in_flight = target_in_flight;
++      ret = pan_kmod_ioctl(dev->fd, KBASE_IOCTL_CS_TILER_HEAP_INIT_16, &req);
++   }
++   if (ret) {
+       mesa_loge("kbase: CS_TILER_HEAP_INIT failed (err=%d)", errno);
+       return false;
+    }

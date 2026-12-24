@@ -1,0 +1,21 @@
+# working scratch space used while developing (NDK, git clones, extracts)
+build/
+toolchain/
+*.zip.sha256
+*.log
+*.tmp
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# python
+__pycache__/
+*.pyc
+
+# adb captures that are not meant to be published
+captures/

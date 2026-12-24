@@ -1,0 +1,52 @@
+# scripts/ — 部署、回滚、构建
+
+分两类：**PC 上跑的**（Windows PowerShell / bash）和**设备上跑的**（root shell）。
+
+## PC 侧
+
+| 文件 | 用途 |
+|---|---|
+| `configure.ps1` | 一键部署：找 adb → 校验 root → 装 KernelSU 模块 → **立即激活（免重启）** → 打印状态 → 重启 iDroid |
+| `一键部署.bat` | 双击入口，调用 `configure.ps1`（已带 `ExecutionPolicy Bypass`） |
+| `pack_deployer.py` | 把上面两个 + 模块 zip + 说明打包成 `dist/PanVK_G610_一键部署包.zip` |
+| `build-tools.sh` | 用 NDK 交叉编译 `src/*.c` → `tools/` |
+| `一键部署说明.md` | 部署包里给最终用户看的说明 |
+
+用法：
+
+```bat
+一键部署.bat
+一键部署.bat -Serial <YOUR_SERIAL>
+set ADB=F:\path\to\adb.exe && 一键部署.bat
+```
+
+`configure.ps1` 做了几件容易被忽略的事：
+
+* adb 可能在 PATH 里叫别的名字 → 先看 `$env:ADB`，再 `Get-Command adb -CommandType Application`
+  （**注意不能定义同名函数**，否则会遮蔽 adb），最后才回落到常见安装路径；
+* adb 往 stderr 写进度，`ErrorActionPreference=Stop` 会让脚本炸掉 → 调用处局部放宽；
+* KernelSU 的 `ksud module install` 只把模块放进 `modules_update`，重启才生效 →
+  脚本自己完成"移动到 modules/ + 跑一次 service.sh"的激活动作。
+
+## 设备侧（`su -c '...'`）
+
+| 文件 | 用途 |
+|---|---|
+| `install_working_driver.sh` | 把指定 `.so` 装进 iDroid（自动定位 `nativeLibraryDir`、备份原驱动、设 `PANVK`）；`--rollback` 还原 |
+| `rollback_idroid_driver.sh` | `install_working_driver.sh --rollback` 的快捷方式 |
+| `verify.sh` | 自检：`vkprobe` + `vkclear`，输出 `VERIFY OK` / `VERIFY FAILED` |
+
+典型用法：
+
+```sh
+adb push scripts/install_working_driver.sh /data/local/tmp/
+adb shell su -c 'sh /data/local/tmp/install_working_driver.sh /data/local/tmp/new.so'
+adb shell su -c 'sh /data/local/tmp/verify.sh'
+adb shell su -c 'sh /data/local/tmp/install_working_driver.sh --rollback'
+```
+
+> 平时推荐用 KernelSU 模块（`module/`），它会**每次开机自动维护**这些状态。
+> 这里的脚本更适合临时试验或救砖。
+
+所有设备侧脚本都自己解析 iDroid 的安装路径，不硬编码 `/data/app/~~xxx==/`，因此
+app 升级、多用户、不同机型的路径变化都不影响。

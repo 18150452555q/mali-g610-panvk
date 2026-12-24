@@ -1,0 +1,424 @@
+﻿W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+D/MIUIInput( 1604): [MotionEvent] publisher action=0x0, 290667, channel '37190ab dev.idroid.panel/dev.idroid.panel.MainActivity (server)'
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+D/MIUIInput( 1604): [MotionEvent] publisher action=0x1, 290769, channel '37190ab dev.idroid.panel/dev.idroid.panel.MainActivity (server)'
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+I/MESA    (14069): kbase: CSF driver, uAPI version 1.5, page_size=4096
+I/MESA    (14069): kbase: coherency mode 31 (none), shaderDeviceClock off (strict, PANVK_KBASE_STRICT_DEVICE_CLOCK=0 = 114), coherent pools off (PANVK_KBASE_COHERENT_POOLS=1 enables)
+I/MESA    (14069): kbase: timestamp calibration: CSF, keeping cntfrq 13000000 Hz (PANVK_KBASE_TS_CALIBRATE=1 = measure)
+I/MESA    (14069): kbase: GPU not IO-coherent: HOST_COHERENT dma-heap BOs from /dev/dma_heap/system-uncached (PANVK_KBASE_UNCACHED_HEAP=0 = 115)
+I/MESA    (14069): panvk: gpu_id 0xa8670000 variant 0 arch v10 model Mali-G610 texture_features 0xc1fe039e 0 0 0
+I/MESA    (14069): panvk: BC emulation on, lowmem (native compressed mask 0xc1fe039e)
+W/MESA    (14069): No gralloc hwmodule detected (video buffers won't be supported)
+I/MESA    (14069): Using fallback gralloc implementation
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+I/MESA    (14069): kbase: CSF driver, uAPI version 1.5, page_size=4096
+I/MESA    (14069): kbase: coherency mode 31 (none), shaderDeviceClock off (strict, PANVK_KBASE_STRICT_DEVICE_CLOCK=0 = 114), coherent pools off (PANVK_KBASE_COHERENT_POOLS=1 enables)
+I/MESA    (14069): kbase: timestamp calibration: CSF, keeping cntfrq 13000000 Hz (PANVK_KBASE_TS_CALIBRATE=1 = measure)
+I/MESA    (14069): kbase: GPU not IO-coherent: HOST_COHERENT dma-heap BOs from /dev/dma_heap/system-uncached (PANVK_KBASE_UNCACHED_HEAP=0 = 115)
+I/MESA    (14069): kbase: mem_alloc via ALLOC
+I/MESA    (14069): kbase: queue_group_create layout=32 bytes, 1 CS, csi_handlers 0x0
+I/MESA    (14069): kbase: tiler heaps 4 initial / 400 max chunks of 1024 KiB
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+I/MESA    (14069): kbase: tiler_heap_init layout=16 bytes
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+I/BufferQueueProducer(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151](this:0xb4000071294ea8a8,id:-1,api:0,p:-1,c:960) queueBuffer: fps=10.69 dur=1029.00 max=302.86 min=6.95
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/FramePolicy( 9105): type=1400 audit(0.0:79243): avc: denied { ioctl } for path="/proc/perfmgr/perf_ioctl" dev="proc" ino=4026535433 ioctlcmd=0x6716 scontext=u:r:untrusted_app:s0:c25,c257,c512,c768 tcontext=u:object_r:proc_perfmgr:s0 tclass=file permissive=0 app=dev.idroid.panel
+I/MESA    (14113): kbase: CSF driver, uAPI version 1.5, page_size=4096
+I/MESA    (14113): kbase: coherency mode 31 (none), shaderDeviceClock off (strict, PANVK_KBASE_STRICT_DEVICE_CLOCK=0 = 114), coherent pools off (PANVK_KBASE_COHERENT_POOLS=1 enables)
+I/MESA    (14113): kbase: timestamp calibration: CSF, keeping cntfrq 13000000 Hz (PANVK_KBASE_TS_CALIBRATE=1 = measure)
+I/MESA    (14113): kbase: GPU not IO-coherent: HOST_COHERENT dma-heap BOs from /dev/dma_heap/system-uncached (PANVK_KBASE_UNCACHED_HEAP=0 = 115)
+I/MESA    (14113): panvk: gpu_id 0xa8670000 variant 0 arch v10 model Mali-G610 texture_features 0xc1fe039e 0 0 0
+I/MESA    (14113): panvk: BC emulation on, lowmem (native compressed mask 0xc1fe039e)
+W/MESA    (14113): No gralloc hwmodule detected (video buffers won't be supported)
+I/MESA    (14113): Using fallback gralloc implementation
+I/MESA    (14113): kbase: CSF driver, uAPI version 1.5, page_size=4096
+I/MESA    (14113): kbase: coherency mode 31 (none), shaderDeviceClock off (strict, PANVK_KBASE_STRICT_DEVICE_CLOCK=0 = 114), coherent pools off (PANVK_KBASE_COHERENT_POOLS=1 enables)
+I/MESA    (14113): kbase: timestamp calibration: CSF, keeping cntfrq 13000000 Hz (PANVK_KBASE_TS_CALIBRATE=1 = measure)
+I/MESA    (14113): kbase: GPU not IO-coherent: HOST_COHERENT dma-heap BOs from /dev/dma_heap/system-uncached (PANVK_KBASE_UNCACHED_HEAP=0 = 115)
+I/MESA    (14113): kbase: mem_alloc via ALLOC
+I/MESA    (14113): kbase: queue_group_create layout=32 bytes, 1 CS, csi_handlers 0x0
+D/PerfShielderService( 1604): dev.idroid.panel|dev.idroid.panel/dev.idroid.panel.MainActivity|119|290603495324|119|3|1
+W/MiuiPerfServiceClient( 3506): interceptAndQueuing:9105|dev.idroid.panel|119|119|290603495324|Slow handle traversal|1
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+I/MESA    (14113): kbase: tiler heaps 4 initial / 400 max chunks of 1024 KiB
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+I/MESA    (14113): kbase: tiler_heap_init layout=16 bytes
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+D/MIUIInput( 1604): [MotionEvent] publisher action=0x0, 291683, channel '37190ab dev.idroid.panel/dev.idroid.panel.MainActivity (server)'
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+D/MIUIInput( 1604): [MotionEvent] publisher action=0x1, 291826, channel '37190ab dev.idroid.panel/dev.idroid.panel.MainActivity (server)'
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+E/CompositionEngine(  960): [Background for SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity]#152] Invalid device requested composition type change: Client (1) --> Client (1)
+E/CompositionEngine(  960): [SurfaceView[dev.idroid.panel/dev.idroid.panel.MainActivity](BLAST)#151] Invalid device requested composition type change: Client (1) --> Client (1)
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    (14139): kbase: MEM_EXEC_INIT failed (err=1); executable BOs will be SAME_VA
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    (14139): Gralloc doesn't support lock_ycbcr (video buffers won't be supported)
+I/MESA    (14139): Using fallback gralloc implementation
+I/MESA    (14139): Using IMapper API through libui (mapper version enum 2)
+W/MESA    (14139): kbase: MEM_EXEC_INIT failed (err=1); executable BOs will be SAME_VA
+E/MESA    (14139): kbase: queue group 0: queue fault (type 1), status 0x00000049 (exception 0x49), sideband 0x00000074bb66b1c0, queue 0
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed
+W/MESA    ( 9177): [P0A-V19-FULLPLANE] complete metadata unavailable rc=-95; refusing guessed layout
+E/MESA    ( 9177): u_gralloc_get_buffer_basic_info failed

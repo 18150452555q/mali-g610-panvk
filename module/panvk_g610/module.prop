@@ -1,0 +1,6 @@
+id=panvk_g610
+name=PanVK kbase (Mali-G610 / r32p1 UAPI 1.5)
+version=v1.0-2026-12-25
+versionCode=1
+author=lead@DSH
+description=把 iDroid 自带的 libvulkan_panfrost.so 换成可用的 Mesa panvk-kbase 构建（Mesa 26.3.0-devel git-795ca7ff3e，已实测 kbase UAPI 1.5 / 16 字节 tiler heap init），并把 iDroid 的 GPU 驱动模式设为 PANVK。开机自动应用，app 升级后自动重装；卸载时还原原驱动与 AUTO 设置。

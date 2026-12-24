@@ -1,0 +1,201 @@
+# PanVK on Mali-G610 (MT6895 / Dimensity 8100) — kbase, UAPI 1.5
+
+Getting Mesa's **PanVK** Vulkan driver to actually run on a MediaTek Dimensity 8100
+(Redmi Note 11T Pro+, `xagapro`) — ARM Mali-G610 MC6 behind the vendor **kbase** node
+(`/dev/mali0`), kernel `5.10.168-android12-9`, kbase **UAPI 1.5** (Mali r32p1 DDK, CSF 1.1.0).
+
+This repo contains the working KernelSU module, the diagnosis tools, the failure analysis,
+and the raw evidence — everything needed to reproduce or continue the work.
+
+> 中文说明见下方「中文」一节。KernelSU 模块与一键部署脚本在 [`dist/`](dist/)。
+
+---
+
+## What this is
+
+The iDroid app (`dev.idroid.panel`) ships a PanVK build (**Mesa 27.0.0-devel, git `f43437501d`**)
+that **cannot create a Vulkan device** on this GPU: it fails with two independent problems.
+After fixing both, PanVK renders correctly. This repo pins down exactly what was wrong and
+ships a driver that works.
+
+| stage | result |
+|---|---|
+| iDroid stock PanVK (`f4343750`) | `vkCreateDevice` → `VK_ERROR_INITIALIZATION_FAILED`, app logs `no graphics device (status 5)` |
+| + 16-byte `CS_TILER_HEAP_INIT` fix | still fails: hardware reports `CS_FATAL ... 0x49 (FATAL_CS_INVALID_INSTRUCTION)` |
+| **Mesa 26.3.0-devel (`panvk-kbase` branch)** | `vkCreateDevice` → `VK_SUCCESS`; GPU clear + read-back **4096/4096 pixels correct** |
+
+`vkCreateDevice` succeeding is one thing; actually rendering is another, so the self-test in this
+repo does a real GPU round-trip (clear an image on the GPU, copy it back, verify every pixel)
+and needs no shader compiler.
+
+## Two problems, both confirmed on hardware
+
+### 1. `CS_TILER_HEAP_INIT` size — 24 bytes vs 16 bytes
+
+kbase dispatches ioctls on the size encoded in the ioctl command, so the number and the struct
+size must both match. UAPI 1.6+ added `buf_desc_va` (24-byte union); **UAPI 1.5 has a 16-byte
+union**. The fork sends 24 bytes → `ENOTTY`.
+
+Measured on the device (`tools/probe`, see [`evidence/logs/ioctl-probe.txt`](evidence/logs/ioctl-probe.txt)):
+
+```
+TILER_HEAP_INIT 24 bytes  cmd=0xc0188030  ret=-1 errno=25 (ENOTTY)
+TILER_HEAP_INIT 16 bytes  cmd=0xc0108030  ret= 0   heap_va=0x7f00000000 first_chunk=0x7f00002000
+TILER_HEAP_INIT 32/40/8   ENOTTY
+CS_QUEUE_GROUP_CREATE 112 / 40  ENOTTY      32 bytes @ nr 42  ret= 0
+```
+
+Kernel agrees: `mali 13000000.mali: Unknown ioctl 0xc0188030 nr:48`.
+
+Vendor header confirms the layout — [`evidence/vendor-headers/csf_ioctl.h`](evidence/vendor-headers/csf_ioctl.h):
+
+```c
+union kbase_ioctl_cs_tiler_heap_init {   /* 16 bytes, no buf_desc_va */
+    struct { __u32 chunk_size, initial_chunks, max_chunks;
+             __u16 target_in_flight; __u8 group_id, padding; } in;
+    struct { __u64 gpu_heap_va, first_chunk_va; } out;
+};
+#define KBASE_IOCTL_CS_QUEUE_GROUP_CREATE  _IOWR(0x80, 42, 以上 union)   /* 32 bytes */
+```
+
+Fix for source builds: [`patches/0001-kbase-add-r32p1-UAPI-1.5-CSF-compat.patch`](patches/0001-kbase-add-r32p1-UAPI-1.5-CSF-compat.patch)
+(24 B → fall back to 16 B on `ENOTTY`). For a prebuilt binary, [`src/patch_driver.py`](src/patch_driver.py)
+does the same with one instruction (`movk w1,#0xc018` → `#0xc010`, file offset `0x105A89C`).
+
+### 2. CS instruction stream vs CSF 1.1.0 firmware
+
+With problem 1 fixed, `vkCreateDevice` gets further and then the **firmware** rejects the command
+stream that `init_subqueue()` submits:
+
+```
+dmesg: mali 13000000.mali: Ctx ... Group 0 CSG 4 CSI: 0
+       CS_FATAL.EXCEPTION_TYPE: 0x49 (FATAL_CS_INVALID_INSTRUCTION)
+logcat: kbase: queue group 0: queue fault (type 1), status 0x00000049
+        panvk_vX_gpu_queue.c:588: Failed to initialize subqueue 0
+```
+
+The common cause (a collapsed register space) was ruled out — the CS interface is healthy:
+`cs_reg_count 96`, `scoreboard_slot_count 8`, `csg_slot_count 8`, `glb_version 0x01010000`
+(CSF 1.1.0), see [`evidence/logs/cs-get-glb-iface.txt`](evidence/logs/cs-get-glb-iface.txt).
+So this is a driver/firmware generation mismatch, not a constant that can be patched.
+
+**Mesa 26.3.0-devel** (`panvk-kbase` branch) handles both natively — its own log says
+`tiler_heap_init layout=16 bytes` and `queue_group_create layout=32 bytes`.
+
+## Install
+
+### A. KernelSU module (recommended)
+
+Take `dist/panvk_g610_kernelsu_module.zip`, then in **KernelSU → Modules → install from file**,
+pick the zip, and **reboot**.
+
+What it does:
+
+| when | action |
+|---|---|
+| every boot | if iDroid's `libvulkan_panfrost.so` is not this module's build, replace it; force `gpu_driver_mode=PANVK` |
+| first run | backs up iDroid's own driver to `/data/adb/panvk_g610/`, writes a rescue script `restore.sh` |
+| uninstall | restores iDroid's driver and `AUTO` (KernelSU runs this at the **next boot**) |
+
+So an iDroid update that overwrites the driver is healed automatically at the next boot
+(verified by simulating it). The driver file lives in the app's `nativeLibraryDir`
+(`extractNativeLibs=true`), not in `/vendor`, because that is where iDroid's libadrenotools
+path loads it from.
+
+### B. One-click over USB (no reboot)
+
+Unzip `dist/PanVK_G610_一键部署包.zip` and double-click **`一键部署.bat`** (Windows).
+It finds adb, checks root, installs the module, **activates it immediately**, prints status and
+restarts iDroid. Optional: `set ADB=<path to adb.exe>`, `-Serial <serial>`.
+
+### Verify
+
+```sh
+adb shell su -c '/data/adb/modules/panvk_g610/bin/panvkctl test'
+```
+
+Expect:
+
+```
+pixels matching the cleared colour: 4096 / 4096
+RESULT: GPU round-trip OK -- the driver renders.
+```
+
+### Roll back
+
+1. KernelSU → Modules → uninstall `panvk_g610` → **reboot**, or
+2. `adb shell su -c 'sh /data/adb/panvk_g610/restore.sh'` (works even if the module dir is gone), or
+3. reinstall iDroid (`adb install -r`) — the APK's libs overwrite it.
+
+Original driver backup: `/data/adb/panvk_g610/orig-libvulkan_panfrost.so`
+(18,916,832 bytes, sha256 `41e87601…` = iDroid's stock Mesa 27.0.0-devel `f43437501d`).
+
+## Repository layout
+
+```
+README.md                     this file
+docs/                         analysis, reproduction, and the original handoff notes
+patches/                      the r32p1 UAPI-1.5 source patch + how to apply it
+module/panvk_g610/            KernelSU module source (shell, no binaries committed)
+module/build_module.py        packs the module tree into the installable zip
+src/                          C probes and the binary patch tool
+scripts/                      build helpers, one-click deployer, device-side install/rollback/verify
+dist/                         ready-to-use artifacts (module zip, deployer zip, patched driver)
+evidence/                     vendor UAPI headers and captured logs (the raw findings)
+```
+
+Rebuilding the probes and the module: see [`docs/03-复现与验证.md`](docs/03-复现与验证.md).
+
+## Caveats
+
+* The working driver is a **third-party prebuilt** binary from
+  [`zenithblue-oss/panvk-kbase-android`](https://github.com/zenithblue-oss/panvk-kbase-android)
+  (Mesa, MIT). We verified it on this exact device but did not compile it. Building from source
+  is documented (`pc_build_and_package.sh` from the original handoff, or the chroot route in the docs).
+* Known noisy warnings, harmless for our self-test:
+  `u_gralloc_get_buffer_basic_info failed`, `[P0A-V19-FULLPLANE] mapper load failed`.
+  They affect **importing external buffers** (video / composer surfaces), not our own allocations.
+* `MEM_EXEC_INIT` returns `EPERM` on this kernel; executable BOs fall back to SAME_VA. Render
+  works anyway.
+* Not affiliated with ARM, MediaTek, Xiaomi, Mesa, iDroid or KernelSU. Tested on one unit;
+  other Mali-G610/G710/G715 + kbase UAPI 1.5 devices may behave differently.
+
+## Credits
+
+* Mesa / PanVK — Collabora, Arm, and the Mesa contributors.
+* [`JimVulkan/mali-panvk`](https://github.com/JimVulkan/mali-panvk) — the kbase-backed fork
+  the original task targeted (`f43437501d`).
+* [`zenithblue-oss/panvk-kbase-android`](https://github.com/zenithblue-oss/panvk-kbase-android) —
+  the Mesa 26.3.0-devel build that works on r32p1.
+* Vendor UAPI headers from OnePlusOSS `android_vendor_mediatek_kernel_modules_mt6895`
+  (branch `oneplus/mt6895_s_12.1_oneplus_ace_race`, Mali r32p1).
+* iDroid (`tiann/iDroid`) — the app the driver plugs into.
+
+## 中文
+
+这是在 **Redmi Note 11T Pro+（MT6895 / Mali-G610 MC6，kbase UAPI 1.5）** 上把 Mesa **PanVK**
+真正跑通的完整记录与成品。
+
+**结论**：iDroid 自带的 PanVK（Mesa 27.0.0-devel `f43437501d`）在这台机器上有两个问题 ——
+① `CS_TILER_HEAP_INIT` 发 24 字节请求，本机内核只认 **16 字节**（`ENOTTY`，已用设备上的
+探针逐字节证实）；② 修掉 ① 之后硬件报 `FATAL_CS_INVALID_INSTRUCTION`（CS 指令流与
+CSF 1.1.0 固件不匹配）。换成 **Mesa 26.3.0-devel（`panvk-kbase` 分支）** 两个问题都没有，
+`vkCreateDevice` 成功且 GPU 清屏回读 **4096/4096** 像素正确。
+
+**用法**：手机上装 `dist/panvk_g610_kernelsu_module.zip`（KernelSU → 模块 → 从文件安装 →
+重启）；或者连数据线解压 `dist/PanVK_G610_一键部署包.zip` 双击 `一键部署.bat`（免重启）。
+
+模块每次开机自动检查并修复被 app 升级覆盖的驱动；卸载时自动还原原驱动与 `AUTO` 设置。
+
+**自检**：
+
+```sh
+adb shell su -c '/data/adb/modules/panvk_g610/bin/panvkctl test'
+```
+
+看到 `RESULT: GPU round-trip OK -- the driver renders.` 即成功。
+
+## License
+
+Our own code (module, tools, scripts, docs): **MIT**, see [`LICENSE`](LICENSE).
+Bundled third-party components keep their own licenses — see [`THIRD_PARTY.md`](THIRD_PARTY.md).

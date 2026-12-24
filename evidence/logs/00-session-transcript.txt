@@ -1,0 +1,130 @@
+﻿########## 1. kbase UAPI probe (ioctl request sizes) ##########
+sizeof(struct th_s) = 24
+  CSF_VERSION_CHECK {1,21}   cmd=0xc0048034 ret= 0 errno= 0 Success       
+  -> context reports 1.5
+  SET_FLAGS                  cmd=0x40048001 ret= 0 errno= 0 Success       
+  mmap tracking page         0x7d4f1c2000 ok
+  MEM_JIT_INIT 1048576 pages cmd=0x4018800e ret= 0 errno= 0 Success       
+  MEM_EXEC_INIT              cmd=0x40088026 ret=-1 errno= 1 Operation not permitted
+  GET_GPUPROPS size query    cmd=0xc0108003 ret=-1 errno=25 Inappropriate ioctl for device
+
+-- tiler heap init, by encoded request size --
+  TILER_HEAP_INIT 24 bytes   cmd=0xc0188030 ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: kernel does not know a 24-byte request)
+  TILER_HEAP_INIT 16 bytes   cmd=0xc0108030 ret= 0 errno= 0 Success       
+  -> heap_va=0x7f00000000 first_chunk=0x7f00002000
+  TILER_HEAP_INIT 32 bytes   cmd=0xc0208030 ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: kernel does not know a 32-byte request)
+  TILER_HEAP_INIT 40 bytes   cmd=0xc0288030 ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: kernel does not know a 40-byte request)
+  TILER_HEAP_INIT 8 bytes    cmd=0xc0088030 ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: kernel does not know a 8-byte request)
+
+-- queue group create, by encoded request size --
+  CS_QUEUE_GROUP_CREATE 112  cmd=0xc070803a ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: size not known here)
+  CS_QUEUE_GROUP_CREATE 40   cmd=0xc028803a ret=-1 errno=25 Inappropriate ioctl for device
+     (ENOTTY: size not known here)
+  CS_QUEUE_GROUP_CREATE 32   cmd=0xc020802a ret= 0 errno= 0 Success       
+
+########## 2. CS_GET_GLB_IFACE (CS interface parameters) ##########
+UAPI 1.5
+sizeof(union glb_u) = 24
+
+CS_GET_GLB_IFACE:
+  glb_version      = 0x01010000
+  features         = 0x00000000
+  group_num        = 8
+  prfcnt_size      = 0x0000001b
+  total_stream_num = 64
+  instr_features   = 0x00000071
+
+  groups[0..3] raw (4 x u32 each):
+    g0: 00000000 00000008 00006540 00000000
+    g1: 00000000 00000008 00006540 00000000
+    g2: 00000000 00000008 00006540 00000000
+    g3: 00000000 00000008 00006540 00000000
+
+  streams[0..3] raw (4 x u32 each):
+    s0: 0007085f 00000000 0007085f 00000000
+    s1: 0007085f 00000000 0007085f 00000000
+    s2: 0007085f 00000000 0007085f 00000000
+    s3: 0007085f 00000000 0007085f 00000000
+
+  -> as PanVK decodes it:
+     cs_reg_count          = 96   ((features & 0xff) + 1)
+     scoreboard_slot_count = 8   ((features >> 8) & 0xff)
+     csg_slot_count        = 8
+     cs_slot_count         = 8   (groups[0].stream_num)
+
+########## 3. PanVK (Mesa 26.3.0) device creation ##########
+Failed to create //.cache for shader cache (Read-only file system)---disabling.
+=== PanVK bring-up probe ===
+dlopen /data/local/tmp/panvk/alt/libvulkan_panfrost.so
+  dlopen ok
+  entry vk_icdGetInstanceProcAddr = 0x73a04a6b18
+  vkCreateInstance = 0x73a04a642c
+vkCreateInstance            -> VK_SUCCESS (0xb400007424c33000)
+resolved enum=0x73a095289c props=0x73a08f0a08 props2=0x73a08f0ac8 feat=0x73a08f0a20 feat2=0x73a08f0ac0 createDevice=0x73a08f0a38
+vkEnumeratePhysicalDevices  -> VK_SUCCESS, count=1
+  enumerate again           -> VK_SUCCESS
+
+--- device 0 ---
+  name        : Mali-G610 MC6
+  apiVersion  : 1.4.363
+  driverVer   : 0x06802063  vendorID: 0x13b5 deviceID: 0xa8670000 type 1
+  driverID    : 20 (MESA_PANVK)
+  driverName  : panvk
+  driverInfo  : Mesa 26.3.0-devel (git-795ca7ff3e, p0175, 2026-10-31)
+  shaderInt64 : 1
+  pipelineCreationCacheControl: 1
+  shaderDemoteToHelperInvocation: 1
+  vkCreateDevice              -> VK_SUCCESS
+  vkGetDeviceQueue            -> queue ok
+  device destroyed
+
+=== done ===
+
+########## 4. PanVK (Mesa 26.3.0) GPU clear + read-back ##########
+Failed to create //.cache for shader cache (Read-only file system)---disabling.
+vkCreateInstance -> VK_SUCCESS
+vkCreateDevice -> VK_SUCCESS
+queue -> 0xb400007689e47000
+vkCreateImage -> VK_SUCCESS
+vkAllocateMemory(image 69632 B, type 0) -> VK_SUCCESS
+vkCreateBuffer -> VK_SUCCESS
+vkAllocateMemory(buffer, host visible type 1) -> VK_SUCCESS
+vkEndCommandBuffer -> VK_SUCCESS
+vkQueueSubmit -> VK_SUCCESS
+vkWaitForFences -> VK_SUCCESS
+vkMapMemory -> VK_SUCCESS
+
+first pixel readback: R=64 G=128 B=191 A=255  (expected 64,128,191,255)
+pixels matching the cleared colour: 4096 / 4096
+
+RESULT: GPU round-trip OK -- the driver renders.
+
+########## 5. Mesa 27.0.0-devel f4343750 + 16-byte tiler fix: still fails ##########
+=== PanVK bring-up probe ===
+dlopen /data/local/tmp/panvk/new/libvulkan_panfrost.so
+  dlopen ok
+  entry vk_icdGetInstanceProcAddr = 0x7db2c751ec
+  vkCreateInstance = 0x7db2c74b14
+vkCreateInstance            -> VK_SUCCESS (0xb400007e3602e000)
+resolved enum=0x7db2f2597c props=0x7db2ec5aac props2=0x7db2ec5b5c feat=0x7db2ec5ac4 feat2=0x7db2ec5b54 createDevice=0x7db2ec5adc
+vkEnumeratePhysicalDevices  -> VK_SUCCESS, count=1
+  enumerate again           -> VK_SUCCESS
+
+--- device 0 ---
+  name        : PanVK-G610 MC6
+  apiVersion  : 1.4.370
+  driverVer   : 0x06863063  vendorID: 0x13b5 deviceID: 0xa8670000 type 1
+  driverID    : 20 (MESA_PANVK)
+  driverName  : panvk
+  driverInfo  : Mesa 27.0.0-devel (git-f43437501d)
+  shaderInt64 : 1
+  pipelineCreationCacheControl: 1
+  shaderDemoteToHelperInvocation: 1
+  vkCreateDevice              -> VK_ERROR_INITIALIZATION_FAILED
+
+=== done ===

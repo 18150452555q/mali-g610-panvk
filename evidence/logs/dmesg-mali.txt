@@ -1,0 +1,15 @@
+﻿=== dmesg: mali / CSF faults (this boot) ===
+[   18.585712] [TZ_LOG] \x1b[01;34malipay  | [ISEE] Current TA enable log enc\x1b[0m\x0d
+[  159.291094] mali 13000000.mali: Unknown ioctl 0xc010640c nr:12
+[  291.184236] mali 13000000.mali: Unknown ioctl 0xc010640c nr:12
+[  291.540466] mali 13000000.mali: Unknown ioctl 0xc010640c nr:12
+[  291.720450] mali 13000000.mali: Unknown ioctl 0xc0108003 nr:3
+[  291.720465] mali 13000000.mali: Unknown ioctl 0xc0188030 nr:48
+[  291.720513] mali 13000000.mali: Unknown ioctl 0xc0208030 nr:48
+[  291.720517] mali 13000000.mali: Unknown ioctl 0xc0288030 nr:48
+[  291.720520] mali 13000000.mali: Unknown ioctl 0xc0088030 nr:48
+[  291.720524] mali 13000000.mali: Unknown ioctl 0xc070803a nr:58
+[  291.720527] mali 13000000.mali: Unknown ioctl 0xc028803a nr:58
+[  292.147288] mali 13000000.mali: Unknown ioctl 0xc070803a nr:58
+[  292.147301] mali 13000000.mali: Unknown ioctl 0xc028803a nr:58
+[  292.148411] mali 13000000.mali: Ctx 14139_20 Group 0 CSG 4 CSI: 0\x0aCS_FATAL.EXCEPTION_TYPE: 0x49 (FATAL_CS_INVALID_INSTRUCTION)\x0aCS_FATAL.EXCEPTION_DATA: 0x0\x0aCS_FATAL_INFO.EXCEPTION_DATA: 0x74bb66b1c0
