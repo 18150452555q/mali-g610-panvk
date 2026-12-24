@@ -35,6 +35,7 @@ set ADB=F:\path\to\adb.exe && 一键部署.bat
 | `install_working_driver.sh` | 把指定 `.so` 装进 iDroid（自动定位 `nativeLibraryDir`、备份原驱动、设 `PANVK`）；`--rollback` 还原 |
 | `rollback_idroid_driver.sh` | `install_working_driver.sh --rollback` 的快捷方式 |
 | `verify.sh` | 自检：`vkprobe` + `vkclear`，输出 `VERIFY OK` / `VERIFY FAILED` |
+| `idroid-reap.sh` | 回收 iDroid 泄漏的会话进程（默认 iDroid 在前台时不动手）；`--status` / `--force` |
 
 典型用法：
 

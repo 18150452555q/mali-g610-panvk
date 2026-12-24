@@ -33,10 +33,11 @@ if [ ! -e "$CC" ]; then
 fi
 
 mkdir -p "$OUT"
-for src in vkprobe vkclear probe csif; do
+for src in vkprobe vkclear probe csif vkbench; do
    extra=""
    [ "$src" = vkprobe ] && extra="-ldl"
    [ "$src" = vkclear ] && extra="-ldl"
+   [ "$src" = vkbench ] && extra="-ldl"
    echo "== $src"
    # shellcheck disable=SC2086
    "$CC" -O2 -Wall -static-libstdc++ -o "$OUT/$src" "$ROOT/src/$src.c" $extra
@@ -44,6 +45,6 @@ done
 
 echo
 echo "built into $OUT:"
-for f in vkprobe vkclear probe csif; do
+for f in vkprobe vkclear probe csif vkbench; do
    printf '  %-8s %s\n' "$f" "$(stat -c %s "$OUT/$f" 2>/dev/null || stat -f %z "$OUT/$f") bytes"
 done

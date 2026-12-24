@@ -139,13 +139,34 @@ patches/                      the r32p1 UAPI-1.5 source patch + how to apply it
 module/panvk_g610/            KernelSU module source (shell, no binaries committed)
 module/build_module.py        packs the module tree into the installable zip
 src/                          C probes and the binary patch tool
-scripts/                      build helpers, one-click deployer, device-side install/rollback/verify
+scripts/                      build helpers, one-click deployer, install/rollback/verify, session reaper
 dist/                         ready-to-use artifacts (module zip, deployer zip, patched driver)
 evidence/                     vendor UAPI headers and captured logs (the raw findings)
 ```
 
 Rebuilding the probes and the module: see [`docs/03-复现与验证.md`](docs/03-复现与验证.md).
 
+## Performance — where the stutter actually comes from
+
+Measured on this device (details and raw numbers in [docs/06-性能分析.md](docs/06-性能分析.md)):
+
+* **The driver is not the bottleneck.** Fill 17–61 Gpix/s, copy 12–18 GB/s, 0.13–0.22 ms per
+  empty frame submit (4500+ fps ceiling).
+* **iDroid leaks session processes.** Ten seconds after launch it has forked 107
+  libikernel.so sessions, each a full 16-thread sandbox; it grows to 173+ and eats over 2 GB.
+  Idle RAM went 2652 MB -> 53 MB. Under that pressure GPU buffer copies drop ~33%.
+  m force-stop dev.idroid.panel reclaims all of it at once (352 MB -> 2709 MB free).
+  Use `panvkctl reap` (shipped in the module) — it refuses to act while iDroid is in the
+  foreground, so it will not kill a session you are using.
+* **Mesa's shader cache never initialises** here: `Failed to create //.cache` because
+  `XDG_CACHE_HOME` is unset, so every process recompiles every shader on cold start.
+  Worth setting to a writable dir on the iDroid side.
+* **Do not touch the GPU clock.** `devfreq` reports `max 747 MHz governor dummy` but the real
+  DVFS is MediaTek's gpufreq and reaches 852 MHz under load. Pinning min to 747 and switching to
+  `performance` made fill rate *worse* (61.5 -> 44.4 Gpix/s).
+* One optimisation was tested and **rejected**: `PANVK_KBASE_COHERENT_POOLS=1` looked 11% faster
+  in interleaved runs, but the driver then logs `needs CSF and ACE-Lite or ACE` — this GPU has no
+  IO coherency, so the knob is inert and the gain was noise.
 ## Caveats
 
 * The working driver is a **third-party prebuilt** binary from
@@ -186,6 +207,8 @@ CSF 1.1.0 固件不匹配）。换成 **Mesa 26.3.0-devel（`panvk-kbase` 分支
 重启）；或者连数据线解压 `dist/PanVK_G610_一键部署包.zip` 双击 `一键部署.bat`（免重启）。
 
 模块每次开机自动检查并修复被 app 升级覆盖的驱动；卸载时自动还原原驱动与 `AUTO` 设置。
+
+**性能**：实测驱动本身不是瓶颈（填充 17–61 Gpix/s、拷贝 12–18 GB/s、每帧提交 0.13–0.22 ms）。"卡" 的主因是 iDroid 启动后 10 秒内泄漏出 107 个会话进程、涨到 173 个，把 2.6 GB 空闲内存吃到 53 MB；m force-stop 一次能回收 2.3 GB。模块自带 panvkctl reap 可安全回收（iDroid 在前台时不动手）。**不要锁 GPU 频率**——实测会更慢。详见 docs/06-性能分析.md。
 
 **自检**：
 

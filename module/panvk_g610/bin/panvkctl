@@ -5,6 +5,7 @@
 #   su -c panvkctl restore    put the app's original driver back, mode AUTO
 #   su -c panvkctl test       run the GPU clear+readback self-test with the installed driver
 #   su -c panvkctl log        show the apply log
+#   su -c panvkctl reap       free RAM from iDroid's leaked session processes (see docs/06)
 MODDIR=$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)
 MODDIR=${MODDIR:-/data/adb/modules/panvk_g610}
 . "$MODDIR/lib.sh"
@@ -53,7 +54,11 @@ test)
 log)
    cat "$PANVK_LOG" 2>/dev/null || echo "no log yet"
    ;;
+reap)
+   shift
+   sh "$MODDIR/bin/idroid-reap.sh" "$@"
+   ;;
 *)
-   echo "usage: panvkctl status|apply|restore|test|log"
+   echo "usage: panvkctl status|apply|restore|test|log|reap [--force|--status]"
    ;;
 esac

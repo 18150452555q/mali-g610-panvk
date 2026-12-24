@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 MOD = os.path.join(HERE, "panvk_g610")
 
-EXEC = {"service.sh", "uninstall.sh", "lib.sh", "customize.sh", "panvkctl", "vkprobe", "vkclear"}
+EXEC = {"service.sh", "uninstall.sh", "lib.sh", "customize.sh", "panvkctl", "vkprobe", "vkclear", "idroid-reap.sh"}
 # files that are generated into the module at pack time (not in git)
 GENERATED = {"driver/libvulkan_panfrost.so", "bin/vkprobe", "bin/vkclear"}
 
