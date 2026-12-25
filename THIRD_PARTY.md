@@ -1,5 +1,16 @@
 # Third-party components
 
+## Scope of the MIT license
+
+`LICENSE` is the standard MIT text and covers **this repository's own work only**: the KernelSU
+modules, the probe/benchmark tools, the deployer scripts, and the documentation.
+
+Everything listed below is somebody else's work, is **not** covered by that MIT grant, and
+keeps its own license and copyright. If you only want to reuse one of those pieces, follow the
+upstream link, not `LICENSE`.
+
+---
+
 This repository's own code is MIT (see `LICENSE`). The following third-party material is
 included or referenced; each keeps its original license and copyright.
 

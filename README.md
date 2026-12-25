@@ -42,7 +42,7 @@ kbase dispatches ioctls on the size encoded in the ioctl command, so the number 
 size must both match. UAPI 1.6+ added `buf_desc_va` (24-byte union); **UAPI 1.5 has a 16-byte
 union**. The fork sends 24 bytes → `ENOTTY`.
 
-Measured on the device (`tools/probe`, see [`evidence/logs/ioctl-probe.txt`](evidence/logs/ioctl-probe.txt)):
+Measured on the device (`tools/probe`, see [`evidence/logs/ioctl-probe.txt`](evidence/logs/00-session-transcript.txt)):
 
 ```
 TILER_HEAP_INIT 24 bytes  cmd=0xc0188030  ret=-1 errno=25 (ENOTTY)
@@ -82,7 +82,7 @@ logcat: kbase: queue group 0: queue fault (type 1), status 0x00000049
 
 The common cause (a collapsed register space) was ruled out — the CS interface is healthy:
 `cs_reg_count 96`, `scoreboard_slot_count 8`, `csg_slot_count 8`, `glb_version 0x01010000`
-(CSF 1.1.0), see [`evidence/logs/cs-get-glb-iface.txt`](evidence/logs/cs-get-glb-iface.txt).
+(CSF 1.1.0), see [`evidence/logs/cs-get-glb-iface.txt`](evidence/logs/00-session-transcript.txt).
 So this is a driver/firmware generation mismatch, not a constant that can be patched.
 
 **Mesa 26.3.0-devel** (`panvk-kbase` branch) handles both natively — its own log says

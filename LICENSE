@@ -19,19 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope note (not part of the MIT grant above)
-
-The MIT license above covers the original work in this repository: the KernelSU
-modules, the probe/benchmark tools, the deployer scripts, and the documentation.
-
-Bundled third-party material is NOT covered by it and keeps its own license:
-
-  * Mesa / PanVK (libvulkan_panfrost*.so)      MIT, (C) the Mesa contributors
-  * ARM Mali kbase UAPI headers (evidence/)     included for interoperability only
-  * KernelSU                                    GPL-2.0 (nothing bundled here)
-
-See THIRD_PARTY.md for the full list, upstream links and the exact provenance of
-each binary.

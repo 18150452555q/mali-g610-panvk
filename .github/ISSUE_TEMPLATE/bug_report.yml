@@ -1,5 +1,5 @@
 name: 问题反馈 / Bug report
-description: 驱动跑不起来、回收器不工作、或者新版本 iDroid 又变了
+description: 驱动跑不起来、回收器不工作、或者新版 iDroid 又变了
 title: "[bug] "
 labels: ["bug"]
 body:
@@ -8,7 +8,7 @@ body:
       value: |
         先跑一下这两条，把输出贴进来 —— 90% 的问题看一眼就知道卡在哪：
 
-        ```sh
+        ```
         adb shell su -c 'sh /data/adb/modules/panvk_g610/bin/panvkctl status'
         adb shell su -c 'sh /data/adb/modules/panvk_g610/bin/panvkctl test'
         ```
@@ -18,7 +18,7 @@ body:
     attributes:
       label: 现象
       description: 具体发生了什么？如果是 iDroid 黑屏/卡顿，说清楚在哪个界面上。
-      placeholder: 打开 iDroid 后设置里选 PanVK，进游戏黑屏，日志里是 ...
+      placeholder: 打开 iDroid 后在设置里选 PanVK，进游戏黑屏，日志里是 ...
     validations:
       required: true
 
@@ -34,7 +34,7 @@ body:
     id: kernel
     attributes:
       label: 内核版本
-      description: "`adb shell cat /proc/version`"
+      description: "命令：adb shell cat /proc/version"
       placeholder: 5.10.168-android12-9-...
     validations:
       required: true
@@ -44,9 +44,9 @@ body:
     attributes:
       label: kbase UAPI 版本
       description: |
-        `adb shell su -c /data/local/tmp/probe` 的第一行会打印
+        跑 `adb shell su -c /data/local/tmp/probe`，第一行会打印
         `CSF_VERSION_CHECK ... -> context reports X.Y`。
-        **只有 1.5 这一代才适用本仓库**，其它版本请先说明。
+        只有 1.5 这一代适用本仓库，其它版本请先说明。
       placeholder: "1.5"
     validations:
       required: true
@@ -55,7 +55,7 @@ body:
     id: idroid
     attributes:
       label: iDroid 版本
-      description: "`adb shell dumpsys package dev.idroid.panel | grep versionName`"
+      description: "命令：adb shell dumpsys package dev.idroid.panel | grep versionName"
       placeholder: 0.12.0-330-g3b16fdf4
     validations:
       required: true
@@ -75,7 +75,7 @@ body:
     id: status
     attributes:
       label: panvkctl status / test 输出
-      description: 上面那两条命令的完整输出
+      description: 上面那两条命令的完整输出。贴文本，不要截图。
       render: shell
 
   - type: textarea
@@ -84,11 +84,17 @@ body:
       label: 日志
       description: |
         驱动问题：
-        ```sh
+
+        ```
         adb shell su -c 'dmesg | grep -iE "mali|CS_FATAL|CS_FAULT" | tail -30'
         adb logcat -d -v brief | grep -E 'MESA|kbase|hook_impl|iDroid' | tail -40
         ```
-        回收器问题：`adb shell su -c 'cat /data/adb/idroid_reap/reap.log'`
+
+        回收器问题：
+
+        ```
+        adb shell su -c 'cat /data/adb/idroid_reap/reap.log'
+        ```
 
         贴文本，不要截图（截图搜不到）。
       render: shell
@@ -99,5 +105,5 @@ body:
       label: 已经确认过
       options:
         - label: 系统自带的 Mali 驱动能正常出图（说明硬件没问题）
-        - label: `/dev/mali0` 存在，`/dev/dri` 里没有 renderD128
+        - label: "mali0 节点存在，dri 目录里没有 renderD128"
         - label: 看过 README 里「踩过的坑」那一节
