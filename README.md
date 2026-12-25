@@ -1,5 +1,11 @@
 # PanVK on Mali-G610 (MT6895 / Dimensity 8100) — kbase, UAPI 1.5
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Device](https://img.shields.io/badge/device-Mali--G610%20%2F%20MT6895-blue.svg)](#)
+[![kbase UAPI](https://img.shields.io/badge/kbase%20UAPI-1.5-green.svg)](#)
+
+**直接下载**：见 [Releases](https://github.com/18150452555q/mali-g610-panvk/releases)；或从仓库里拿 —— 驱动 [`驱动模块/panvk_g610_kernelsu_module.zip`](驱动模块/panvk_g610_kernelsu_module.zip)、回收器 [`修复内存泄露/idroid_reap_kernelsu_module.zip`](修复内存泄露/idroid_reap_kernelsu_module.zip)、Windows 一键 [`一键部署/PanVK_G610_一键部署包.zip`](一键部署/PanVK_G610_一键部署包.zip)。
+
 Getting Mesa's **PanVK** Vulkan driver to actually run on a MediaTek Dimensity 8100
 (Redmi Note 11T Pro+, `xagapro`) — ARM Mali-G610 MC6 behind the vendor **kbase** node
 (`/dev/mali0`), kernel `5.10.168-android12-9`, kbase **UAPI 1.5** (Mali r32p1 DDK, CSF 1.1.0).
@@ -97,6 +103,8 @@ So if iDroid ever fixes its session leak, drop `idroid_reap` and keep the driver
 
 In **KernelSU → Modules → install from file**, pick each zip, then **reboot**.
 
+Module ids: `panvk_g610` (driver, sets `gpu_driver_mode=PANVK`) and `idroid_reap` (reaper). Both are listed in KernelSU's module list after install.
+
 What it does:
 
 | when | action |
@@ -166,8 +174,8 @@ README.md                     this file
   一键部署说明.md                                 end-user instructions
   PanVK_G610_一键部署包.zip                        self-contained package of the above
 
-docs/                         analysis (01-03), history (04-05), performance (06), version
-                              comparison (07: why the newest iDroid still needs both modules)
+docs/                         analysis (01-03), history (04-05), performance (06),
+                              version comparison (07), release notes (08), repo meta (09)
 patches/                      the r32p1 UAPI-1.5 source patch + how to apply it
 module/panvk_g610/            KernelSU module source: the driver
 module/idroid_reap/           KernelSU module source: the reaper

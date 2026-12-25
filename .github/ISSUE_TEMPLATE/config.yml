@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: iDroid 应用本身的问题（界面、账号、某些 app 打不开）
+    url: https://github.com/tiann/iDroid/issues
+    about: 本仓库只处理 Mali-G610 上的 PanVK 驱动和 iDroid 会话进程泄漏；应用功能问题请提到上游。
+  - name: Mesa / PanVK 上游问题
+    url: https://gitlab.freedesktop.org/mesa/mesa/-/issues
+    about: 驱动本身的渲染 bug（花屏、算错）属于 Mesa 上游；本仓库只是选择并打包了一个可用的构建。

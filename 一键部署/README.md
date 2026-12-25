@@ -46,6 +46,11 @@ python3 module/build_module.py      # 先打两个模块
 python3 scripts/pack_deployer.py    # 再打一键部署包
 ```
 
+## 出问题了去哪说
+
+仓库开了 issue 模板：`.github/ISSUE_TEMPLATE/bug_report.yml`，会要求你贴
+`panvkctl status` / `panvkctl test` / `dmesg` / `reap.log` —— 这几样齐了基本能直接定位。
+
 ## 踩过的坑
 
 ### 1. `Compress-Archive` 打出来的 zip 在 Android 上是坏的
