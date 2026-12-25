@@ -3,7 +3,7 @@
 This repository's own code is MIT (see `LICENSE`). The following third-party material is
 included or referenced; each keeps its original license and copyright.
 
-## `dist/libvulkan_panfrost-mesa26.3.1-aarch64.so` and the driver inside `dist/*.zip`
+## `驱动模块/libvulkan_panfrost-mesa26.3.1-aarch64.so` and the driver inside `驱动模块/*.zip`
 
 **Mesa / PanVK** — MIT License, Copyright (C) 2014-2026 the Mesa contributors
 (Collabora, Arm, and others).
@@ -17,7 +17,7 @@ included or referenced; each keeps its original license and copyright.
 It is redistributed here unchanged, under the MIT license it was built with. If you are the
 maintainer of that fork and want it removed from this repository, open an issue.
 
-## `dist/libvulkan_panfrost-f4343750-tiler16.so`
+## `驱动模块/libvulkan_panfrost-f4343750-tiler16.so`
 
 A **one-instruction modified** copy of the PanVK library that ships inside the iDroid APK
 (Mesa `27.0.0-devel`, git `f43437501d`). Still Mesa, MIT. The modification is documented in

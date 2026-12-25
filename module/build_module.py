@@ -6,9 +6,13 @@ ZIP made by PowerShell's Compress-Archive (which writes 'dir\\file') unpacks int
 names.  This writes '/' separated entries and stores Unix modes in external_attr so the scripts
 and the probe binaries keep their exec bit.
 
+Output goes straight into the folder users are told to open:
+
+    panvk_g610.zip  -> 驱动模块/
+    idroid_reap.zip -> 修复内存泄露/
+
 usage:
-    python3 module/build_module.py                     # build both modules
-    python3 module/build_module.py --module panvk_g610
+    python3 module/build_module.py                  # build both
     python3 module/build_module.py --module idroid_reap
     python3 module/build_module.py --driver /path/to/libvulkan_panfrost.so
 """
@@ -21,13 +25,12 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "dist")
-
-# Everything in a module dir is shipped; these are added on top of it (generated, not in git).
-DRIVER = os.path.join(DIST, "libvulkan_panfrost-mesa26.3.1-aarch64.so")
+DRIVER_DIR = os.path.join(ROOT, "驱动模块")
+DRIVER = os.path.join(DRIVER_DIR, "libvulkan_panfrost-mesa26.3.1-aarch64.so")
 
 MODULES = {
     "panvk_g610": {
+        "outdir": DRIVER_DIR,
         "extra": {
             "driver/libvulkan_panfrost.so": DRIVER,
             "bin/vkprobe": os.path.join(ROOT, "tools", "vkprobe"),
@@ -36,6 +39,7 @@ MODULES = {
         "required": ["module.prop", "service.sh", "uninstall.sh", "lib.sh", "bin/panvkctl"],
     },
     "idroid_reap": {
+        "outdir": os.path.join(ROOT, "修复内存泄露"),
         "extra": {},
         "required": ["module.prop", "service.sh", "uninstall.sh", "action.sh",
                      "reap.sh", "watchdog.sh", "bin/reapctl"],
@@ -51,7 +55,8 @@ EXEC = {
 def build(name, driver):
     spec = MODULES[name]
     moddir = os.path.join(HERE, name)
-    out = os.path.join(DIST, "%s_kernelsu_module.zip" % name)
+    outdir = spec["outdir"]
+    out = os.path.join(outdir, "%s_kernelsu_module.zip" % name)
 
     entries = []
     for root, dirs, names in os.walk(moddir):
@@ -77,14 +82,14 @@ def build(name, driver):
 
     entries.sort(key=lambda t: (t[0] != "module.prop", t[0]))
 
-    os.makedirs(DIST, exist_ok=True)
+    os.makedirs(outdir, exist_ok=True)
     if os.path.exists(out):
         os.remove(out)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, p in entries:
             mode = 0o755 if os.path.basename(rel) in EXEC else 0o644
             zi = zipfile.ZipInfo(rel)
-            zi.date_time = (2026, 12, 25, 0, 0, 0)
+            zi.date_time = (2026, 12, 26, 0, 0, 0)
             zi.external_attr = (stat.S_IFREG | mode) << 16
             zi.compress_type = zipfile.ZIP_DEFLATED
             with open(p, "rb") as f:

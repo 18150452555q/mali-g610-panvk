@@ -7,7 +7,7 @@ Getting Mesa's **PanVK** Vulkan driver to actually run on a MediaTek Dimensity 8
 This repo contains the working KernelSU module, the diagnosis tools, the failure analysis,
 and the raw evidence — everything needed to reproduce or continue the work.
 
-> 中文说明见下方「中文」一节。KernelSU 模块与一键部署脚本在 [`dist/`](dist/)。
+> 中文说明见下方「中文」一节。KernelSU 模块与一键部署脚本在 [`驱动模块/`](驱动模块/)。
 
 ---
 
@@ -90,8 +90,8 @@ Two **independent** modules — install one or both, uninstall them separately:
 
 | zip | what | uninstall restores |
 |---|---|---|
-| `dist/panvk_g610_kernelsu_module.zip` | the driver | iDroid's own `.so` + `AUTO` |
-| `dist/idroid_reap_kernelsu_module.zip` | iDroid session reaper (see Performance) | just stops the watchdog |
+| `驱动模块/panvk_g610_kernelsu_module.zip` | the driver | iDroid's own `.so` + `AUTO` |
+| `修复内存泄露/idroid_reap_kernelsu_module.zip` | iDroid session reaper (see Performance) | just stops the watchdog |
 
 So if iDroid ever fixes its session leak, drop `idroid_reap` and keep the driver.
 
@@ -112,7 +112,7 @@ path loads it from.
 
 ### B. One-click over USB (no reboot)
 
-Unzip `dist/PanVK_G610_一键部署包.zip` and double-click **`一键部署.bat`** (Windows).
+Unzip `一键部署/PanVK_G610_一键部署包.zip` and double-click **`一键部署.bat`** (Windows).
 It finds adb, checks root, installs the module, **activates it immediately**, prints status and
 restarts iDroid. Optional: `set ADB=<path to adb.exe>`, `-Serial <serial>`.
 
@@ -140,21 +140,54 @@ Original driver backup: `/data/adb/panvk_g610/orig-libvulkan_panfrost.so`
 
 ## Repository layout
 
+Three top-level folders are what most people want — each is self-contained, with its own
+README (install / verify / rollback) and a list of the pitfalls hit while building it:
+
 ```
 README.md                     this file
-docs/                         analysis, reproduction, and the original handoff notes
+校验和.txt                     sha256 of every released artifact
+
+驱动模块/                      ★ the driver module (install this)
+  README.md                     what it fixes, how to install/verify/rollback, 10 pitfalls
+  panvk_g610_kernelsu_module.zip
+  libvulkan_panfrost-mesa26.3.1-aarch64.so      the driver inside the module
+  libvulkan_panfrost-f4343750-tiler16.so        research only: patched old fork, still fails
+
+修复内存泄露/                   ★ iDroid session reaper module (independent)
+  README.md                     the leak, the thresholds, 7 pitfalls
+  idroid_reap_kernelsu_module.zip
+
+一键部署/                       ★ one-click Windows installer (installs both, no reboot)
+  README.md
+  一键部署.bat
+  configure.ps1
+  一键部署说明.md                                 end-user instructions
+  PanVK_G610_一键部署包.zip                        self-contained package of the above
+
+docs/                         analysis (01-03), history (04-05), performance (06), version
+                              comparison (07: why the newest iDroid still needs both modules)
 patches/                      the r32p1 UAPI-1.5 source patch + how to apply it
-module/panvk_g610/            KernelSU module: the driver
-module/idroid_reap/           KernelSU module: iDroid session reaper (independent)
+module/panvk_g610/            KernelSU module source: the driver
+module/idroid_reap/           KernelSU module source: the reaper
 module/build_module.py        packs either/both module trees into installable zips
-src/                          C probes and the binary patch tool
-scripts/                      build helpers, one-click deployer (installs both modules),
-                              device-side install/rollback/verify, session reaper
-dist/                         ready-to-use artifacts (module zip, deployer zip, patched driver)
+src/                          C probes, the benchmark, and the binary patch tool
+scripts/                      build helpers, device-side install/rollback/verify, reaper
 evidence/                     vendor UAPI headers and captured logs (the raw findings)
 ```
 
-Rebuilding the probes and the module: see [`docs/03-复现与验证.md`](docs/03-复现与验证.md).
+Rebuilding the probes and the modules: see [`docs/03-复现与验证.md`](docs/03-复现与验证.md).
+
+## Status against the latest iDroid (0.12.0-330-g3b16fdf4, 2026-12-26)
+
+Tested the newest build on the same device: **neither problem is fixed upstream yet.**
+
+| | 0.12.0-135 (old) | 0.12.0-330 (new) |
+|---|---|---|
+| bundled PanVK | Mesa 27.0.0-devel `f43437501d` | Mesa 27.0.0-devel `94ae1fa154` |
+| `vkCreateDevice` | fails | **still fails** — sends the same 24-byte tiler-heap ioctl (`err=25`, `Unknown ioctl 0xc0188030 nr:48`) |
+| session leak | 107 sessions in 10 s, peak 177 | 84 in 10 s, **187 at 90 s and climbing** |
+
+So both modules are still required. Full logs and numbers: [`docs/07-新版对比-2026-12-26.md`](docs/07-新版对比-2026-12-26.md).
 
 ## Performance — where the stutter actually comes from
 
@@ -213,11 +246,20 @@ Measured on this device (details and raw numbers in [docs/06-性能分析.md](do
 CSF 1.1.0 固件不匹配）。换成 **Mesa 26.3.0-devel（`panvk-kbase` 分支）** 两个问题都没有，
 `vkCreateDevice` 成功且 GPU 清屏回读 **4096/4096** 像素正确。
 
-**用法**：装**两个互相独立**的模块（KernelSU → 模块 → 从文件安装 → 重启）：
-`dist/panvk_g610_kernelsu_module.zip`（驱动，必需）+ `dist/idroid_reap_kernelsu_module.zip`
-（会话回收器，强烈建议）。或者连数据线解压 `dist/PanVK_G610_一键部署包.zip`，双击
-`一键部署.bat` 一次装完（免重启）。iDroid 官方修好会话泄漏后，只卸载 `idroid_reap` 即可，
-驱动不受影响。
+**用法**：仓库里有三个目录，直接照名字用就行：
+
+| 目录 | 是什么 | 怎么用 |
+|---|---|---|
+| `驱动模块/` | 修 PanVK（必需） | 装里面的 `panvk_g610_kernelsu_module.zip` |
+| `修复内存泄露/` | 回收 iDroid 泄漏的会话进程 | 装里面的 `idroid_reap_kernelsu_module.zip` |
+| `一键部署/` | Windows 一键装上面两个（免重启） | 解压后双击 `一键部署.bat` |
+
+两个模块**互相独立**：iDroid 官方哪天修好了会话泄漏，只卸载 `idroid_reap` 即可，驱动不受影响。
+每个目录里的 `README.md` 都写了「装/验证/回滚」和**踩过的坑**。
+
+**最新版实测（`0.12.0-330-g3b16fdf4`，2026-12-26）：两个问题都没修** ——
+驱动仍然发 24 字节 tiler heap 请求导致 `vkCreateDevice` 失败；会话泄漏 90 秒涨到 187 个。
+详见 `docs/07-新版对比-2026-12-26.md`。
 
 模块每次开机自动检查并修复被 app 升级覆盖的驱动；卸载时自动还原原驱动与 `AUTO` 设置。
 

@@ -9,7 +9,7 @@
 驱动模块继续用。反过来，换驱动也不影响回收策略。两个模块之间**没有任何代码依赖**
 （`panvkctl reap` 只是转发到回收模块，找不到就打印提示）。
 
-## 目录里有什么（都是源码，二进制在 dist/）
+## 目录里有什么（都是源码，二进制在 驱动模块/）
 
 ```
 panvk_g610/                 idroid_reap/
@@ -27,13 +27,13 @@ panvk_g610/                 idroid_reap/
 
 | 生成路径 | 来源 |
 |---|---|
-| `panvk_g610/driver/libvulkan_panfrost.so` | `dist/libvulkan_panfrost-mesa26.3.1-aarch64.so` |
+| `panvk_g610/driver/libvulkan_panfrost.so` | `驱动模块/libvulkan_panfrost-mesa26.3.1-aarch64.so` |
 | `panvk_g610/bin/vkprobe`, `bin/vkclear` | `tools/` |
 
 ## 打包
 
 ```sh
-python3 module/build_module.py                 # 两个都打 -> dist/*_kernelsu_module.zip
+python3 module/build_module.py                 # 两个都打 -> 驱动模块/*_kernelsu_module.zip
 python3 module/build_module.py --module idroid_reap
 python3 module/build_module.py --driver /path/to/libvulkan_panfrost.so
 ```

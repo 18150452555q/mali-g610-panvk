@@ -73,6 +73,19 @@ function Invoke-Adb {
     }
 }
 
+# 模块包可能放在三种地方：脚本旁边（解压后的部署包）、仓库里的模块目录、仓库根目录。
+function Find-ModuleZip([string]$id, [string]$folder) {
+    $candidates = @(
+        (Join-Path $PSScriptRoot "$id`_kernelsu_module.zip"),
+        (Join-Path $PSScriptRoot "..\$folder\$id`_kernelsu_module.zip"),
+        (Join-Path $PSScriptRoot "..\$id`_kernelsu_module.zip")
+    )
+    foreach ($c in $candidates) {
+        if (Test-Path $c) { return (Resolve-Path $c).Path }
+    }
+    return (Join-Path $PSScriptRoot "$id`_kernelsu_module.zip")
+}
+
 # 安装一个模块并立刻激活（不重启）。激活 = 把 modules_update/<id> 挪进 modules/<id> + 跑一次 service.sh
 function Install-Module([string]$id, [string]$zip) {
     if (-not (Test-Path $zip)) { Fail "找不到 $zip" }
@@ -117,12 +130,12 @@ if (-not $script:AdbPath) {
 }
 Say "adb : $script:AdbPath"
 
-if (-not $ModuleZip) { $ModuleZip = Join-Path $PSScriptRoot "$DriverId`_kernelsu_module.zip" }
-if (-not (Test-Path $ModuleZip)) { Fail "找不到驱动模块包 $DriverId`_kernelsu_module.zip（要和本脚本放同一目录）" }
+if (-not $ModuleZip) { $ModuleZip = Find-ModuleZip 'panvk_g610' '驱动模块' }
+if (-not (Test-Path $ModuleZip)) { Fail "找不到驱动模块包 panvk_g610_kernelsu_module.zip（在 驱动模块/ 里）" }
 
 $reaperReady = $false
 if (-not $NoReaper) {
-    if (-not $ReaperZip) { $ReaperZip = Join-Path $PSScriptRoot "$ReaperId`_kernelsu_module.zip" }
+    if (-not $ReaperZip) { $ReaperZip = Find-ModuleZip 'idroid_reap' '修复内存泄露' }
     if (Test-Path $ReaperZip) { $reaperReady = $true }
     else { Say "提示：没找到回收模块包，本次只装驱动（加 -NoReaper 可跳过这条提示）。" -ForegroundColor Yellow }
 }

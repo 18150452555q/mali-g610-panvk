@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Assemble dist/PanVK_G610_一键部署包.zip — the "unzip and double-click" package.
+"""Assemble 一键部署/PanVK_G610_一键部署包.zip — the "unzip and double-click" package.
 
 Contents (all at the zip root, so the .bat works right after extraction):
 
     configure.ps1
     一键部署.bat
     一键部署说明.md
-    panvk_g610_kernelsu_module.zip      driver
-    idroid_reap_kernelsu_module.zip     session reaper (independent module)
+    panvk_g610_kernelsu_module.zip      driver      (from 驱动模块/)
+    idroid_reap_kernelsu_module.zip     reaper      (from 修复内存泄露/)
+
+The modules are copied in, so the extracted package is self-contained.
 """
 import hashlib
 import os
@@ -17,16 +19,18 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "dist")
-OUT = os.path.join(DIST, "PanVK_G610_一键部署包.zip")
+ONE = os.path.join(ROOT, "一键部署")
+DRV_DIR = os.path.join(ROOT, "驱动模块")
+REAP_DIR = os.path.join(ROOT, "修复内存泄露")
 
 FILES = [
-    (os.path.join(HERE, "configure.ps1"), "configure.ps1"),
-    (os.path.join(HERE, "一键部署.bat"), "一键部署.bat"),
-    (os.path.join(HERE, "一键部署说明.md"), "一键部署说明.md"),
-    (os.path.join(DIST, "panvk_g610_kernelsu_module.zip"), "panvk_g610_kernelsu_module.zip"),
-    (os.path.join(DIST, "idroid_reap_kernelsu_module.zip"), "idroid_reap_kernelsu_module.zip"),
+    (os.path.join(ONE, "configure.ps1"), "configure.ps1"),
+    (os.path.join(ONE, "一键部署.bat"), "一键部署.bat"),
+    (os.path.join(ONE, "一键部署说明.md"), "一键部署说明.md"),
+    (os.path.join(DRV_DIR, "panvk_g610_kernelsu_module.zip"), "panvk_g610_kernelsu_module.zip"),
+    (os.path.join(REAP_DIR, "idroid_reap_kernelsu_module.zip"), "idroid_reap_kernelsu_module.zip"),
 ]
+OUT = os.path.join(ONE, "PanVK_G610_一键部署包.zip")
 
 
 def main() -> int:
@@ -39,7 +43,7 @@ def main() -> int:
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for src, name in FILES:
             zi = zipfile.ZipInfo(name)
-            zi.date_time = (2026, 12, 25, 0, 0, 0)
+            zi.date_time = (2026, 12, 26, 0, 0, 0)
             zi.external_attr = (stat.S_IFREG | 0o644) << 16
             zi.compress_type = zipfile.ZIP_DEFLATED
             with open(src, "rb") as f:

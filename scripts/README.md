@@ -6,9 +6,9 @@
 
 | 文件 | 用途 |
 |---|---|
-| `configure.ps1` | 一键部署：找 adb → 校验 root → 装**两个** KernelSU 模块（驱动 + 回收器）→ **立即激活（免重启）** → 打印状态 → 重启 iDroid；`-NoReaper` 可只装驱动 |
-| `一键部署.bat` | 双击入口，调用 `configure.ps1`（已带 `ExecutionPolicy Bypass`） |
-| `pack_deployer.py` | 把脚本 + 两个模块 zip + 说明打包成 `dist/PanVK_G610_一键部署包.zip` |
+| （已移到 `一键部署/`）`configure.ps1` | 一键部署：找 adb → 校验 root → 装**两个** KernelSU 模块（驱动 + 回收器）→ **立即激活（免重启）** → 打印状态 → 重启 iDroid；`-NoReaper` 可只装驱动 |
+| （已移到 `一键部署/`）`一键部署.bat` | 双击入口，调用 `configure.ps1`（已带 `ExecutionPolicy Bypass`） |
+| `pack_deployer.py` | 把脚本 + 两个模块 zip + 说明打包成 `一键部署/PanVK_G610_一键部署包.zip` |
 | `build-tools.sh` | 用 NDK 交叉编译 `src/*.c` → `tools/` |
 | `一键部署说明.md` | 部署包里给最终用户看的说明 |
 
