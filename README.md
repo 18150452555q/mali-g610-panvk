@@ -84,10 +84,18 @@ So this is a driver/firmware generation mismatch, not a constant that can be pat
 
 ## Install
 
-### A. KernelSU module (recommended)
+### A. KernelSU modules (recommended)
 
-Take `dist/panvk_g610_kernelsu_module.zip`, then in **KernelSU → Modules → install from file**,
-pick the zip, and **reboot**.
+Two **independent** modules — install one or both, uninstall them separately:
+
+| zip | what | uninstall restores |
+|---|---|---|
+| `dist/panvk_g610_kernelsu_module.zip` | the driver | iDroid's own `.so` + `AUTO` |
+| `dist/idroid_reap_kernelsu_module.zip` | iDroid session reaper (see Performance) | just stops the watchdog |
+
+So if iDroid ever fixes its session leak, drop `idroid_reap` and keep the driver.
+
+In **KernelSU → Modules → install from file**, pick each zip, then **reboot**.
 
 What it does:
 
@@ -123,7 +131,7 @@ RESULT: GPU round-trip OK -- the driver renders.
 
 ### Roll back
 
-1. KernelSU → Modules → uninstall `panvk_g610` → **reboot**, or
+1. KernelSU → Modules → uninstall `panvk_g610` (driver) and/or `idroid_reap` (reaper) → **reboot**, or
 2. `adb shell su -c 'sh /data/adb/panvk_g610/restore.sh'` (works even if the module dir is gone), or
 3. reinstall iDroid (`adb install -r`) — the APK's libs overwrite it.
 
@@ -136,10 +144,12 @@ Original driver backup: `/data/adb/panvk_g610/orig-libvulkan_panfrost.so`
 README.md                     this file
 docs/                         analysis, reproduction, and the original handoff notes
 patches/                      the r32p1 UAPI-1.5 source patch + how to apply it
-module/panvk_g610/            KernelSU module source (shell, no binaries committed)
-module/build_module.py        packs the module tree into the installable zip
+module/panvk_g610/            KernelSU module: the driver
+module/idroid_reap/           KernelSU module: iDroid session reaper (independent)
+module/build_module.py        packs either/both module trees into installable zips
 src/                          C probes and the binary patch tool
-scripts/                      build helpers, one-click deployer, install/rollback/verify, session reaper
+scripts/                      build helpers, one-click deployer (installs both modules),
+                              device-side install/rollback/verify, session reaper
 dist/                         ready-to-use artifacts (module zip, deployer zip, patched driver)
 evidence/                     vendor UAPI headers and captured logs (the raw findings)
 ```
@@ -203,8 +213,11 @@ Measured on this device (details and raw numbers in [docs/06-性能分析.md](do
 CSF 1.1.0 固件不匹配）。换成 **Mesa 26.3.0-devel（`panvk-kbase` 分支）** 两个问题都没有，
 `vkCreateDevice` 成功且 GPU 清屏回读 **4096/4096** 像素正确。
 
-**用法**：手机上装 `dist/panvk_g610_kernelsu_module.zip`（KernelSU → 模块 → 从文件安装 →
-重启）；或者连数据线解压 `dist/PanVK_G610_一键部署包.zip` 双击 `一键部署.bat`（免重启）。
+**用法**：装**两个互相独立**的模块（KernelSU → 模块 → 从文件安装 → 重启）：
+`dist/panvk_g610_kernelsu_module.zip`（驱动，必需）+ `dist/idroid_reap_kernelsu_module.zip`
+（会话回收器，强烈建议）。或者连数据线解压 `dist/PanVK_G610_一键部署包.zip`，双击
+`一键部署.bat` 一次装完（免重启）。iDroid 官方修好会话泄漏后，只卸载 `idroid_reap` 即可，
+驱动不受影响。
 
 模块每次开机自动检查并修复被 app 升级覆盖的驱动；卸载时自动还原原驱动与 `AUTO` 设置。
 

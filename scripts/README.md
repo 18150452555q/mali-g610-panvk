@@ -6,9 +6,9 @@
 
 | 文件 | 用途 |
 |---|---|
-| `configure.ps1` | 一键部署：找 adb → 校验 root → 装 KernelSU 模块 → **立即激活（免重启）** → 打印状态 → 重启 iDroid |
+| `configure.ps1` | 一键部署：找 adb → 校验 root → 装**两个** KernelSU 模块（驱动 + 回收器）→ **立即激活（免重启）** → 打印状态 → 重启 iDroid；`-NoReaper` 可只装驱动 |
 | `一键部署.bat` | 双击入口，调用 `configure.ps1`（已带 `ExecutionPolicy Bypass`） |
-| `pack_deployer.py` | 把上面两个 + 模块 zip + 说明打包成 `dist/PanVK_G610_一键部署包.zip` |
+| `pack_deployer.py` | 把脚本 + 两个模块 zip + 说明打包成 `dist/PanVK_G610_一键部署包.zip` |
 | `build-tools.sh` | 用 NDK 交叉编译 `src/*.c` → `tools/` |
 | `一键部署说明.md` | 部署包里给最终用户看的说明 |
 
@@ -35,7 +35,7 @@ set ADB=F:\path\to\adb.exe && 一键部署.bat
 | `install_working_driver.sh` | 把指定 `.so` 装进 iDroid（自动定位 `nativeLibraryDir`、备份原驱动、设 `PANVK`）；`--rollback` 还原 |
 | `rollback_idroid_driver.sh` | `install_working_driver.sh --rollback` 的快捷方式 |
 | `verify.sh` | 自检：`vkprobe` + `vkclear`，输出 `VERIFY OK` / `VERIFY FAILED` |
-| `idroid-reap.sh` | 回收 iDroid 泄漏的会话进程（默认 iDroid 在前台时不动手）；`--status` / `--force` |
+| `idroid-reap.sh` | 单文件版回收器（不装模块时用）；默认 iDroid 在前台不动手；`--status` / `--force` |
 
 典型用法：
 

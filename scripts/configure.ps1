@@ -3,24 +3,32 @@
   PanVK (Mali-G610 / kbase UAPI 1.5) 一键部署
 
   1. 找 adb，等手机连接，确认 root
-  2. 把 panvk_g610_kernelsu_module.zip 交给 KernelSU 安装
-  3. 立即激活（不需要重启），把驱动装进 iDroid 并把 GPU 驱动设为 PANVK
+  2. 安装两个【互相独立】的 KernelSU 模块：
+       panvk_g610   —— 驱动（把 iDroid 的 libvulkan_panfrost.so 换成可用版本）
+       idroid_reap  —— 会话回收器（iDroid 泄漏的 libikernel 进程）
+  3. 立即激活（不需要重启）
   4. 打印状态并重启 iDroid
 
-  用法：  .\configure.ps1  [-Serial 序列号] [-ModuleZip 路径] [-NoRestart] [-NoPause]
+  两个模块分开装、分开卸：iDroid 官方修好会话泄漏之后，卸载 idroid_reap 即可，驱动不受影响。
+
+  用法：  .\configure.ps1 [-Serial 序列号] [-ModuleZip 驱动包] [-ReaperZip 回收包]
+                         [-NoReaper] [-NoRestart] [-NoPause]
 #>
 [CmdletBinding()]
 param(
     [string]$Serial,
     [string]$ModuleZip,
+    [string]$ReaperZip,
+    [switch]$NoReaper,
     [switch]$NoRestart,
     [switch]$NoPause
 )
 
 $ErrorActionPreference = 'Stop'
 $script:AdbPath = $null
-$ModuleId = 'panvk_g610'
 $Pkg = 'dev.idroid.panel'
+$DriverId = 'panvk_g610'
+$ReaperId = 'idroid_reap'
 
 function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 function Step($msg) { Write-Host "`n== $msg" -ForegroundColor Cyan }
@@ -39,8 +47,8 @@ function Fail($msg) {
 
 function Find-Adb {
     if ($env:ADB -and (Test-Path $env:ADB)) { return $env:ADB }
-    $cmd = Get-Command adb -ErrorAction SilentlyContinue
-    if ($cmd) { return $cmd.Source }
+    $cmd = Get-Command adb -CommandType Application -ErrorAction SilentlyContinue
+    if ($cmd) { return @($cmd)[0].Path }
     $candidates = @(
         'F:\系统\Android ADB\platform-tools-latest-windows\platform-tools\adb.exe',
         (Join-Path $env:LOCALAPPDATA 'Android\Sdk\platform-tools\adb.exe'),
@@ -65,10 +73,42 @@ function Invoke-Adb {
     }
 }
 
+# 安装一个模块并立刻激活（不重启）。激活 = 把 modules_update/<id> 挪进 modules/<id> + 跑一次 service.sh
+function Install-Module([string]$id, [string]$zip) {
+    if (-not (Test-Path $zip)) { Fail "找不到 $zip" }
+    Say "[$id] $(Split-Path $zip -Leaf)  ($([math]::Round((Get-Item $zip).Length / 1MB, 2)) MB)"
+    $remote = "/data/local/tmp/$id`_kernelsu_module.zip"
+    Say (Invoke-Adb -s $Serial push $zip $remote)
+    $install = Invoke-Adb -s $Serial shell "su -c '/data/adb/ksud module install $remote'"
+    if ($install -notmatch 'installed successfully') {
+        Say $install
+        Fail "[$id] KernelSU 没报告安装成功。"
+    }
+    Say "[$id] 已安装" -ForegroundColor Green
+
+    $activate = @"
+su -c 'if [ -d /data/adb/modules_update/$id ]; then
+         rm -rf /data/adb/modules/$id
+         mv /data/adb/modules_update/$id /data/adb/modules/$id
+       fi
+       rm -f /data/adb/modules/$id/update
+       chmod 0755 /data/adb/modules/$id/bin/* /data/adb/modules/$id/*.sh 2>/dev/null
+       sh /data/adb/modules/$id/service.sh
+       echo "ACTIVATED_$id"'
+"@ -replace "`r`n", "`n"
+    $result = Invoke-Adb -s $Serial shell $activate
+    if ($result -notmatch "ACTIVATED_$id") {
+        Say $result
+        Fail "[$id] 激活失败。"
+    }
+    Say "[$id] 已激活" -ForegroundColor Green
+}
+
 # ------------------------------------------------------------------ main
 Clear-Host
 Say "==============================================="  Yellow
 Say "  PanVK kbase 一键部署   (Mali-G610 / r32p1)"     Yellow
+Say "  驱动模块 + 会话回收模块（互相独立）"                  Yellow
 Say "==============================================="  Yellow
 
 $script:AdbPath = Find-Adb
@@ -77,15 +117,17 @@ if (-not $script:AdbPath) {
 }
 Say "adb : $script:AdbPath"
 
-if (-not $ModuleZip) { $ModuleZip = Join-Path $PSScriptRoot 'panvk_g610_kernelsu_module.zip' }
-if (-not (Test-Path $ModuleZip)) {
-    $alt = Get-ChildItem $PSScriptRoot -Filter '*kernelsu_module.zip' -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($alt) { $ModuleZip = $alt.FullName }
-    else { Fail "找不到模块包 panvk_g610_kernelsu_module.zip（要和本脚本放同一目录）" }
-}
-Say "模块: $(Split-Path $ModuleZip -Leaf)  ($([math]::Round((Get-Item $ModuleZip).Length / 1MB, 2)) MB)"
+if (-not $ModuleZip) { $ModuleZip = Join-Path $PSScriptRoot "$DriverId`_kernelsu_module.zip" }
+if (-not (Test-Path $ModuleZip)) { Fail "找不到驱动模块包 $DriverId`_kernelsu_module.zip（要和本脚本放同一目录）" }
 
-Step "1/5  等待手机连接"
+$reaperReady = $false
+if (-not $NoReaper) {
+    if (-not $ReaperZip) { $ReaperZip = Join-Path $PSScriptRoot "$ReaperId`_kernelsu_module.zip" }
+    if (Test-Path $ReaperZip) { $reaperReady = $true }
+    else { Say "提示：没找到回收模块包，本次只装驱动（加 -NoReaper 可跳过这条提示）。" -ForegroundColor Yellow }
+}
+
+Step "1/6  等待手机连接"
 if (-not $Serial) {
     $deadline = (Get-Date).AddSeconds(120)
     do {
@@ -108,7 +150,7 @@ if (-not $Serial) {
 }
 Say "设备: $Serial" -ForegroundColor Green
 
-Step "2/5  检查 root"
+Step "2/6  检查 root"
 $id = Invoke-Adb -s $Serial shell "su -c id"
 if ($id -notmatch 'uid=0') {
     Say "su 返回： $id" -ForegroundColor Yellow
@@ -117,43 +159,31 @@ if ($id -notmatch 'uid=0') {
 Say "root: uid=0  $(([regex]::Match($id, 'context=\S+')).Value)" -ForegroundColor Green
 
 $ksudPath = Invoke-Adb -s $Serial shell "su -c 'ls /data/adb/ksud'"
-if ($ksudPath -match 'No such file') { Fail "没有 KernelSU（/data/adb/ksud 不存在）。本模块只能用 KernelSU 安装。" }
+if ($ksudPath -match 'No such file') { Fail "没有 KernelSU（/data/adb/ksud 不存在）。这两个模块只能用 KernelSU 安装。" }
 Say "KernelSU: ksud 就绪" -ForegroundColor Green
 
-Step "3/5  安装模块"
-$remoteZip = "/data/local/tmp/$ModuleId`_kernelsu_module.zip"
-Say (Invoke-Adb -s $Serial push $ModuleZip $remoteZip)
-$install = Invoke-Adb -s $Serial shell "su -c '/data/adb/ksud module install $remoteZip'"
-Say $install
-if ($install -notmatch 'installed successfully') {
-    Fail "KernelSU 没报告安装成功，看上面的输出。"
-}
-Say "模块已安装" -ForegroundColor Green
+Step "3/6  安装模块"
+Install-Module $DriverId $ModuleZip
+if ($reaperReady) { Install-Module $ReaperId $ReaperZip }
+else { Say "跳过回收模块（-NoReaper 或打包缺失）" -ForegroundColor DarkGray }
 
-Step "4/5  立即激活（不用重启）"
-$activate = @"
-su -c 'if [ -d /data/adb/modules_update/$ModuleId ]; then
-         rm -rf /data/adb/modules/$ModuleId
-         mv /data/adb/modules_update/$ModuleId /data/adb/modules/$ModuleId
-       fi
-       rm -f /data/adb/modules/$ModuleId/update
-       chmod 0755 /data/adb/modules/$ModuleId/bin/* /data/adb/modules/$ModuleId/*.sh 2>/dev/null
-       sh /data/adb/modules/$ModuleId/service.sh
-       echo ACTIVATED'
-"@ -replace "`r`n", "`n"
-$result = Invoke-Adb -s $Serial shell $activate
-if ($result -notmatch 'ACTIVATED') { Say $result; Fail "激活失败，看上面的输出。" }
-Say "驱动已应用到 iDroid" -ForegroundColor Green
-
-$status = Invoke-Adb -s $Serial shell "su -c 'sh /data/adb/modules/$ModuleId/bin/panvkctl status'"
-Write-Host "`n---------- 当前状态 ----------" -ForegroundColor Cyan
+Step "4/6  查看驱动状态"
+$status = Invoke-Adb -s $Serial shell "su -c 'sh /data/adb/modules/$DriverId/bin/panvkctl status'"
+Write-Host "`n---------- 驱动 ----------" -ForegroundColor Cyan
 Write-Host $status
-Write-Host "------------------------------" -ForegroundColor Cyan
-
 if ($status -notmatch 'module driver installed') { Fail "驱动没装上，状态见上。" }
 if ($status -notmatch 'PANVK') { Say "提示：GPU 驱动模式不是 PANVK（iDroid 可能还没启动过一次）。" -ForegroundColor Yellow }
 
-Step "5/5  重启 iDroid"
+if ($reaperReady) {
+    Step "5/6  查看回收器状态"
+    $rst = Invoke-Adb -s $Serial shell "su -c 'sh /data/adb/modules/$ReaperId/bin/reapctl status'"
+    Write-Host "`n---------- 会话回收 ----------" -ForegroundColor Cyan
+    Write-Host $rst
+    Write-Host "------------------------------" -ForegroundColor Cyan
+}
+else { Step "5/6  跳过回收器" }
+
+Step "6/6  重启 iDroid"
 if (-not $NoRestart) {
     $null = Invoke-Adb -s $Serial shell "am force-stop $Pkg"
     Start-Sleep -Seconds 1
@@ -167,15 +197,18 @@ Write-Host "===============================================" -ForegroundColor Gr
 Write-Host @"
 
 验证（可选）：
-  adb shell su -c 'sh /data/adb/modules/$ModuleId/bin/panvkctl test'
+  adb shell su -c 'sh /data/adb/modules/$DriverId/bin/panvkctl test'
   应看到  pixels matching the cleared colour: 4096 / 4096
           RESULT: GPU round-trip OK -- the driver renders.
 
-模块内命令（su 下）：
-  /data/adb/modules/$ModuleId/bin/panvkctl  status | apply | restore | test | log
+驱动：  /data/adb/modules/$DriverId/bin/panvkctl  status | apply | restore | test | log
+回收：  /data/adb/modules/$ReaperId/bin/reapctl  status | now | force | config | log
+        （KernelSU 模块页上也有一个“动作”按钮，等于 reapctl now）
 
-回滚：KernelSU -> 模块 -> 卸载 $ModuleId （会自动还原 iDroid 原驱动并把模式改回 AUTO）
-app 升级覆盖了驱动？重启手机，或跑一次 panvkctl apply。
+两个模块互不依赖，可以只卸其中一个：
+  驱动：KernelSU -> 模块 -> 卸载 $DriverId（会还原 iDroid 原驱动 + AUTO）
+  回收：KernelSU -> 模块 -> 卸载 $ReaperId（只停掉看门狗，不动驱动）
+iDroid 官方如果修好了会话泄漏，卸载 $ReaperId 就行。
 "@
 Write-Host "`n按任意键关闭..." -ForegroundColor DarkGray
 Wait-Key

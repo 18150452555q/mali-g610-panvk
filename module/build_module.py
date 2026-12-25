@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack module/panvk_g610 into an installable KernelSU module ZIP.
+"""Pack one (or both) module trees into installable KernelSU module ZIPs.
 
 Android unzip implementations treat a backslash in an entry name as a literal character, so a
 ZIP made by PowerShell's Compress-Archive (which writes 'dir\\file') unpacks into flat, unusable
@@ -7,7 +7,10 @@ names.  This writes '/' separated entries and stores Unix modes in external_attr
 and the probe binaries keep their exec bit.
 
 usage:
-    python3 module/build_module.py [--driver PATH] [--tools DIR] [--out PATH]
+    python3 module/build_module.py                     # build both modules
+    python3 module/build_module.py --module panvk_g610
+    python3 module/build_module.py --module idroid_reap
+    python3 module/build_module.py --driver /path/to/libvulkan_panfrost.so
 """
 import argparse
 import hashlib
@@ -18,44 +21,66 @@ import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-MOD = os.path.join(HERE, "panvk_g610")
+DIST = os.path.join(ROOT, "dist")
 
-EXEC = {"service.sh", "uninstall.sh", "lib.sh", "customize.sh", "panvkctl", "vkprobe", "vkclear", "idroid-reap.sh"}
-# files that are generated into the module at pack time (not in git)
-GENERATED = {"driver/libvulkan_panfrost.so", "bin/vkprobe", "bin/vkclear"}
+# Everything in a module dir is shipped; these are added on top of it (generated, not in git).
+DRIVER = os.path.join(DIST, "libvulkan_panfrost-mesa26.3.1-aarch64.so")
+
+MODULES = {
+    "panvk_g610": {
+        "extra": {
+            "driver/libvulkan_panfrost.so": DRIVER,
+            "bin/vkprobe": os.path.join(ROOT, "tools", "vkprobe"),
+            "bin/vkclear": os.path.join(ROOT, "tools", "vkclear"),
+        },
+        "required": ["module.prop", "service.sh", "uninstall.sh", "lib.sh", "bin/panvkctl"],
+    },
+    "idroid_reap": {
+        "extra": {},
+        "required": ["module.prop", "service.sh", "uninstall.sh", "action.sh",
+                     "reap.sh", "watchdog.sh", "bin/reapctl"],
+    },
+}
+
+EXEC = {
+    "service.sh", "uninstall.sh", "lib.sh", "customize.sh", "action.sh",
+    "reap.sh", "watchdog.sh", "panvkctl", "reapctl", "vkprobe", "vkclear",
+}
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--driver", default=os.path.join(ROOT, "dist", "libvulkan_panfrost-mesa26.3.1-aarch64.so"))
-    ap.add_argument("--tools", default=os.path.join(ROOT, "tools"))
-    ap.add_argument("--out", default=os.path.join(ROOT, "dist", "panvk_g610_kernelsu_module.zip"))
-    a = ap.parse_args()
+def build(name, driver):
+    spec = MODULES[name]
+    moddir = os.path.join(HERE, name)
+    out = os.path.join(DIST, "%s_kernelsu_module.zip" % name)
 
-    if not os.path.isfile(a.driver):
-        sys.exit("driver not found: %s (see dist/ or docs/03)" % a.driver)
-
-    entries = []  # (arcname, source-path)
-    for root, dirs, names in os.walk(MOD):
+    entries = []
+    for root, dirs, names in os.walk(moddir):
         dirs.sort()
         for n in sorted(names):
             p = os.path.join(root, n)
-            rel = os.path.relpath(p, MOD).replace(os.sep, "/")
+            rel = os.path.relpath(p, moddir).replace(os.sep, "/")
             entries.append((rel, p))
-    entries.append(("driver/libvulkan_panfrost.so", a.driver))
-    for tool in ("vkprobe", "vkclear"):
-        p = os.path.join(a.tools, tool)
-        if os.path.isfile(p):
-            entries.append(("bin/" + tool, p))
-        else:
-            print("warning: %s missing, the module's self-test will not work" % p)
+
+    for rel, src in spec["extra"].items():
+        src = driver if rel.endswith("libvulkan_panfrost.so") and driver else src
+        if not os.path.isfile(src):
+            if name == "panvk_g610" and rel.startswith("bin/"):
+                print("  warning: %s missing, the module's self-test will not work" % src)
+                continue
+            sys.exit("  missing %s for module %s" % (src, name))
+        entries.append((rel, src))
+
+    have = {rel for rel, _ in entries}
+    for req in spec["required"]:
+        if req not in have:
+            sys.exit("  module %s is missing %s" % (name, req))
 
     entries.sort(key=lambda t: (t[0] != "module.prop", t[0]))
 
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    if os.path.exists(a.out):
-        os.remove(a.out)
-    with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    os.makedirs(DIST, exist_ok=True)
+    if os.path.exists(out):
+        os.remove(out)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for rel, p in entries:
             mode = 0o755 if os.path.basename(rel) in EXEC else 0o644
             zi = zipfile.ZipInfo(rel)
@@ -65,14 +90,28 @@ def main() -> int:
             with open(p, "rb") as f:
                 z.writestr(zi, f.read())
 
-    names = [i.filename for i in zipfile.ZipFile(a.out).infolist()]
+    names = [i.filename for i in zipfile.ZipFile(out).infolist()]
     assert "module.prop" in names, "module.prop must be at the ZIP root"
     assert not any("\\" in n for n in names), "backslash in an entry name"
 
-    print("wrote %s (%d bytes)" % (a.out, os.path.getsize(a.out)))
-    for i in zipfile.ZipFile(a.out).infolist():
+    print("wrote %s (%d bytes)" % (out, os.path.getsize(out)))
+    for i in zipfile.ZipFile(out).infolist():
         print("  %-42s %10d  mode=%o" % (i.filename, i.file_size, (i.external_attr >> 16) & 0o777))
-    print("sha256 %s" % hashlib.sha256(open(a.out, "rb").read()).hexdigest())
+    print("  sha256 %s" % hashlib.sha256(open(out, "rb").read()).hexdigest())
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--module", default="all", choices=sorted(MODULES) + ["all"])
+    ap.add_argument("--driver", default=DRIVER)
+    a = ap.parse_args()
+
+    names = sorted(MODULES) if a.module == "all" else [a.module]
+    for n in names:
+        print("== %s" % n)
+        build(n, a.driver)
+        print()
     return 0
 
 

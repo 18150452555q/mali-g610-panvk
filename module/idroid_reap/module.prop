@@ -1,0 +1,6 @@
+id=idroid_reap
+name=iDroid session reaper
+version=v1.0-2026-12-25
+versionCode=1
+author=lead@DSH
+description=独立模块：回收 iDroid（dev.idroid.panel）泄漏的 libikernel 会话进程。实测启动 10 秒内泄漏 107 个、峰值 170+，会把 2.6 GB 空闲内存吃到 50 MB。默认每 60 秒检查一次：会话进程数 >= 40 且可用内存 < 600 MB 且 iDroid 不在前台，才执行 force-stop。阈值写在 /data/adb/idroid_reap/config。与 PanVK 驱动模块完全独立：iDroid 修好之后直接卸载本模块即可，不影响驱动。

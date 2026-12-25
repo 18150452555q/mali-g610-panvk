@@ -64,11 +64,23 @@ panvk_apply() {
    _libdir=$(panvk_libdir) || { panvk_log "iDroid ($PANVK_PKG) not installed, nothing to do"; return 0; }
    _target=$_libdir/$PANVK_DRV_NAME
 
-   if [ ! -f "$PANVK_BACKUP" ] && ! panvk_same "$_target" "$PANVK_DRV"; then
-      if cp -f "$_target" "$PANVK_BACKUP" 2>/dev/null; then
-         panvk_log "backed up the app's driver -> $PANVK_BACKUP ($(stat -c %s "$PANVK_BACKUP") bytes)"
-      else
-         panvk_log "WARNING: could not back up $_target"
+   # Back up the app's own driver. Refresh it when the app was updated: an update replaces the
+   # file with a NEW stock driver, so the old backup no longer describes what to restore.
+   # (target != module driver) and (target != what we already backed up) => fresh stock from an
+   # app update, or first run.
+   if [ -f "$_target" ] && ! panvk_same "$_target" "$PANVK_DRV"; then
+      if [ ! -f "$PANVK_BACKUP" ]; then
+         if cp -f "$_target" "$PANVK_BACKUP" 2>/dev/null; then
+            panvk_log "backed up the app's driver -> $PANVK_BACKUP ($(stat -c %s "$PANVK_BACKUP") bytes)"
+         else
+            panvk_log "WARNING: could not back up $_target"
+         fi
+      elif ! panvk_same "$_target" "$PANVK_BACKUP"; then
+         if cp -f "$_target" "$PANVK_BACKUP" 2>/dev/null; then
+            panvk_log "app update detected: refreshed the backup from the new stock driver ($(stat -c %s "$PANVK_BACKUP") bytes)"
+         else
+            panvk_log "WARNING: could not refresh the backup from $_target"
+         fi
       fi
    fi
 

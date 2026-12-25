@@ -55,8 +55,13 @@ log)
    cat "$PANVK_LOG" 2>/dev/null || echo "no log yet"
    ;;
 reap)
+   # 回收器已经拆成独立模块，这里只做转发，方便记忆
    shift
-   sh "$MODDIR/bin/idroid-reap.sh" "$@"
+   if [ -x /data/adb/modules/idroid_reap/reap.sh ]; then
+      sh /data/adb/modules/idroid_reap/reap.sh "$@"
+   else
+      echo "会话回收器是独立模块：装 dist/idroid_reap_kernelsu_module.zip 之后再用。"
+   fi
    ;;
 *)
    echo "usage: panvkctl status|apply|restore|test|log|reap [--force|--status]"
