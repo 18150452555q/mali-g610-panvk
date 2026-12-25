@@ -59,12 +59,16 @@ app 升级、多用户、不同机型的路径变化都不影响。
 | `check_encoding.py` | 检查所有文本文件：`.ps1` 必须 UTF-8 带 BOM、`.bat` 纯 CRLF、其它文件无 CRLF 且能按 UTF-8 解码。`--fix-eol` 可顺手把 CRLF 改成 LF |
 | `checksums.py` | 重新生成仓库根目录的 `校验和.txt` |
 | `sync_sources.py` | 把各模块源码同步到 `驱动模块/源码/`、`修复内存泄露/源码/`，让每个成品目录自包含；`--check` 验证是否走样 |
+| `linkcheck.py` | 检查所有 markdown 里的相对链接能否解析（GitHub 上点得开）；`http(s)`/锚点跳过 |
+| `validate_templates.py` | 校验 `.github/ISSUE_TEMPLATE/*.yml` 的 YAML 语法与必备字段（需要 `pyyaml`） |
 
 ```sh
 python3 scripts/check_encoding.py
 python3 scripts/checksums.py
 python3 scripts/sync_sources.py          # 刷新成品目录里的源码副本
 python3 scripts/sync_sources.py --check  # 只检查有没有走样
+python3 scripts/linkcheck.py             # 死链检查
+python3 scripts/validate_templates.py    # issue 模板校验（需 pyyaml）
 ```
 
 这两个是踩坑之后加的：某次 `.ps1` 存成无 BOM 的 UTF-8，PowerShell 5.1 按 ANSI 读，
