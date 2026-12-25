@@ -4,7 +4,7 @@
 [![Device](https://img.shields.io/badge/device-Mali--G610%20%2F%20MT6895-blue.svg)](#)
 [![kbase UAPI](https://img.shields.io/badge/kbase%20UAPI-1.5-green.svg)](#)
 
-**直接下载**：见 [Releases](https://github.com/18150452555q/mali-g610-panvk/releases)；或从仓库里拿 —— 驱动 [`驱动模块/panvk_g610_kernelsu_module.zip`](驱动模块/panvk_g610_kernelsu_module.zip)、回收器 [`修复内存泄露/idroid_reap_kernelsu_module.zip`](修复内存泄露/idroid_reap_kernelsu_module.zip)、Windows 一键 [`一键部署/PanVK_G610_一键部署包.zip`](一键部署/PanVK_G610_一键部署包.zip)。
+**直接下载**（`v1.0`）：[Releases](https://github.com/18150452555q/mali-g610-panvk/releases/tag/v1.0) 里的 `panvk_g610_kernelsu_module.zip` / `idroid_reap_kernelsu_module.zip` / `PanVK_G610_one_click_deploy.zip`。也可以直接从仓库拿：或从仓库里拿 —— 驱动 [`驱动模块/panvk_g610_kernelsu_module.zip`](驱动模块/panvk_g610_kernelsu_module.zip)、回收器 [`修复内存泄露/idroid_reap_kernelsu_module.zip`](修复内存泄露/idroid_reap_kernelsu_module.zip)、Windows 一键 [`一键部署/PanVK_G610_一键部署包.zip`](一键部署/PanVK_G610_一键部署包.zip)。
 
 Getting Mesa's **PanVK** Vulkan driver to actually run on a MediaTek Dimensity 8100
 (Redmi Note 11T Pro+, `xagapro`) — ARM Mali-G610 MC6 behind the vendor **kbase** node
