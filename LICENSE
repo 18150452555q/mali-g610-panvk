@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 the PanVK-on-Mali-G610 contributors
+Copyright (c) 2026 18150452555q
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,15 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers the original work in this repository (the KernelSU module,
-the probe tools, the deployer scripts, and the documentation).
-
-Bundled third-party binaries and headers are NOT covered by it; each keeps its
-own license. See THIRD_PARTY.md for details, in particular:
-
-  * Mesa / PanVK (libvulkan_panfrost.so) - MIT, Copyright (C) Mesa contributors
-  * ARM Mali kbase UAPI headers         - used for interoperability; see THIRD_PARTY.md
-  * KernelSU                           - GPL-2.0 (the module runs inside it, nothing is bundled)
