@@ -101,6 +101,33 @@ su -c 'echo MIN_PROCS=60 >> /data/adb/idroid_reap/config'
 KernelSU → 模块 → 卸载 `idroid_reap`（下次开机执行 `uninstall.sh`，只停看门狗，别的都不动）。
 想立刻停：`su -c 'sh /data/adb/modules/idroid_reap/uninstall.sh'`。
 
+## 源码在哪（`源码/`）
+
+```
+源码/idroid_reap/               <- 模块本体（就是 zip 里的内容）
+├── module.prop                 id / 版本 / 描述（含默认阈值说明）
+├── customize.sh                安装时：打印说明、补执行位
+├── service.sh                  开机：等 boot_completed → setsid 拉起 watchdog
+├── watchdog.sh                 后台循环：每 INTERVAL 秒跑一次 reap.sh --auto
+├── reap.sh                     **核心**：数会话、判断三个压力信号、执行 force-stop
+├── action.sh                   KernelSU 模块页的「动作」按钮
+├── uninstall.sh                卸载：停看门狗（cmdline 扫描兜底）
+└── bin/reapctl                 命令行：status / now / force / config / log
+```
+
+**这份 `源码/` 是从仓库 `module/idroid_reap/` 自动复制过来的**
+（`python3 scripts/sync_sources.py`），跟 zip 内容永远一致，`--check` 可以验证。
+
+重新打包：
+
+```sh
+python3 scripts/sync_sources.py
+python3 module/build_module.py --module idroid_reap
+```
+
+想改判断阈值**不用改源码**：直接编辑手机上的 `/data/adb/idroid_reap/config`，
+下一轮就生效。改源码反而要先重新打包、重装模块。
+
 ---
 
 # 踩过的坑

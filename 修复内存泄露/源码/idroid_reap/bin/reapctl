@@ -1,0 +1,39 @@
+#!/system/bin/sh
+# reapctl —— 手动控制 iDroid 会话回收器
+#
+#   su -c reapctl status     看会话数 / 可用内存 / swap / 看门狗是否在跑
+#   su -c reapctl now        安全回收（iDroid 前台会拒绝）
+#   su -c reapctl force      强制回收（会关掉 iDroid）
+#   su -c reapctl config     查看/编辑阈值
+#   su -c reapctl log        看最近日志
+MODDIR=$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)
+[ -x "$MODDIR/reap.sh" ] || MODDIR=/data/adb/modules/idroid_reap
+PERSIST=/data/adb/idroid_reap
+
+case "$1" in
+status) sh "$MODDIR/reap.sh" --status ;;
+now)
+   pkg=dev.idroid.panel
+   if dumpsys activity activities 2>/dev/null | grep -m1 -i 'ResumedActivity' | grep -q "$pkg"; then
+      echo "iDroid 在前台，已拒绝。要强制请用: reapctl force"
+      exit 1
+   fi
+   sh "$MODDIR/reap.sh" --force
+   ;;
+force) sh "$MODDIR/reap.sh" --force ;;
+config)
+   echo "配置文件: $PERSIST/config"
+   echo "----------------------------------------"
+   cat "$PERSIST/config" 2>/dev/null
+   echo "----------------------------------------"
+   echo "改完存盘即可，看门狗下一轮生效。例如把阈值调激进："
+   echo "  echo MIN_PROCS=20 >> $PERSIST/config"
+   echo "  echo MIN_AVAIL_MB=1200 >> $PERSIST/config"
+   echo "临时关掉自动回收："
+   echo "  sed -i 's/^ENABLED=1/ENABLED=0/' $PERSIST/config"
+   ;;
+log) tail -40 "$PERSIST/reap.log" 2>/dev/null || echo "还没有日志" ;;
+*)
+   echo "usage: reapctl status|now|force|config|log"
+   ;;
+esac

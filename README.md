@@ -152,10 +152,12 @@ README.md                     this file
   panvk_g610_kernelsu_module.zip
   libvulkan_panfrost-mesa26.3.1-aarch64.so      the driver inside the module
   libvulkan_panfrost-f4343750-tiler16.so        research only: patched old fork, still fails
+  源码/                          the module + tool sources, kept in step with the zip
 
 修复内存泄露/                   ★ iDroid session reaper module (independent)
   README.md                     the leak, the thresholds, 7 pitfalls
   idroid_reap_kernelsu_module.zip
+  源码/                          the module sources, kept in step with the zip
 
 一键部署/                       ★ one-click Windows installer (installs both, no reboot)
   README.md

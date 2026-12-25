@@ -110,7 +110,15 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--module", default="all", choices=sorted(MODULES) + ["all"])
     ap.add_argument("--driver", default=DRIVER)
+    ap.add_argument("--no-sync", action="store_true",
+                    help="skip refreshing <module folder>/源码/ copies")
     a = ap.parse_args()
+
+    # Keep the self-contained 源码/ copies in step with module/ before packing.
+    if not a.no_sync:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "sync_sources.py")],
+                       check=False)
 
     names = sorted(MODULES) if a.module == "all" else [a.module]
     for n in names:

@@ -86,6 +86,39 @@ su -c '/data/adb/modules/panvk_g610/bin/panvkctl status|apply|restore|test|log'
 | `panvk_g610_kernelsu_module.zip` | 就是模块，装这个 |
 | `libvulkan_panfrost-mesa26.3.1-aarch64.so` | 模块里那份驱动的原件，想手动塞也可以（见 `scripts/install_working_driver.sh`） |
 | `libvulkan_panfrost-f4343750-tiler16.so` | **仅供研究**：旧 fork（f4343750）+ 把 24 字节改成 16 字节的一处二进制补丁。它只能让设备创建往前走一步，仍然过不了 CS 指令流那一关，不能日常用 |
+| `源码/` | 这个模块的全部源码 + 用到的工具，见下 |
+
+## 源码在哪（`源码/`）
+
+```
+源码/
+├── panvk_g610/                 <- 模块本体（就是 zip 里的内容）
+│   ├── module.prop             id / 名字 / 版本 / 描述
+│   ├── customize.sh            安装时：打印说明、补执行位
+│   ├── service.sh              每次开机：等 boot_completed 后调用 panvk_apply
+│   ├── uninstall.sh            卸载时：还原 iDroid 原驱动 + AUTO
+│   ├── lib.sh                  核心逻辑（找 app 目录、原子替换、改 pref、备份、急救脚本）
+│   └── bin/panvkctl            命令行：status / apply / restore / test / log
+├── src/patch_driver.py         那把 24 字节改成 16 字节的二进制补丁工具（生成本目录那个 tiler16.so）
+├── src/vkprobe.c               自检工具：dlopen 驱动 → vkCreateDevice，打印版本/feature
+├── src/vkclear.c               自检工具：GPU 清屏 + 回读 + 逐像素校验
+└── patches/0001-...patch       给源码构建用的补丁（ENOTTY 时回退 16 字节）
+```
+
+**这个 `源码/` 是从仓库的 `module/panvk_g610/`、`src/`、`patches/` 自动复制过来的**
+（`python3 scripts/sync_sources.py`），所以它和 zip 内容永远一致；
+`--check` 可以验证有没有走样。
+
+改完源码重新打包：
+
+```sh
+python3 scripts/sync_sources.py          # 刷新这份副本
+python3 module/build_module.py --module panvk_g610
+```
+
+> 注意：真正的驱动（`libvulkan_panfrost-*.so`）是编译出来的二进制，源码不在这里 —
+> 它是 Mesa / PanVK 的构建产物。上游和这个 fork 的编译方法见仓库 `patches/README.md`
+> 与 `docs/03-复现与验证.md`。
 
 ---
 

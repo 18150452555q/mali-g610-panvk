@@ -1,0 +1,69 @@
+#!/system/bin/sh
+# panvkctl - control the PanVK kbase module by hand.
+#   su -c panvkctl status     where things stand
+#   su -c panvkctl apply      install the driver + select PANVK now (also runs at boot)
+#   su -c panvkctl restore    put the app's original driver back, mode AUTO
+#   su -c panvkctl test       run the GPU clear+readback self-test with the installed driver
+#   su -c panvkctl log        show the apply log
+#   su -c panvkctl reap       free RAM from iDroid's leaked session processes (see docs/06)
+MODDIR=$(cd "$(dirname "$0")/.." 2>/dev/null && pwd)
+MODDIR=${MODDIR:-/data/adb/modules/panvk_g610}
+. "$MODDIR/lib.sh"
+export PATH=/system/bin:/system/xbin:/vendor/bin:/data/adb/ksu/bin:$PATH
+
+sha() { command -v sha256sum >/dev/null 2>&1 && sha256sum "$1" 2>/dev/null | cut -c1-16 || echo "-"; }
+
+case "$1" in
+status)
+   echo "module      : $MODDIR"
+   grep -E '^(version|description)=' "$MODDIR/module.prop" 2>/dev/null | sed 's/^/  /'
+   echo "module drv  : $PANVK_DRV ($(stat -c %s "$PANVK_DRV" 2>/dev/null) bytes, $(sha "$PANVK_DRV"))"
+   LIBDIR=$(panvk_libdir)
+   if [ -n "$LIBDIR" ]; then
+      echo "iDroid libs : $LIBDIR"
+      T=$LIBDIR/$PANVK_DRV_NAME
+      echo "  target    : $(stat -c %s "$T" 2>/dev/null) bytes, $(sha "$T")"
+      if panvk_same "$T" "$PANVK_DRV"; then echo "  state     : module driver installed"; else echo "  state     : app driver (NOT the module's)"; fi
+   else
+      echo "iDroid      : not installed"
+   fi
+   if [ -f "$PANVK_BACKUP" ]; then
+      echo "backup      : $PANVK_BACKUP ($(stat -c %s "$PANVK_BACKUP") bytes, $(sha "$PANVK_BACKUP"))"
+   else
+      echo "backup      : none yet (nothing replaced)"
+   fi
+   P=$(panvk_prefs)
+   [ -n "$P" ] && echo "gpu mode    : $(grep -o 'gpu_driver_mode">[^<]*' "$P" | cut -d'>' -f2)"
+   [ -f "$PANVK_LOG" ] && { echo "last apply  :"; tail -4 "$PANVK_LOG" | sed 's/^/  /'; }
+   ;;
+apply)
+   panvk_apply && echo "applied -- restart iDroid to pick it up"
+   ;;
+restore)
+   panvk_restore && echo "restored"
+   ;;
+test)
+   DRV=$PANVK_DRV
+   LIBDIR=$(panvk_libdir)
+   [ -n "$LIBDIR" ] && [ -f "$LIBDIR/$PANVK_DRV_NAME" ] && DRV=$LIBDIR/$PANVK_DRV_NAME
+   echo "self-test against $DRV"
+   "$MODDIR/bin/vkprobe" "$DRV"
+   echo
+   "$MODDIR/bin/vkclear" "$DRV"
+   ;;
+log)
+   cat "$PANVK_LOG" 2>/dev/null || echo "no log yet"
+   ;;
+reap)
+   # 回收器已经拆成独立模块，这里只做转发，方便记忆
+   shift
+   if [ -x /data/adb/modules/idroid_reap/reap.sh ]; then
+      sh /data/adb/modules/idroid_reap/reap.sh "$@"
+   else
+      echo "会话回收器是独立模块：装 dist/idroid_reap_kernelsu_module.zip 之后再用。"
+   fi
+   ;;
+*)
+   echo "usage: panvkctl status|apply|restore|test|log|reap [--force|--status]"
+   ;;
+esac
