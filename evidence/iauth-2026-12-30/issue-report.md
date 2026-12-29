@@ -212,3 +212,40 @@ body=<?xml version="1.0" encoding="UTF-8"?>
 hook `AKURLSession` 的 `URLSession:dataTask:didReceiveData:` 与
 `URLSession:task:didCompleteWithError:` 即可，用
 `NSURLSession` 的 `dataTaskWithRequest:completionHandler:` 是抓不到的（akd 不走那条路径）。
+
+---
+
+## 附录：一台「被 Apple 接受」的真实环境参考值（2026-12-30 02:53）
+
+同一台 Windows 宿主上的 macOS 虚拟机（reims-vgpu，macOS 14.8.9）**已用同一个
+Apple 账户 `gxdianjianshe@qq.com` 登录成功**（DSID 21915656838）。它的环境参数如下，
+可作为 iAuth 伪造环境的对照：
+
+| 字段 | 真实 Mac（Apple 接受 ✅） | iAuth 伪造（Apple 拒绝 ❌） |
+|---|---|---|
+| `hw.model` | `iMac20,1` | `MacBookPro13,3` / `MacBookPro18,1` |
+| 序列号 | `C02HQGYHPN5T`（12 位，Intel 格式） | `EXETTZ0AP6`（10 位，`arc4random` 派生） |
+| SystemVersion | `14.8.9` | 自称 `26.6` |
+| BuildVersion | `23J631` | 自称 `25F84` |
+| Hardware UUID | `48B3D9DD-5EFC-59D0-8D09-E65943E82E66` | `0DD54E1A-4DB4-452B-B7D6-EAB7E984CF40`（随机） |
+| 时区 | `Asia/Shanghai` | `X-Apple-I-TimeZone: UTC`（硬编码） |
+| Locale | 跟随系统 | `en_US`（硬编码） |
+
+### 已验证无效的两个改法
+
+1. **换机型**：`MacBookPro13,3`（2016，跑不了 macOS 26）与 `MacBookPro18,1`
+   （2021 M1 Pro，能跑）两次的 433 响应**逐字节相同**（348 B，`ec=-29004`）。
+   机型与所报 macOS 版本是否自洽，**不是** -29004 的成因。
+2. **只改请求头**：用运行时覆盖让 `AuthCompat` 在请求头里换成真实
+   `<iMac20,1> <Mac OS X;14.8.9;23J631>`，但 `anisetted` 的 provisioning
+   仍用自身硬编码串 —— 造成「provision 用 A、请求用 B」的新不一致，反而更糟。
+   已撤销该覆盖。
+
+### 由此得到的两个方向
+
+* 若要真正替换环境，必须重建 `idroid-anisetted`（`kClientInfoGsa` 在
+  `idroid_anisetted.mm` L68，被 L565 的 `/v1/anisette` 响应与 L1710 的
+  provisioning 请求共用），并同时处理 `derive_serial_number()` 让序列号格式与机型匹配。
+  重建需要先跑 `build_deps.sh` 生成 mbedtls + apple-auth 静态库。
+* 或者先排除**账号维度**：用另一个 Apple ID 在这台 iDroid 上试一次。
+  若另一个账号成功，则 -29004 与账号安全状态有关，而非环境伪造。
