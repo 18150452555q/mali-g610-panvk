@@ -35,6 +35,7 @@ set ADB=F:\path\to\adb.exe && 一键部署.bat
 | `install_working_driver.sh` | 把指定 `.so` 装进 iDroid（自动定位 `nativeLibraryDir`、备份原驱动、设 `PANVK`）；`--rollback` 还原 |
 | `rollback_idroid_driver.sh` | `install_working_driver.sh --rollback` 的快捷方式 |
 | `verify.sh` | 自检：`vkprobe` + `vkclear`，输出 `VERIFY OK` / `VERIFY FAILED` |
+| `prepare-gaming.sh` | 开游戏前清一遍：回收 iDroid 会话、可选停掉后台大户、丢页面缓存，前后各报 loadavg/内存/PSI/D 状态。停在最前的是 `BACKGROUND_APPS` 列表，按需改 |
 | `idroid-reap.sh` | 单文件版回收器（不装模块时用）；默认 iDroid 在前台不动手；`--status` / `--force` |
 
 典型用法：

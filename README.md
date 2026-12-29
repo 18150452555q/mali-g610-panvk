@@ -227,6 +227,13 @@ Measured on this device (details and raw numbers in [docs/06-性能分析.md](do
 * **Mesa's shader cache never initialises** here: `Failed to create //.cache` because
   `XDG_CACHE_HOME` is unset, so every process recompiles every shader on cold start.
   Worth setting to a writable dir on the iDroid side.
+* **The CPU is not the problem either, but it is not idle.** Measured on 0.13.0: loadavg
+  13.7/18.7/21.6 on 8 cores while only 1 task was runnable -- 11 were in D state waiting on
+  swap I/O and `kswapd0` was burning 250% CPU. Cleaning up (reap + stop background apps)
+  took available RAM 2039 -> 4354 MB, swap 2956 -> 1606 MB and CPU PSI avg10 6.10% -> 1.05%.
+  `scripts/prepare-gaming.sh` does exactly that. Also note the CPU frequency ceiling is
+  locked below spec (1400/2550/2350 MHz vs 2000/2850/2850) and root cannot raise it.
+  See `docs/11-为什么卡-CPU与内存实测.md`.
 * **Do not touch the GPU clock.** `devfreq` reports `max 747 MHz governor dummy` but the real
   DVFS is MediaTek's gpufreq and reaches 852 MHz under load. Pinning min to 747 and switching to
   `performance` made fill rate *worse* (61.5 -> 44.4 Gpix/s).
