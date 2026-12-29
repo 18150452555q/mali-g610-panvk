@@ -212,6 +212,24 @@ launch on 0.13.0, plateau 160–190), and that is what makes it stutter, not the
 
 Details and numbers: [`docs/10-0.13.0-官方驱动已可用.md`](docs/10-0.13.0-官方驱动已可用.md).
 
+## What the app still gets wrong (0.13.0-100, measured)
+
+[`docs/12-作者遗留bug清单.md`](docs/12-作者遗留bug清单.md) has the full evidence. Summary:
+
+* **Session leak is the whole story.** 136–190 `libikernel.so` sessions, each ~13 MB **Pss**
+  (RSS looks like 14.8 GB but they share one iOS runtime), ~2000–2700 threads total,
+  **1.87 GB Pss** at 136 sessions. They all die together, so there is no gentle option —
+  only `force-stop`.
+* **It takes the rest of the phone down with it.** LMKD kills unrelated system services:
+  `Kill 'com.modemdebug' ... reason: device is in direct reclaim and thrashing (22%)`,
+  then `gnss.polaris` / `ModemDebugService` keep getting rescheduled for mem-pressure-event.
+* **Not bugs** (checked and ruled out): `gpuhost` shows 1.6 GB RSS in some moments but its
+  **Pss is 85 MB** — that was page cache, reclaimed under pressure. The 28 GB data directory
+  is the iOS rootfs, not garbage.
+* One low-severity oddity: `MTLCompilerService` is denied `FIOMAPSRANGES` on its own
+  `/proc/<pid>/maps` by SELinux. Seen once, no compiler errors afterwards, so it has a
+  fallback — but it is the first place to look if shaders ever misbehave.
+
 ## Performance — where the stutter actually comes from
 
 Measured on this device (details and raw numbers in [docs/06-性能分析.md](docs/06-性能分析.md)):
