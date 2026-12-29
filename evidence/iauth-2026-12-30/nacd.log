@@ -1,0 +1,28 @@
+[21:24:36.611] START  idroid-nacd v0.7.0 pid=109 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:24:36.788] READY  listening on http://127.0.0.1:19836
+[21:24:42.812] FETCH  extracting macOS 27.0.1 (26A434) AppleAccount via HTTP Range...
+[21:27:43.991] FETCH  cached verified AppleAccount_26A434 (4771992 B sha256=3ce4f8abcfadbd17 dl=55.13MB reqs=61 in 181173ms)
+[21:28:28.552] START  idroid-nacd v0.7.0 pid=110 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:28:28.761] READY  listening on http://127.0.0.1:19836
+[21:30:11.836] START  idroid-nacd v0.7.0 pid=106 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:30:12.204] READY  listening on http://127.0.0.1:19836
+[21:42:33.292] START  idroid-nacd v0.7.0 pid=105 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:42:33.664] READY  listening on http://127.0.0.1:19836
+[21:44:50.771] START  idroid-nacd v0.7.0 pid=105 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:44:50.931] READY  listening on http://127.0.0.1:19836
+[21:45:02.019] START  idroid-nacd v0.7.0 pid=95 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[21:45:02.303] READY  listening on http://127.0.0.1:19836
+[23:03:15.215] START  idroid-nacd v0.7.0 pid=96 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[23:03:15.845] READY  listening on http://127.0.0.1:19836
+[23:18:15.504] START  idroid-nacd v0.7.0 pid=102 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[23:18:15.797] READY  listening on http://127.0.0.1:19836
+[23:19:04.729] START  idroid-nacd v0.7.0 pid=100 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[23:19:05.018] READY  listening on http://127.0.0.1:19836
+[23:47:38.891] START  idroid-nacd v0.7.0 pid=104 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[23:47:38.961] READY  listening on http://127.0.0.1:19836
+[23:51:07.046] START  idroid-nacd v0.7.0 pid=105 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[23:51:07.489] READY  listening on http://127.0.0.1:19836
+[00:48:52.758] START  idroid-nacd v0.7.0 pid=105 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[00:48:53.013] READY  listening on http://127.0.0.1:19836
+[00:50:28.312] START  idroid-nacd v0.7.0 pid=110 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=19836 (Unicorn ARM64)
+[00:50:28.489] READY  listening on http://127.0.0.1:19836

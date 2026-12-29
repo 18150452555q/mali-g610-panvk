@@ -1,0 +1,1401 @@
+[21:24:31.352] [accountsd:66] v0.7.0 loaded in pid=66 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:24:31.500] [accountsd:66] HOOK   5 C function(s) hooked
+[21:24:31.504] [accountsd:66] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:24:31.712] [accountsd:66] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:24:33.015] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:24:33.114] [identityservicesd:74] HOOK   2 C function(s) hooked
+[21:24:33.120] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:24:33.742] [mobileactivationd:90] v0.7.0 loaded in pid=90 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:24:33.804] [mobileactivationd:90] installed 2 MAD hooks
+[21:24:35.560] [cloudd:97] v0.7.0 loaded in pid=97 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:24:35.664] [apsd:101] v0.7.0 loaded in pid=101 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:24:35.807] [apsd:101] HOOK   2 C function(s) hooked
+[21:24:35.836] [cloudd:97] HOOK   2 C function(s) hooked
+[21:24:35.838] [cloudd:97] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:24:36.397] [cdpd:99] v0.7.0 loaded in pid=99 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:24:36.494] [cdpd:99] HOOK   2 C function(s) hooked
+[21:24:36.570] [cdpd:99] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:24:39.214] [akd:124] v0.7.0 loaded in pid=124 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:24:39.378] [akd:124] HOOK   2 C function(s) hooked
+[21:24:39.383] [akd:124] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:24:40.548] [jetpackassetd:122] v0.7.0 loaded in pid=122 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:24:40.578] [storekitd:130] v0.7.0 loaded in pid=130 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:24:40.598] [jetpackassetd:122] HOOK   5 C function(s) hooked
+[21:24:40.611] [jetpackassetd:122] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:40.616] [storekitd:130] HOOK   5 C function(s) hooked
+[21:24:40.629] [storekitd:130] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:40.974] [amsaccountsd:118] v0.7.0 loaded in pid=118 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:24:41.128] [amsaccountsd:118] HOOK   5 C function(s) hooked
+[21:24:41.140] [amsaccountsd:118] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:41.550] [amsaccountsd:118] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:41.695] [appleaccountd:127] v0.7.0 loaded in pid=127 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:24:41.767] [appleaccountd:127] HOOK   2 C function(s) hooked
+[21:24:41.768] [appleaccountd:127] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:24:43.175] [appstored:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:24:43.274] [appstored:126] HOOK   5 C function(s) hooked
+[21:24:43.309] [appstored:126] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:43.565] [itunesstored:141] v0.7.0 loaded in pid=141 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:24:43.625] [itunesstored:141] HOOK   5 C function(s) hooked
+[21:24:43.628] [itunesstored:141] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:24:45.521] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:24:45.706] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:24:45.709] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:24:48.957] [appstored:126] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:24:53.496] [installd:163] v0.7.0 loaded in pid=163 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:24:53.508] [installd:163] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:24:53.757] [akd:124] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:24:53.842] [akd:124] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:24:57.775] [akd:124] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:25:04.929] [akd:124] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:25:37.470] [weatherd:213] v0.7.0 loaded in pid=213 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:25:37.633] [weatherd:213] HOOK   3 C function(s) hooked
+[21:25:37.674] [weatherd:213] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:24.232] [accountsd:65] v0.7.0 loaded in pid=65 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:28:24.301] [accountsd:65] HOOK   5 C function(s) hooked
+[21:28:24.309] [accountsd:65] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:28:24.590] [accountsd:65] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:28:25.847] [identityservicesd:75] v0.7.0 loaded in pid=75 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:28:25.915] [identityservicesd:75] HOOK   2 C function(s) hooked
+[21:28:25.947] [identityservicesd:75] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:28:26.266] [mobileactivationd:90] v0.7.0 loaded in pid=90 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:28:26.269] [mobileactivationd:90] installed 2 MAD hooks
+[21:28:27.611] [apsd:99] v0.7.0 loaded in pid=99 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:28:27.622] [apsd:99] HOOK   2 C function(s) hooked
+[21:28:27.640] [cloudd:96] v0.7.0 loaded in pid=96 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:28:27.873] [cloudd:96] HOOK   2 C function(s) hooked
+[21:28:27.874] [cloudd:96] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:28:28.658] [cdpd:103] v0.7.0 loaded in pid=103 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:28:28.731] [cdpd:103] HOOK   2 C function(s) hooked
+[21:28:28.741] [cdpd:103] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:28:31.541] [storekitd:133] v0.7.0 loaded in pid=133 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:28:31.578] [storekitd:133] HOOK   5 C function(s) hooked
+[21:28:31.610] [storekitd:133] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:31.790] [jetpackassetd:125] v0.7.0 loaded in pid=125 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:28:31.863] [jetpackassetd:125] HOOK   5 C function(s) hooked
+[21:28:31.883] [jetpackassetd:125] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:31.917] [amsaccountsd:122] v0.7.0 loaded in pid=122 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:28:31.980] [amsaccountsd:122] HOOK   5 C function(s) hooked
+[21:28:32.049] [amsaccountsd:122] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:32.231] [akd:127] v0.7.0 loaded in pid=127 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:28:32.456] [akd:127] HOOK   2 C function(s) hooked
+[21:28:32.497] [akd:127] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:28:32.568] [appleaccountd:130] v0.7.0 loaded in pid=130 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:28:32.605] [amsaccountsd:122] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:32.738] [appleaccountd:130] HOOK   2 C function(s) hooked
+[21:28:32.754] [appleaccountd:130] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:28:33.001] [akd:127] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:28:33.160] [akd:127] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:28:33.528] [appstored:129] v0.7.0 loaded in pid=129 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:28:33.644] [itunesstored:138] v0.7.0 loaded in pid=138 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:28:33.717] [itunesstored:138] HOOK   5 C function(s) hooked
+[21:28:33.770] [appstored:129] HOOK   5 C function(s) hooked
+[21:28:33.719] [itunesstored:138] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:33.830] [appstored:129] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:28:36.009] [akd:127] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:28:40.910] [akd:127] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:28:41.234] [appstored:129] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:28:47.443] [akd:127] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:28:47.490] [akd:127] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:28:50.577] [installd:173] v0.7.0 loaded in pid=173 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:28:50.586] [installd:173] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:29:38.195] [weatherd:218] v0.7.0 loaded in pid=218 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:29:38.385] [weatherd:218] HOOK   3 C function(s) hooked
+[21:29:38.422] [weatherd:218] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:06.613] [accountsd:65] v0.7.0 loaded in pid=65 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:30:06.643] [accountsd:65] HOOK   5 C function(s) hooked
+[21:30:06.645] [accountsd:65] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:30:06.900] [accountsd:65] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:30:08.151] [identityservicesd:79] v0.7.0 loaded in pid=79 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:30:08.220] [identityservicesd:79] HOOK   2 C function(s) hooked
+[21:30:08.231] [identityservicesd:79] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:30:10.618] [apsd:100] v0.7.0 loaded in pid=100 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:30:10.641] [apsd:100] HOOK   2 C function(s) hooked
+[21:30:10.793] [cloudd:97] v0.7.0 loaded in pid=97 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:30:10.885] [cloudd:97] HOOK   2 C function(s) hooked
+[21:30:10.890] [cloudd:97] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:30:11.907] [cdpd:99] v0.7.0 loaded in pid=99 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:30:11.957] [cdpd:99] HOOK   2 C function(s) hooked
+[21:30:11.968] [cdpd:99] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:30:12.427] [mobileactivationd:112] v0.7.0 loaded in pid=112 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:30:12.457] [mobileactivationd:112] installed 2 MAD hooks
+[21:30:16.001] [amsaccountsd:122] v0.7.0 loaded in pid=122 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:30:16.206] [amsaccountsd:122] HOOK   5 C function(s) hooked
+[21:30:16.238] [amsaccountsd:122] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:17.174] [amsaccountsd:122] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:17.244] [akd:128] v0.7.0 loaded in pid=128 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:30:17.369] [akd:128] HOOK   2 C function(s) hooked
+[21:30:17.371] [akd:128] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:30:17.561] [jetpackassetd:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:30:17.688] [jetpackassetd:126] HOOK   5 C function(s) hooked
+[21:30:17.690] [jetpackassetd:126] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:17.882] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:30:17.999] [storekitd:135] v0.7.0 loaded in pid=135 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:30:18.074] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:30:18.199] [storekitd:135] HOOK   5 C function(s) hooked
+[21:30:18.278] [storekitd:135] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:18.866] [appleaccountd:131] v0.7.0 loaded in pid=131 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:30:19.002] [appleaccountd:131] HOOK   2 C function(s) hooked
+[21:30:19.044] [appleaccountd:131] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:30:19.642] [appstored:130] v0.7.0 loaded in pid=130 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:30:19.944] [appstored:130] HOOK   5 C function(s) hooked
+[21:30:19.974] [appstored:130] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:20.208] [itunesstored:144] v0.7.0 loaded in pid=144 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:30:20.239] [itunesstored:144] HOOK   5 C function(s) hooked
+[21:30:20.242] [itunesstored:144] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:30:22.728] [akd:128] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:30:23.241] [appstored:130] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:30:28.248] [akd:128] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:30:30.377] [akd:128] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:30:30.429] [akd:128] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:30:32.322] [installd:163] v0.7.0 loaded in pid=163 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:30:32.327] [installd:163] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:31:11.066] [weatherd:208] v0.7.0 loaded in pid=208 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:31:11.185] [weatherd:208] HOOK   3 C function(s) hooked
+[21:31:11.202] [weatherd:208] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:34:26.986] [appleaccountd:210] v0.7.0 loaded in pid=210 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:34:27.044] [appleaccountd:210] HOOK   2 C function(s) hooked
+[21:34:27.051] [appleaccountd:210] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:35:10.260] [Preferences:213] v0.7.0 loaded in pid=213 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:35:11.459] [Preferences:213] HOOK   2 C function(s) hooked
+[21:35:11.506] [Preferences:213] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:35:15.601] [mobileactivationd:226] v0.7.0 loaded in pid=226 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:35:15.621] [mobileactivationd:226] installed 2 MAD hooks
+[21:35:24.133] [Preferences:213] aligned AAReq host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge
+[21:35:26.544] [akd:128] AKAnisetteProvisioningService.attestationReq #5 -> baa=1
+[21:35:26.556] [Preferences:213] AAURLSessionCtx path=/setup/familykit/childAccountCutOffAge resp=-1 retry=1 srlLen=10 in=[X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-TimeZone,X-MMe-Client-Info] out=[Device-UDID,X-Apple-Device-Id,X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-LU,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-Provisioning-Device-Id,X-Apple-I-SRL-NO,X-Apple-I-TimeZone,X-MMe-Client-Info,X-Mme-Device-Id]
+[21:35:28.572] [amsaccountsd:257] v0.7.0 loaded in pid=257 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:35:29.430] [amsaccountsd:257] HOOK   5 C function(s) hooked
+[21:35:29.501] [amsaccountsd:257] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:35:30.389] [amsaccountsd:257] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:35:33.174] [Preferences:213] AAResponse host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge http=200 status=-9999 bytes=52 ct=application/json; charset=UTF-8 reasonCode=none part=66 mmeErr=none rhkeys=[access-control-expose-headers,Alt-Svc,Content-Length,Content-Type,Date,Server,Strict-Transport-Security,Via,x-apple-edge-response-time,x-apple-request-uuid,x-apple-user-partition,x-responding-instance] bkeys=[childCutOffAge,childCutOffAgeLocalized]
+[21:36:50.623] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:36:50.792] [akd:128] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:36:55.898] [akd:128] installed 3 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:37:01.149] [akd:128] reprovision (nat_erase) -> ok=1
+[21:37:01.155] [akd:128] provision -> AKAnisetteData #1 ok=1
+[21:37:01.438] [akd:128] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:37:02.452] [akd:128] provision -> AKAnisetteData #2 ok=1
+[21:37:02.734] [akd:128] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:37:04.747] [akd:128] provision -> AKAnisetteData #3 ok=1
+[21:37:05.089] [akd:128] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:37:09.103] [akd:128] provision -> AKAnisetteData #4 ok=1
+[21:37:09.389] [akd:128] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:37:17.401] [akd:128] provision -> AKAnisetteData #5 ok=1
+[21:37:18.154] [akd:128] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:37:34.163] [akd:128] provision -> AKAnisetteData #6 ok=1
+[21:37:34.444] [akd:128] nat_erase: GSA refused the identity 7 times in a row, giving up
+[21:38:08.640] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:38:08.643] [akd:128] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:38:19.788] [akd:128] reprovision (nat_erase) -> ok=1
+[21:38:19.794] [akd:128] provision -> AKAnisetteData #7 ok=1
+[21:38:20.044] [akd:128] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:38:21.053] [akd:128] provision -> AKAnisetteData #8 ok=1
+[21:38:21.316] [akd:128] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:38:23.330] [akd:128] provision -> AKAnisetteData #9 ok=1
+[21:38:23.627] [akd:128] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:38:27.643] [akd:128] provision -> AKAnisetteData #10 ok=1
+[21:38:27.929] [akd:128] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:38:35.942] [akd:128] provision -> AKAnisetteData #11 ok=1
+[21:38:36.216] [akd:128] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:38:52.227] [akd:128] provision -> AKAnisetteData #12 ok=1
+[21:38:53.318] [akd:128] nat_erase: GSA refused the identity 7 times in a row, giving up
+[21:38:53.350] [akd:128] AKNativeAnisetteService.fetchAttestationData #1 -> baa=1
+[21:38:53.352] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:38:53.421] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:01.763] [akd:128] reprovision (nat_erase) -> ok=1
+[21:39:01.770] [akd:128] AKNativeAnisetteService.fetchAttestationData #2 -> baa=1
+[21:39:01.771] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:39:01.816] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:04.892] [akd:128] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:39:05.905] [akd:128] AKNativeAnisetteService.fetchAttestationData #3 -> baa=1
+[21:39:05.906] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:39:05.950] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:07.767] [akd:128] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:39:09.777] [akd:128] AKNativeAnisetteService.fetchAttestationData #4 -> baa=1
+[21:39:09.778] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:39:09.820] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:12.269] [akd:128] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:39:16.282] [akd:128] AKNativeAnisetteService.fetchAttestationData #5 -> baa=1
+[21:39:16.284] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:39:16.328] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:19.436] [akd:128] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:39:27.449] [akd:128] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:39:27.504] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:30.299] [akd:128] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:39:46.373] [akd:128] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:39:48.648] [akd:128] nat_erase: GSA refused the identity 7 times in a row, giving up
+[21:40:32.384] [WeatherWidget:301] v0.7.0 loaded in pid=301 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:40:32.745] [WeatherWidget:301] HOOK   3 C function(s) hooked
+[21:40:32.762] [WeatherWidget:301] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:40:48.102] [WeatherWidget:301] mescal-sign #1 in=20 -> sig=501
+[21:41:12.962] [akd:320] v0.7.0 loaded in pid=320 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:41:13.071] [akd:320] HOOK   2 C function(s) hooked
+[21:41:13.075] [akd:320] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:41:13.122] [akd:320] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:41:13.178] [akd:320] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:41:13.179] [akd:320] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:42:28.285] [accountsd:66] v0.7.0 loaded in pid=66 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:42:28.399] [accountsd:66] HOOK   5 C function(s) hooked
+[21:42:28.400] [accountsd:66] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:42:28.900] [accountsd:66] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:42:30.793] [identityservicesd:75] v0.7.0 loaded in pid=75 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:42:31.007] [identityservicesd:75] HOOK   2 C function(s) hooked
+[21:42:31.025] [identityservicesd:75] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:42:31.235] [mobileactivationd:91] v0.7.0 loaded in pid=91 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:42:31.246] [mobileactivationd:91] installed 2 MAD hooks
+[21:42:32.833] [apsd:101] v0.7.0 loaded in pid=101 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:42:32.885] [apsd:101] HOOK   2 C function(s) hooked
+[21:42:33.713] [cloudd:98] v0.7.0 loaded in pid=98 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:42:33.893] [cloudd:98] HOOK   2 C function(s) hooked
+[21:42:33.895] [cloudd:98] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:42:34.291] [cdpd:108] v0.7.0 loaded in pid=108 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:42:34.353] [cdpd:108] HOOK   2 C function(s) hooked
+[21:42:34.354] [cdpd:108] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:42:39.466] [akd:130] v0.7.0 loaded in pid=130 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:42:39.492] [jetpackassetd:128] v0.7.0 loaded in pid=128 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:42:39.487] [amsaccountsd:125] v0.7.0 loaded in pid=125 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:42:39.590] [akd:130] HOOK   2 C function(s) hooked
+[21:42:39.675] [jetpackassetd:128] HOOK   5 C function(s) hooked
+[21:42:39.735] [akd:130] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:42:39.744] [amsaccountsd:125] HOOK   5 C function(s) hooked
+[21:42:39.758] [jetpackassetd:128] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:39.766] [amsaccountsd:125] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:40.010] [akd:130] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:42:40.222] [akd:130] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:42:40.280] [amsaccountsd:125] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:40.393] [appleaccountd:134] v0.7.0 loaded in pid=134 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:42:40.495] [appleaccountd:134] HOOK   2 C function(s) hooked
+[21:42:40.518] [appleaccountd:134] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:42:40.726] [storekitd:135] v0.7.0 loaded in pid=135 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:42:40.907] [storekitd:135] HOOK   5 C function(s) hooked
+[21:42:40.915] [storekitd:135] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:40.983] [appstored:132] v0.7.0 loaded in pid=132 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:42:41.253] [appstored:132] HOOK   5 C function(s) hooked
+[21:42:41.279] [appstored:132] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:42.947] [itunesstored:145] v0.7.0 loaded in pid=145 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:42:42.995] [itunesstored:145] HOOK   5 C function(s) hooked
+[21:42:43.010] [itunesstored:145] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:42:44.583] [appstored:132] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:42:45.274] [akd:130] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:42:49.304] [installd:160] v0.7.0 loaded in pid=160 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:42:49.345] [installd:160] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:42:50.361] [akd:130] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:42:50.386] [akd:130] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:42:52.652] [akd:130] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:43:33.515] [weatherd:203] v0.7.0 loaded in pid=203 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:43:34.571] [weatherd:203] HOOK   3 C function(s) hooked
+[21:43:34.630] [weatherd:203] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:44:37.472] [accountsd:67] v0.7.0 loaded in pid=67 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:44:37.507] [accountsd:67] HOOK   5 C function(s) hooked
+[21:44:37.509] [accountsd:67] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:44:37.688] [accountsd:67] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:44:38.934] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:44:39.000] [identityservicesd:74] HOOK   2 C function(s) hooked
+[21:44:39.053] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:44:47.178] [accountsd:54] v0.7.0 loaded in pid=54 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:44:47.257] [accountsd:54] HOOK   5 C function(s) hooked
+[21:44:47.258] [accountsd:54] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:44:47.492] [accountsd:54] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:44:48.801] [identityservicesd:76] v0.7.0 loaded in pid=76 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:44:48.868] [identityservicesd:76] HOOK   2 C function(s) hooked
+[21:44:48.869] [identityservicesd:76] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:44:49.097] [mobileactivationd:86] v0.7.0 loaded in pid=86 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:44:49.122] [mobileactivationd:86] installed 2 MAD hooks
+[21:44:49.650] [cloudd:85] v0.7.0 loaded in pid=85 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:44:49.687] [cloudd:85] HOOK   2 C function(s) hooked
+[21:44:49.691] [cloudd:85] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:44:50.653] [apsd:103] v0.7.0 loaded in pid=103 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:44:50.709] [apsd:103] HOOK   2 C function(s) hooked
+[21:44:51.186] [cdpd:102] v0.7.0 loaded in pid=102 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:44:51.200] [cdpd:102] HOOK   2 C function(s) hooked
+[21:44:51.202] [cdpd:102] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:44:59.714] [accountsd:54] v0.7.0 loaded in pid=54 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[21:44:59.732] [accountsd:54] HOOK   5 C function(s) hooked
+[21:44:59.735] [accountsd:54] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[21:44:59.883] [accountsd:54] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[21:45:00.946] [identityservicesd:72] v0.7.0 loaded in pid=72 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:45:00.999] [identityservicesd:72] HOOK   2 C function(s) hooked
+[21:45:01.003] [identityservicesd:72] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:45:01.373] [mobileactivationd:82] v0.7.0 loaded in pid=82 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:45:01.389] [mobileactivationd:82] installed 2 MAD hooks
+[21:45:02.121] [cloudd:87] v0.7.0 loaded in pid=87 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:45:02.159] [cloudd:87] HOOK   2 C function(s) hooked
+[21:45:02.160] [cloudd:87] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:45:03.019] [apsd:106] v0.7.0 loaded in pid=106 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:45:03.036] [apsd:106] HOOK   2 C function(s) hooked
+[21:45:03.841] [cdpd:104] v0.7.0 loaded in pid=104 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:45:03.964] [cdpd:104] HOOK   2 C function(s) hooked
+[21:45:03.965] [cdpd:104] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:45:08.520] [jetpackassetd:129] v0.7.0 loaded in pid=129 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:45:08.566] [akd:131] v0.7.0 loaded in pid=131 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:45:08.644] [akd:131] HOOK   2 C function(s) hooked
+[21:45:08.661] [akd:131] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:45:08.682] [jetpackassetd:129] HOOK   5 C function(s) hooked
+[21:45:08.724] [jetpackassetd:129] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:08.916] [amsaccountsd:125] v0.7.0 loaded in pid=125 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:45:09.071] [amsaccountsd:125] HOOK   5 C function(s) hooked
+[21:45:09.110] [akd:131] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:45:09.119] [amsaccountsd:125] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:09.212] [akd:131] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:45:09.438] [storekitd:136] v0.7.0 loaded in pid=136 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:45:09.544] [amsaccountsd:125] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:09.561] [storekitd:136] HOOK   5 C function(s) hooked
+[21:45:09.600] [storekitd:136] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:10.048] [appleaccountd:134] v0.7.0 loaded in pid=134 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:45:10.133] [appleaccountd:134] HOOK   2 C function(s) hooked
+[21:45:10.134] [appleaccountd:134] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:45:10.176] [appstored:133] v0.7.0 loaded in pid=133 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:45:10.289] [appstored:133] HOOK   5 C function(s) hooked
+[21:45:10.301] [appstored:133] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:11.118] [itunesstored:146] v0.7.0 loaded in pid=146 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:45:11.150] [itunesstored:146] HOOK   5 C function(s) hooked
+[21:45:11.191] [itunesstored:146] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:45:12.227] [appstored:133] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:45:12.706] [akd:131] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:45:16.444] [akd:131] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:45:16.469] [akd:131] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:45:17.711] [akd:131] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:45:18.549] [installd:161] v0.7.0 loaded in pid=161 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:45:18.555] [installd:161] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:45:59.863] [weatherd:202] v0.7.0 loaded in pid=202 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:46:00.186] [weatherd:202] HOOK   3 C function(s) hooked
+[21:46:00.215] [weatherd:202] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:49:19.877] [appleaccountd:204] v0.7.0 loaded in pid=204 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:49:19.987] [appleaccountd:204] HOOK   2 C function(s) hooked
+[21:49:20.001] [appleaccountd:204] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:49:20.394] [akd:205] v0.7.0 loaded in pid=205 uid=501 (auth=1 store=0 akd=1 sf=none)
+[21:49:20.401] [akd:205] HOOK   2 C function(s) hooked
+[21:49:20.404] [akd:205] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:49:20.429] [akd:205] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:49:20.455] [akd:205] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:49:20.456] [akd:205] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[21:50:04.437] [appstored:207] v0.7.0 loaded in pid=207 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:50:04.479] [appstored:207] HOOK   5 C function(s) hooked
+[21:50:04.487] [appstored:207] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:04.650] [mobileactivationd:214] v0.7.0 loaded in pid=214 uid=0 (auth=1 store=0 akd=0 sf=none)
+[21:50:04.651] [mobileactivationd:214] installed 2 MAD hooks
+[21:50:05.277] [amsaccountsd:217] v0.7.0 loaded in pid=217 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:50:05.294] [amsaccountsd:217] HOOK   5 C function(s) hooked
+[21:50:05.301] [amsaccountsd:217] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:05.614] [amsaccountsd:217] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:05.966] [appstored:207] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[21:50:06.065] [installd:220] v0.7.0 loaded in pid=220 uid=33 (auth=0 store=0 akd=0 sf=none)
+[21:50:06.067] [installd:220] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[21:50:18.381] [Weather:249] v0.7.0 loaded in pid=249 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:50:19.376] [Weather:249] HOOK   3 C function(s) hooked
+[21:50:19.416] [Weather:249] installed 95 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:24.639] [weatherd:257] v0.7.0 loaded in pid=257 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:50:24.834] [weatherd:257] HOOK   3 C function(s) hooked
+[21:50:24.842] [weatherd:257] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:25.195] [WeatherWidget:258] v0.7.0 loaded in pid=258 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:50:25.236] [WeatherWidget:258] HOOK   3 C function(s) hooked
+[21:50:25.243] [WeatherWidget:258] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:50:27.540] [Weather:249] mescal-sign #1 in=20 -> sig=501
+[21:50:27.540] [Weather:249] mescal-sign #2 in=20 -> sig=501
+[21:52:34.327] [Weather:249] mescal-sign #3 in=20 -> sig=501
+[21:52:42.466] [WeatherWidget:290] v0.7.0 loaded in pid=290 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:52:44.301] [WeatherWidget:290] HOOK   3 C function(s) hooked
+[21:52:44.435] [WeatherWidget:290] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:53:34.581] [WeatherWidget:296] v0.7.0 loaded in pid=296 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[21:53:36.205] [WeatherWidget:296] HOOK   3 C function(s) hooked
+[21:53:36.343] [WeatherWidget:296] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[21:54:02.431] [Preferences:301] v0.7.0 loaded in pid=301 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:54:10.141] [Preferences:301] HOOK   2 C function(s) hooked
+[21:54:10.223] [Preferences:301] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:54:12.307] [appleaccountd:302] v0.7.0 loaded in pid=302 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:54:12.321] [appleaccountd:302] HOOK   2 C function(s) hooked
+[21:54:12.323] [appleaccountd:302] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[21:54:12.881] [cdpd:305] v0.7.0 loaded in pid=305 uid=501 (auth=1 store=0 akd=0 sf=none)
+[21:54:12.898] [cdpd:305] HOOK   2 C function(s) hooked
+[21:54:12.900] [cdpd:305] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[21:54:19.013] [Preferences:301] aligned AAReq host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge
+[21:54:19.225] [akd:205] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[21:54:19.233] [Preferences:301] AAURLSessionCtx path=/setup/familykit/childAccountCutOffAge resp=-1 retry=1 srlLen=10 in=[X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-TimeZone,X-MMe-Client-Info] out=[Device-UDID,X-Apple-Device-Id,X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-LU,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-Provisioning-Device-Id,X-Apple-I-SRL-NO,X-Apple-I-TimeZone,X-MMe-Client-Info,X-Mme-Device-Id]
+[21:54:21.171] [Preferences:301] AAResponse host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge http=200 status=-9999 bytes=52 ct=application/json; charset=UTF-8 reasonCode=none part=34 mmeErr=none rhkeys=[access-control-expose-headers,Alt-Svc,Content-Length,Content-Type,Date,Server,Strict-Transport-Security,Via,x-apple-edge-response-time,x-apple-request-uuid,x-apple-user-partition,x-responding-instance] bkeys=[childCutOffAge,childCutOffAgeLocalized]
+[21:54:55.879] [akd:205] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:54:55.918] [akd:205] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:54:56.006] [akd:205] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[21:54:59.130] [akd:205] installed 3 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[21:55:02.767] [akd:205] reprovision (nat_erase) -> ok=1
+[21:55:02.773] [akd:205] provision -> AKAnisetteData #1 ok=1
+[21:55:02.782] [akd:205] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[21:55:03.149] [akd:205] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:55:04.161] [akd:205] provision -> AKAnisetteData #2 ok=1
+[21:55:04.168] [akd:205] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[21:55:06.528] [akd:205] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:55:08.542] [akd:205] provision -> AKAnisetteData #3 ok=1
+[21:55:08.553] [akd:205] AKAnisetteProvisioningService.attestationReq #5 -> baa=1
+[21:55:08.913] [akd:205] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:55:12.927] [akd:205] provision -> AKAnisetteData #4 ok=1
+[21:55:13.303] [akd:205] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:55:21.312] [akd:205] provision -> AKAnisetteData #5 ok=1
+[21:55:21.791] [akd:205] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:55:37.805] [akd:205] provision -> AKAnisetteData #6 ok=1
+[21:55:38.186] [akd:205] nat_erase: GSA refused the identity 7 times in a row, giving up
+[21:58:00.056] [akd:205] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:58:00.060] [akd:205] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[21:58:05.628] [akd:205] reprovision (nat_erase) -> ok=1
+[21:58:05.634] [akd:205] provision -> AKAnisetteData #7 ok=1
+[21:58:05.982] [akd:205] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:58:06.995] [akd:205] provision -> AKAnisetteData #8 ok=1
+[21:58:07.366] [akd:205] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:58:09.379] [akd:205] provision -> AKAnisetteData #9 ok=1
+[21:58:09.728] [akd:205] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:58:13.741] [akd:205] provision -> AKAnisetteData #10 ok=1
+[21:58:14.128] [akd:205] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:58:22.140] [akd:205] provision -> AKAnisetteData #11 ok=1
+[21:58:22.526] [akd:205] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:58:38.539] [akd:205] provision -> AKAnisetteData #12 ok=1
+[21:58:39.730] [akd:205] nat_erase: GSA refused the identity 7 times in a row, giving up
+[21:58:39.764] [akd:205] AKNativeAnisetteService.fetchAttestationData #1 -> baa=1
+[21:58:39.766] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:58:39.842] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:58:47.498] [akd:205] reprovision (nat_erase) -> ok=1
+[21:58:47.506] [akd:205] AKNativeAnisetteService.fetchAttestationData #2 -> baa=1
+[21:58:47.507] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:58:47.561] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:58:48.694] [akd:205] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[21:58:49.708] [akd:205] AKNativeAnisetteService.fetchAttestationData #3 -> baa=1
+[21:58:49.710] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:58:49.767] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:58:50.989] [akd:205] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[21:58:53.006] [akd:205] AKNativeAnisetteService.fetchAttestationData #4 -> baa=1
+[21:58:53.008] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:58:53.068] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:58:55.573] [akd:205] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[21:58:59.591] [akd:205] AKNativeAnisetteService.fetchAttestationData #5 -> baa=1
+[21:58:59.593] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:58:59.648] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:59:00.673] [akd:205] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[21:59:08.689] [akd:205] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[21:59:08.754] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:59:10.760] [akd:205] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[21:59:26.830] [akd:205] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[21:59:28.066] [akd:205] nat_erase: GSA refused the identity 7 times in a row, giving up
+[22:04:45.307] [WeatherWidget:335] v0.7.0 loaded in pid=335 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:04:45.453] [WeatherWidget:335] HOOK   3 C function(s) hooked
+[22:04:45.467] [WeatherWidget:335] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:06:27.932] [mobileactivationd:338] v0.7.0 loaded in pid=338 uid=0 (auth=1 store=0 akd=0 sf=none)
+[22:06:27.935] [mobileactivationd:338] installed 2 MAD hooks
+[22:06:32.649] [AppStore:339] v0.7.0 loaded in pid=339 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:06:34.182] [AppStore:339] HOOK   5 C function(s) hooked
+[22:06:34.297] [AppStore:339] installed 99 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:06:36.102] [jetpackassetd:340] v0.7.0 loaded in pid=340 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:06:36.125] [jetpackassetd:340] HOOK   5 C function(s) hooked
+[22:06:36.132] [jetpackassetd:340] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:06:37.309] [appstored:341] v0.7.0 loaded in pid=341 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:06:37.429] [appstored:341] HOOK   5 C function(s) hooked
+[22:06:37.441] [appstored:341] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:06:37.742] [AppStore:339] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[22:06:38.430] [itunesstored:346] v0.7.0 loaded in pid=346 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:06:38.444] [itunesstored:346] HOOK   5 C function(s) hooked
+[22:06:38.446] [itunesstored:346] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:06:41.833] [appstored:341] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[22:06:41.839] [AppStore:339] mescal-sign #1 in=128 -> sig=501
+[22:06:42.866] [AppStore:339] captured storefront apiToken #1 (256 chars)
+[22:06:42.868] [AppStore:339] AppStore fetchMediaToken #1 -> real token OK
+[22:06:42.931] [AppStore:339] mescal-sign #2 in=128 -> sig=501
+[22:06:43.116] [AppStore:339] captured storefront apiToken #2 (256 chars)
+[22:06:43.117] [AppStore:339] AppStore fetchMediaToken #2 -> real token OK
+[22:06:44.964] [AppStore:339] mescal-sign #3 in=128 -> sig=501
+[22:06:45.477] [AppStore:339] captured storefront apiToken #3 (256 chars)
+[22:06:45.477] [AppStore:339] AppStore fetchMediaToken #3 -> real token OK
+[22:06:50.947] [AppStore:339] mescal-sign #4 in=20 -> sig=501
+[22:06:51.602] [AppStore:339] mescal-sign #5 in=20 -> sig=501
+[22:07:37.990] [AppStore:339] mescal-sign #6 in=20 -> sig=501
+[22:08:27.908] [AppStore:339] mescal-sign #7 in=128 -> sig=501
+[22:09:50.657] [WeatherWidget:350] v0.7.0 loaded in pid=350 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:09:51.137] [WeatherWidget:350] HOOK   3 C function(s) hooked
+[22:09:51.152] [WeatherWidget:350] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:13:32.782] [appstored:366] v0.7.0 loaded in pid=366 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:13:33.291] [appstored:366] HOOK   5 C function(s) hooked
+[22:13:33.326] [appstored:366] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:13:33.797] [appstored:366] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[22:13:34.089] [itunesstored:374] v0.7.0 loaded in pid=374 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:13:34.104] [itunesstored:374] HOOK   5 C function(s) hooked
+[22:13:34.108] [itunesstored:374] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:14:26.527] [AppStore:339] mescal-sign #8 in=128 -> sig=501
+[22:14:27.063] [AppStore:339] mescal-sign #9 in=20 -> sig=501
+[22:14:28.818] [jetpackassetd:386] v0.7.0 loaded in pid=386 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:14:29.006] [jetpackassetd:386] HOOK   5 C function(s) hooked
+[22:14:29.040] [jetpackassetd:386] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:14:30.343] [AppStore:339] mescal-sign #10 in=128 -> sig=501
+[22:17:05.246] [AppStore:339] captured storefront apiToken #25 (256 chars)
+[22:17:05.248] [AppStore:339] AppStore fetchMediaToken #25 -> real token OK
+[22:17:05.491] [apsd:389] v0.7.0 loaded in pid=389 uid=501 (auth=1 store=0 akd=0 sf=none)
+[22:17:05.715] [apsd:389] HOOK   2 C function(s) hooked
+[22:17:09.295] [cloudd:396] v0.7.0 loaded in pid=396 uid=501 (auth=1 store=0 akd=0 sf=none)
+[22:17:09.391] [storekitd:394] v0.7.0 loaded in pid=394 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[22:17:09.555] [cloudd:396] HOOK   2 C function(s) hooked
+[22:17:09.556] [storekitd:394] HOOK   5 C function(s) hooked
+[22:17:09.608] [cloudd:396] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[22:17:09.654] [storekitd:394] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[22:24:57.632] [cdpd:415] v0.7.0 loaded in pid=415 uid=501 (auth=1 store=0 akd=0 sf=none)
+[22:24:58.166] [cdpd:415] HOOK   2 C function(s) hooked
+[22:24:58.190] [cdpd:415] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[22:25:00.948] [Preferences:416] v0.7.0 loaded in pid=416 uid=501 (auth=1 store=0 akd=0 sf=none)
+[22:25:02.445] [Preferences:416] HOOK   2 C function(s) hooked
+[22:25:02.507] [Preferences:416] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[22:25:42.953] [accountsd:54] installed 76 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[22:25:44.502] [accountsd:54] installed 13 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[22:25:44.717] [accountsd:54] installed 2 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[22:25:47.046] [AppStore:339] StoreReq GET buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/signupWizard ct=none sig=0 guid=none pp=none kb=none ck=[xp_ab] ua=AppStore/3.0 iOS/27.2.1 model/iPhone14,7 build/24B156 (6; dt:1) AMS/1 hkeys=[Accept-Encoding,Accept-Language,Cookie,User-Agent,X-Apple-AMD,X-Apple-AMD-M,X-Apple-Client-Application,X-Apple-Product-Type,X-Apple-Store-Front,X-Apple-TID-SignatureVersion,X-Apple-Tz] body=0 bkeys=[none]
+[22:25:48.111] [AppStore:339] StoreResp host=buy.itunes.apple.com path=/WebObjects/MZFinance.woa/wa/signupWizard http=0 bytes=0 ct=none setck=[none] keys=[none] fail=0 st=-9999 errNo=0 errKey=none acct=0 tok=0 clr=-1 items=0 dp=0 dlg=0 act=none(len=0) ra=none msg=none dlgTxt=none err=AMSErrorDomain:305(http=200,Server Error)
+[22:26:00.036] [AppStore:339] StoreReq GET buy.itunes.apple.com/WebObjects/MZFinance.woa/wa/signupWizard ct=none sig=0 guid=none pp=none kb=none ck=[cmrc_shld_mk_ck,wosid-lite,mzf_in,xp_ab,itspod] ua=AppStore/3.0 iOS/27.2.1 model/iPhone14,7 build/24B156 (6; dt:1) AMS/1 hkeys=[Accept-Encoding,Accept-Language,Cookie,User-Agent,X-Apple-AMD,X-Apple-AMD-M,X-Apple-Client-Application,X-Apple-Product-Type,X-Apple-Store-Front,X-Apple-TID-SignatureVersion,X-Apple-Tz] body=0 bkeys=[none]
+[22:26:00.745] [AppStore:339] StoreResp host=buy.itunes.apple.com path=/WebObjects/MZFinance.woa/wa/signupWizard http=0 bytes=0 ct=none setck=[none] keys=[none] fail=0 st=-9999 errNo=0 errKey=none acct=0 tok=0 clr=-1 items=0 dp=0 dlg=0 act=none(len=0) ra=none msg=none dlgTxt=none err=AMSErrorDomain:305(http=200,Server Error)
+[23:03:09.283] [accountsd:65] v0.7.0 loaded in pid=65 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[23:03:09.587] [accountsd:65] HOOK   5 C function(s) hooked
+[23:03:09.598] [accountsd:65] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[23:03:09.907] [accountsd:65] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[23:03:11.495] [identityservicesd:73] v0.7.0 loaded in pid=73 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:03:11.716] [identityservicesd:73] HOOK   2 C function(s) hooked
+[23:03:11.722] [identityservicesd:73] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:03:12.658] [mobileactivationd:86] v0.7.0 loaded in pid=86 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:03:12.667] [mobileactivationd:86] installed 2 MAD hooks
+[23:03:15.665] [cloudd:90] v0.7.0 loaded in pid=90 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:03:15.881] [cloudd:90] HOOK   2 C function(s) hooked
+[23:03:15.905] [cloudd:90] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:03:16.607] [cdpd:107] v0.7.0 loaded in pid=107 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:03:16.735] [cdpd:107] HOOK   2 C function(s) hooked
+[23:03:16.736] [cdpd:107] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:03:17.013] [apsd:110] v0.7.0 loaded in pid=110 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:03:17.031] [apsd:110] HOOK   2 C function(s) hooked
+[23:03:20.218] [jetpackassetd:122] v0.7.0 loaded in pid=122 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:20.325] [jetpackassetd:122] HOOK   5 C function(s) hooked
+[23:03:20.349] [jetpackassetd:122] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:20.982] [amsaccountsd:118] v0.7.0 loaded in pid=118 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:21.114] [amsaccountsd:118] HOOK   5 C function(s) hooked
+[23:03:21.117] [amsaccountsd:118] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:21.410] [akd:124] v0.7.0 loaded in pid=124 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:03:21.436] [akd:124] HOOK   2 C function(s) hooked
+[23:03:21.440] [akd:124] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:03:22.154] [storekitd:130] v0.7.0 loaded in pid=130 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:22.410] [appleaccountd:127] v0.7.0 loaded in pid=127 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:03:22.485] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:03:22.496] [storekitd:130] HOOK   5 C function(s) hooked
+[23:03:22.568] [amsaccountsd:118] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:22.641] [storekitd:130] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:22.678] [appleaccountd:127] HOOK   2 C function(s) hooked
+[23:03:22.681] [appleaccountd:127] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:03:22.734] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:03:23.173] [appstored:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:23.343] [appstored:126] HOOK   5 C function(s) hooked
+[23:03:23.348] [appstored:126] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:25.211] [itunesstored:145] v0.7.0 loaded in pid=145 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:25.229] [itunesstored:145] HOOK   5 C function(s) hooked
+[23:03:25.246] [itunesstored:145] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:03:31.284] [akd:124] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:03:33.744] [akd:124] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:03:35.673] [appstored:126] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:03:39.017] [akd:124] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:03:39.016] [akd:124] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:03:48.057] [installd:191] v0.7.0 loaded in pid=191 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:03:48.066] [installd:191] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:03:51.057] [WeatherWidget:196] v0.7.0 loaded in pid=196 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:03:51.339] [WeatherWidget:196] HOOK   3 C function(s) hooked
+[23:03:51.348] [WeatherWidget:196] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:22.010] [appleaccountd:241] v0.7.0 loaded in pid=241 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:04:23.002] [appleaccountd:241] HOOK   2 C function(s) hooked
+[23:04:23.045] [appleaccountd:241] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:04:25.361] [akd:246] v0.7.0 loaded in pid=246 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:04:25.507] [akd:246] HOOK   2 C function(s) hooked
+[23:04:25.521] [akd:246] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:04:25.729] [akd:246] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:04:25.855] [akd:246] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:04:25.894] [akd:246] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:04:26.049] [cdpd:247] v0.7.0 loaded in pid=247 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:04:26.139] [cdpd:247] HOOK   2 C function(s) hooked
+[23:04:26.143] [cdpd:247] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:04:28.872] [Preferences:253] v0.7.0 loaded in pid=253 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:04:29.102] [Preferences:253] HOOK   2 C function(s) hooked
+[23:04:29.197] [Preferences:253] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:04:29.884] [mobileactivationd:252] v0.7.0 loaded in pid=252 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:04:29.998] [mobileactivationd:252] installed 2 MAD hooks
+[23:04:34.014] [cloudd:255] v0.7.0 loaded in pid=255 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:04:34.281] [weatherd:258] v0.7.0 loaded in pid=258 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:04:34.464] [weatherd:258] HOOK   3 C function(s) hooked
+[23:04:34.470] [cloudd:255] HOOK   2 C function(s) hooked
+[23:04:34.495] [cloudd:255] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:04:34.532] [weatherd:258] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:35.420] [amsaccountsd:261] v0.7.0 loaded in pid=261 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:04:35.626] [amsaccountsd:261] HOOK   5 C function(s) hooked
+[23:04:35.646] [amsaccountsd:261] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:36.755] [amsaccountsd:261] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:57.987] [appstored:287] v0.7.0 loaded in pid=287 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:04:58.131] [appstored:287] HOOK   5 C function(s) hooked
+[23:04:58.150] [appstored:287] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:58.563] [appstored:287] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:04:58.928] [itunesstored:290] v0.7.0 loaded in pid=290 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:04:58.951] [itunesstored:290] HOOK   5 C function(s) hooked
+[23:04:58.957] [itunesstored:290] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:04:59.322] [installd:292] v0.7.0 loaded in pid=292 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:04:59.324] [installd:292] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:04:59.530] [akd:246] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:05:00.037] [akd:246] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:05:40.974] [apsd:326] v0.7.0 loaded in pid=326 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:05:41.075] [apsd:326] HOOK   2 C function(s) hooked
+[23:05:42.399] [jetpackassetd:330] v0.7.0 loaded in pid=330 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:05:42.495] [jetpackassetd:330] HOOK   5 C function(s) hooked
+[23:05:42.547] [jetpackassetd:330] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:05:42.707] [storekitd:333] v0.7.0 loaded in pid=333 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:05:42.772] [storekitd:333] HOOK   5 C function(s) hooked
+[23:05:42.808] [storekitd:333] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:06:22.770] [WeatherWidget:343] v0.7.0 loaded in pid=343 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:06:23.871] [WeatherWidget:343] HOOK   3 C function(s) hooked
+[23:06:23.933] [WeatherWidget:343] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:06:39.224] [apsd:346] v0.7.0 loaded in pid=346 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:06:39.381] [apsd:346] HOOK   2 C function(s) hooked
+[23:06:39.488] [amsaccountsd:347] v0.7.0 loaded in pid=347 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:06:39.628] [amsaccountsd:347] HOOK   5 C function(s) hooked
+[23:06:39.669] [amsaccountsd:347] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:06:40.311] [amsaccountsd:347] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:06:56.965] [appleaccountd:355] v0.7.0 loaded in pid=355 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:06:57.433] [appleaccountd:355] HOOK   2 C function(s) hooked
+[23:06:57.493] [appleaccountd:355] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:06:59.685] [akd:358] v0.7.0 loaded in pid=358 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:06:59.855] [akd:358] HOOK   2 C function(s) hooked
+[23:06:59.865] [akd:358] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:06:59.977] [cdpd:359] v0.7.0 loaded in pid=359 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:07:00.055] [akd:358] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:07:00.305] [cdpd:359] HOOK   2 C function(s) hooked
+[23:07:00.311] [akd:358] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:07:00.313] [akd:358] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:07:00.330] [cdpd:359] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:07:45.245] [apsd:383] v0.7.0 loaded in pid=383 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:07:45.575] [apsd:383] HOOK   2 C function(s) hooked
+[23:07:49.473] [jetpackassetd:391] v0.7.0 loaded in pid=391 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:07:49.472] [amsaccountsd:388] v0.7.0 loaded in pid=388 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:07:50.204] [amsaccountsd:388] HOOK   5 C function(s) hooked
+[23:07:50.205] [jetpackassetd:391] HOOK   5 C function(s) hooked
+[23:07:50.416] [amsaccountsd:388] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:07:50.418] [jetpackassetd:391] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:07:52.503] [amsaccountsd:388] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:07:53.852] [appstored:395] v0.7.0 loaded in pid=395 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:07:57.047] [appstored:395] HOOK   5 C function(s) hooked
+[23:07:57.147] [appstored:395] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:07:58.058] [appstored:395] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:08:04.002] [installd:403] v0.7.0 loaded in pid=403 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:08:04.025] [installd:403] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:08:15.517] [appleaccountd:407] v0.7.0 loaded in pid=407 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:08:15.906] [appleaccountd:407] HOOK   2 C function(s) hooked
+[23:08:15.948] [appleaccountd:407] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:08:17.248] [akd:409] v0.7.0 loaded in pid=409 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:08:17.448] [akd:409] HOOK   2 C function(s) hooked
+[23:08:17.466] [akd:409] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:08:17.550] [akd:409] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:17.621] [cdpd:410] v0.7.0 loaded in pid=410 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:08:17.660] [akd:409] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:17.662] [akd:409] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:17.689] [cdpd:410] HOOK   2 C function(s) hooked
+[23:08:17.698] [cdpd:410] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:08:56.468] [apsd:412] v0.7.0 loaded in pid=412 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:08:56.713] [apsd:412] HOOK   2 C function(s) hooked
+[23:08:57.416] [appleaccountd:413] v0.7.0 loaded in pid=413 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:08:57.716] [appleaccountd:413] HOOK   2 C function(s) hooked
+[23:08:57.738] [appleaccountd:413] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:08:58.047] [akd:418] v0.7.0 loaded in pid=418 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:08:58.061] [akd:418] HOOK   2 C function(s) hooked
+[23:08:58.062] [akd:418] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:08:58.196] [akd:418] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:58.198] [amsaccountsd:415] v0.7.0 loaded in pid=415 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:08:58.218] [amsaccountsd:415] HOOK   5 C function(s) hooked
+[23:08:58.233] [amsaccountsd:415] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:08:58.281] [akd:418] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:58.285] [akd:418] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:08:58.743] [cdpd:419] v0.7.0 loaded in pid=419 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:08:58.766] [cdpd:419] HOOK   2 C function(s) hooked
+[23:08:58.777] [cdpd:419] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:08:59.029] [amsaccountsd:415] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:09:27.376] [apsd:422] v0.7.0 loaded in pid=422 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:09:27.523] [apsd:422] HOOK   2 C function(s) hooked
+[23:09:28.591] [appleaccountd:421] v0.7.0 loaded in pid=421 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:09:28.636] [amsaccountsd:424] v0.7.0 loaded in pid=424 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:09:28.806] [amsaccountsd:424] HOOK   5 C function(s) hooked
+[23:09:28.826] [amsaccountsd:424] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:09:28.841] [appleaccountd:421] HOOK   2 C function(s) hooked
+[23:09:28.851] [appleaccountd:421] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:09:29.445] [amsaccountsd:424] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:11:14.254] [apsd:438] v0.7.0 loaded in pid=438 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:11:14.519] [apsd:438] HOOK   2 C function(s) hooked
+[23:11:15.157] [appleaccountd:437] v0.7.0 loaded in pid=437 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:11:15.586] [appleaccountd:437] HOOK   2 C function(s) hooked
+[23:11:15.625] [appleaccountd:437] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:11:16.012] [akd:445] v0.7.0 loaded in pid=445 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:11:16.039] [akd:445] HOOK   2 C function(s) hooked
+[23:11:16.042] [akd:445] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:11:16.134] [amsaccountsd:441] v0.7.0 loaded in pid=441 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:11:16.186] [amsaccountsd:441] HOOK   5 C function(s) hooked
+[23:11:16.192] [akd:445] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:11:16.216] [amsaccountsd:441] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:11:16.388] [akd:445] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:11:16.389] [akd:445] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:11:17.251] [amsaccountsd:441] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:11:19.355] [cdpd:447] v0.7.0 loaded in pid=447 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:11:20.272] [cdpd:447] HOOK   2 C function(s) hooked
+[23:11:20.339] [cdpd:447] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:11:34.839] [apsd:458] v0.7.0 loaded in pid=458 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:11:35.269] [apsd:458] HOOK   2 C function(s) hooked
+[23:11:36.029] [appleaccountd:457] v0.7.0 loaded in pid=457 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:11:36.335] [appleaccountd:457] HOOK   2 C function(s) hooked
+[23:11:36.370] [appleaccountd:457] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:11:38.389] [jetpackassetd:461] v0.7.0 loaded in pid=461 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:11:38.616] [jetpackassetd:461] HOOK   5 C function(s) hooked
+[23:11:38.656] [jetpackassetd:461] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:12:16.914] [appleaccountd:475] v0.7.0 loaded in pid=475 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:12:17.196] [appleaccountd:475] HOOK   2 C function(s) hooked
+[23:12:17.227] [appleaccountd:475] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:12:17.814] [akd:477] v0.7.0 loaded in pid=477 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:12:17.822] [akd:477] HOOK   2 C function(s) hooked
+[23:12:17.828] [akd:477] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:12:17.828] [cdpd:478] v0.7.0 loaded in pid=478 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:12:17.841] [cdpd:478] HOOK   2 C function(s) hooked
+[23:12:17.845] [cdpd:478] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:12:17.962] [akd:477] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:12:18.048] [akd:477] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:12:18.050] [akd:477] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:13:07.282] [mobileactivationd:486] v0.7.0 loaded in pid=486 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:13:07.283] [mobileactivationd:486] installed 2 MAD hooks
+[23:13:52.445] [apsd:496] v0.7.0 loaded in pid=496 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:13:52.794] [apsd:496] HOOK   2 C function(s) hooked
+[23:13:54.011] [mobileactivationd:500] v0.7.0 loaded in pid=500 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:13:54.013] [mobileactivationd:500] installed 2 MAD hooks
+[23:13:54.017] [amsaccountsd:499] v0.7.0 loaded in pid=499 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:13:54.042] [appleaccountd:495] v0.7.0 loaded in pid=495 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:13:54.238] [amsaccountsd:499] HOOK   5 C function(s) hooked
+[23:13:54.259] [appleaccountd:495] HOOK   2 C function(s) hooked
+[23:13:54.293] [appleaccountd:495] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:13:54.314] [amsaccountsd:499] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:13:56.775] [akd:508] v0.7.0 loaded in pid=508 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:13:57.013] [jetpackassetd:505] v0.7.0 loaded in pid=505 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:13:57.574] [amsaccountsd:499] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:13:58.777] [akd:508] HOOK   2 C function(s) hooked
+[23:13:58.839] [akd:508] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:13:59.028] [jetpackassetd:505] HOOK   5 C function(s) hooked
+[23:13:59.276] [jetpackassetd:505] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:13:59.371] [akd:508] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:13:59.618] [akd:508] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:13:59.701] [akd:508] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:14:03.873] [cdpd:513] v0.7.0 loaded in pid=513 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:14:07.966] [appstored:511] v0.7.0 loaded in pid=511 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:14:08.197] [cdpd:513] HOOK   2 C function(s) hooked
+[23:14:08.288] [cdpd:513] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:14:09.090] [appstored:511] HOOK   5 C function(s) hooked
+[23:14:09.204] [appstored:511] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:14:11.111] [appstored:511] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:14:13.026] [itunesstored:524] v0.7.0 loaded in pid=524 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:14:15.754] [itunesstored:524] HOOK   5 C function(s) hooked
+[23:14:15.789] [installd:528] v0.7.0 loaded in pid=528 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:14:15.802] [installd:528] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:14:15.912] [itunesstored:524] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:14:26.391] [akd:536] v0.7.0 loaded in pid=536 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:14:28.161] [akd:536] HOOK   2 C function(s) hooked
+[23:14:28.322] [akd:536] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:14:28.669] [akd:536] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:14:28.837] [akd:536] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:14:29.129] [akd:536] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:14:32.607] [akd:536] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:14:41.360] [mobileactivationd:552] v0.7.0 loaded in pid=552 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:14:41.426] [mobileactivationd:552] installed 2 MAD hooks
+[23:14:50.638] [apsd:560] v0.7.0 loaded in pid=560 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:14:51.229] [apsd:560] HOOK   2 C function(s) hooked
+[23:14:58.816] [jetpackassetd:569] v0.7.0 loaded in pid=569 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:15:01.475] [jetpackassetd:569] HOOK   5 C function(s) hooked
+[23:15:01.648] [jetpackassetd:569] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:15:16.717] [appstored:582] v0.7.0 loaded in pid=582 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:15:20.444] [appstored:582] HOOK   5 C function(s) hooked
+[23:15:20.899] [appstored:582] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:15:23.294] [appstored:582] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:15:30.450] [installd:598] v0.7.0 loaded in pid=598 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:15:30.485] [installd:598] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:16:12.302] [mobileactivationd:615] v0.7.0 loaded in pid=615 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:16:12.307] [mobileactivationd:615] installed 2 MAD hooks
+[23:16:18.048] [apsd:617] v0.7.0 loaded in pid=617 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:16:18.738] [apsd:617] HOOK   2 C function(s) hooked
+[23:16:21.937] [akd:624] v0.7.0 loaded in pid=624 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:16:22.751] [akd:624] HOOK   2 C function(s) hooked
+[23:16:22.902] [akd:624] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:16:22.988] [storekitd:626] v0.7.0 loaded in pid=626 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:16:23.253] [akd:624] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:16:23.632] [akd:624] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:16:24.003] [storekitd:626] HOOK   5 C function(s) hooked
+[23:16:24.133] [storekitd:626] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:16:49.633] [appleaccountd:639] v0.7.0 loaded in pid=639 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:16:50.018] [appleaccountd:639] HOOK   2 C function(s) hooked
+[23:16:50.041] [appleaccountd:639] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:16:52.061] [cdpd:643] v0.7.0 loaded in pid=643 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:16:52.281] [cdpd:643] HOOK   2 C function(s) hooked
+[23:16:52.294] [cdpd:643] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:18:10.870] [accountsd:65] v0.7.0 loaded in pid=65 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[23:18:11.017] [accountsd:65] HOOK   5 C function(s) hooked
+[23:18:11.026] [accountsd:65] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[23:18:11.139] [accountsd:65] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[23:18:13.524] [mobileactivationd:88] v0.7.0 loaded in pid=88 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:18:13.526] [mobileactivationd:88] installed 2 MAD hooks
+[23:18:13.949] [identityservicesd:76] v0.7.0 loaded in pid=76 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:18:14.156] [identityservicesd:76] HOOK   2 C function(s) hooked
+[23:18:14.171] [identityservicesd:76] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:18:15.794] [apsd:101] v0.7.0 loaded in pid=101 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:18:15.829] [cloudd:98] v0.7.0 loaded in pid=98 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:18:15.843] [apsd:101] HOOK   2 C function(s) hooked
+[23:18:15.857] [cloudd:98] HOOK   2 C function(s) hooked
+[23:18:15.860] [cloudd:98] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:18:17.085] [cdpd:108] v0.7.0 loaded in pid=108 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:18:17.157] [cdpd:108] HOOK   2 C function(s) hooked
+[23:18:17.163] [cdpd:108] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:18:20.342] [amsaccountsd:124] v0.7.0 loaded in pid=124 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:18:20.362] [amsaccountsd:124] HOOK   5 C function(s) hooked
+[23:18:20.367] [amsaccountsd:124] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:20.805] [akd:129] v0.7.0 loaded in pid=129 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:18:20.899] [akd:129] HOOK   2 C function(s) hooked
+[23:18:20.916] [storekitd:134] v0.7.0 loaded in pid=134 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:18:20.900] [akd:129] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:18:20.971] [storekitd:134] HOOK   5 C function(s) hooked
+[23:18:21.010] [storekitd:134] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:21.083] [jetpackassetd:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:18:21.108] [amsaccountsd:124] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:21.153] [jetpackassetd:126] HOOK   5 C function(s) hooked
+[23:18:21.158] [jetpackassetd:126] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:21.258] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:18:21.358] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:18:22.403] [appleaccountd:135] v0.7.0 loaded in pid=135 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:18:22.471] [appleaccountd:135] HOOK   2 C function(s) hooked
+[23:18:22.473] [appleaccountd:135] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:18:23.230] [itunesstored:139] v0.7.0 loaded in pid=139 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:18:23.264] [itunesstored:139] HOOK   5 C function(s) hooked
+[23:18:23.266] [itunesstored:139] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:23.561] [appstored:131] v0.7.0 loaded in pid=131 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:18:23.836] [appstored:131] HOOK   5 C function(s) hooked
+[23:18:23.853] [appstored:131] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:18:25.855] [akd:129] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:18:27.758] [akd:129] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:18:30.416] [appstored:131] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:18:38.344] [akd:129] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:18:38.360] [akd:129] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:18:40.454] [installd:173] v0.7.0 loaded in pid=173 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:18:40.473] [installd:173] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:19:01.394] [accountsd:66] v0.7.0 loaded in pid=66 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[23:19:01.594] [accountsd:66] HOOK   5 C function(s) hooked
+[23:19:01.605] [accountsd:66] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[23:19:01.982] [accountsd:66] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[23:19:02.678] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:19:02.705] [identityservicesd:74] HOOK   2 C function(s) hooked
+[23:19:02.706] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:19:04.268] [mobileactivationd:95] v0.7.0 loaded in pid=95 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:19:04.288] [mobileactivationd:95] installed 2 MAD hooks
+[23:19:05.425] [apsd:106] v0.7.0 loaded in pid=106 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:19:05.474] [apsd:106] HOOK   2 C function(s) hooked
+[23:19:06.042] [cloudd:103] v0.7.0 loaded in pid=103 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:19:06.091] [cloudd:103] HOOK   2 C function(s) hooked
+[23:19:06.098] [cloudd:103] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:19:06.513] [cdpd:107] v0.7.0 loaded in pid=107 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:19:06.575] [cdpd:107] HOOK   2 C function(s) hooked
+[23:19:06.576] [cdpd:107] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:19:11.006] [jetpackassetd:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:11.063] [jetpackassetd:126] HOOK   5 C function(s) hooked
+[23:19:11.084] [jetpackassetd:126] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:11.139] [akd:128] v0.7.0 loaded in pid=128 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:19:11.155] [amsaccountsd:121] v0.7.0 loaded in pid=121 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:11.159] [akd:128] HOOK   2 C function(s) hooked
+[23:19:11.161] [akd:128] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:19:11.259] [storekitd:135] v0.7.0 loaded in pid=135 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:11.275] [amsaccountsd:121] HOOK   5 C function(s) hooked
+[23:19:11.279] [amsaccountsd:121] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:11.335] [storekitd:135] HOOK   5 C function(s) hooked
+[23:19:11.343] [storekitd:135] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:12.069] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:19:12.278] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:19:12.380] [appstored:131] v0.7.0 loaded in pid=131 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:12.519] [appstored:131] HOOK   5 C function(s) hooked
+[23:19:12.525] [amsaccountsd:121] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:12.537] [appstored:131] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:13.361] [appleaccountd:136] v0.7.0 loaded in pid=136 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:19:13.452] [appleaccountd:136] HOOK   2 C function(s) hooked
+[23:19:13.458] [appleaccountd:136] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:19:14.343] [itunesstored:145] v0.7.0 loaded in pid=145 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:14.416] [itunesstored:145] HOOK   5 C function(s) hooked
+[23:19:14.423] [itunesstored:145] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:19:16.227] [akd:128] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:19:19.249] [appstored:131] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:19:23.874] [akd:128] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:19:23.896] [akd:128] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:19:25.299] [installd:169] v0.7.0 loaded in pid=169 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:19:25.344] [installd:169] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:19:26.273] [akd:128] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:19:57.690] [weatherd:210] v0.7.0 loaded in pid=210 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:19:58.433] [weatherd:210] HOOK   3 C function(s) hooked
+[23:19:58.537] [weatherd:210] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:20:34.624] [amsaccountsd:241] v0.7.0 loaded in pid=241 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:20:34.757] [amsaccountsd:241] HOOK   5 C function(s) hooked
+[23:20:34.772] [amsaccountsd:241] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:20:34.964] [amsaccountsd:241] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:20:59.403] [apsd:253] v0.7.0 loaded in pid=253 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:20:59.612] [apsd:253] HOOK   2 C function(s) hooked
+[23:21:00.019] [mobileactivationd:254] v0.7.0 loaded in pid=254 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:21:00.020] [mobileactivationd:254] installed 2 MAD hooks
+[23:21:02.068] [akd:260] v0.7.0 loaded in pid=260 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:21:02.195] [jetpackassetd:258] v0.7.0 loaded in pid=258 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:21:02.348] [jetpackassetd:258] HOOK   5 C function(s) hooked
+[23:21:02.383] [jetpackassetd:258] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:21:02.385] [akd:260] HOOK   2 C function(s) hooked
+[23:21:02.437] [akd:260] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:21:02.799] [storekitd:264] v0.7.0 loaded in pid=264 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:21:02.822] [akd:260] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:21:02.914] [akd:260] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:21:02.965] [cloudd:266] v0.7.0 loaded in pid=266 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:21:03.006] [cloudd:266] HOOK   2 C function(s) hooked
+[23:21:03.007] [storekitd:264] HOOK   5 C function(s) hooked
+[23:21:03.007] [cloudd:266] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:21:03.069] [storekitd:264] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:21:03.856] [appleaccountd:265] v0.7.0 loaded in pid=265 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:21:04.122] [appleaccountd:265] HOOK   2 C function(s) hooked
+[23:21:04.238] [appleaccountd:265] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:21:05.958] [itunesstored:268] v0.7.0 loaded in pid=268 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:21:06.087] [appstored:262] v0.7.0 loaded in pid=262 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:21:06.183] [cdpd:271] v0.7.0 loaded in pid=271 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:21:06.194] [itunesstored:268] HOOK   5 C function(s) hooked
+[23:21:06.214] [cdpd:271] HOOK   2 C function(s) hooked
+[23:21:06.216] [itunesstored:268] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:21:06.221] [cdpd:271] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:21:06.234] [appstored:262] HOOK   5 C function(s) hooked
+[23:21:06.282] [appstored:262] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:21:07.064] [appstored:262] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:21:07.779] [akd:260] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:21:08.809] [akd:260] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:21:10.805] [installd:277] v0.7.0 loaded in pid=277 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:21:10.822] [installd:277] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:22:33.873] [AppStore:339] v0.7.0 loaded in pid=339 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:22:34.561] [AppStore:339] HOOK   5 C function(s) hooked
+[23:22:34.688] [AppStore:339] installed 99 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:22:40.128] [AppStore:339] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:22:45.186] [AppStore:339] mescal-sign #1 in=128 -> sig=501
+[23:22:46.042] [AppStore:339] captured storefront apiToken #1 (256 chars)
+[23:22:46.043] [AppStore:339] AppStore fetchMediaToken #1 -> real token OK
+[23:22:46.107] [AppStore:339] mescal-sign #2 in=128 -> sig=501
+[23:22:46.259] [AppStore:339] captured storefront apiToken #2 (256 chars)
+[23:22:46.259] [AppStore:339] AppStore fetchMediaToken #2 -> real token OK
+[23:22:51.403] [AppStore:339] mescal-sign #3 in=20 -> sig=501
+[23:22:54.103] [AppStore:339] mescal-sign #4 in=20 -> sig=501
+[23:22:54.562] [AppStore:339] mescal-sign #5 in=20 -> sig=501
+[23:22:55.238] [AppStore:339] mescal-sign #6 in=20 -> sig=501
+[23:23:00.054] [AppStore:339] mescal-sign #7 in=20 -> sig=501
+[23:23:35.447] [apsd:362] v0.7.0 loaded in pid=362 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:23:35.732] [apsd:362] HOOK   2 C function(s) hooked
+[23:26:24.387] [akd:260] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[23:26:24.537] [akd:260] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[23:26:24.629] [akd:260] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:26:25.420] [akd:260] installed 3 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:26:34.075] [akd:260] reprovision (nat_erase) -> ok=1
+[23:26:34.084] [akd:260] provision -> AKAnisetteData #1 ok=1
+[23:26:34.092] [akd:260] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:26:35.087] [akd:260] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[23:26:36.094] [akd:260] provision -> AKAnisetteData #2 ok=1
+[23:26:36.100] [akd:260] AKAnisetteProvisioningService.attestationReq #5 -> baa=1
+[23:26:36.423] [akd:260] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[23:26:38.434] [akd:260] provision -> AKAnisetteData #3 ok=1
+[23:26:39.392] [akd:260] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[23:26:43.402] [akd:260] provision -> AKAnisetteData #4 ok=1
+[23:26:43.689] [akd:260] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[23:26:51.703] [akd:260] provision -> AKAnisetteData #5 ok=1
+[23:26:51.999] [akd:260] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[23:27:08.016] [akd:260] provision -> AKAnisetteData #6 ok=1
+[23:27:08.281] [akd:260] nat_erase: GSA refused the identity 7 times in a row, giving up
+[23:28:00.380] [akd:260] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[23:28:00.392] [akd:260] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[23:28:09.612] [akd:260] reprovision (nat_erase) -> ok=1
+[23:28:09.622] [akd:260] provision -> AKAnisetteData #7 ok=1
+[23:28:09.918] [akd:260] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[23:28:10.927] [akd:260] provision -> AKAnisetteData #8 ok=1
+[23:28:11.246] [akd:260] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[23:28:13.261] [akd:260] provision -> AKAnisetteData #9 ok=1
+[23:28:13.599] [akd:260] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[23:28:17.613] [akd:260] provision -> AKAnisetteData #10 ok=1
+[23:28:17.902] [akd:260] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[23:28:25.912] [akd:260] provision -> AKAnisetteData #11 ok=1
+[23:28:26.194] [akd:260] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[23:28:42.203] [akd:260] provision -> AKAnisetteData #12 ok=1
+[23:28:43.702] [akd:260] nat_erase: GSA refused the identity 7 times in a row, giving up
+[23:28:43.726] [akd:260] AKNativeAnisetteService.fetchAttestationData #1 -> baa=1
+[23:28:43.735] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:28:43.778] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:28:56.855] [akd:260] reprovision (nat_erase) -> ok=1
+[23:28:56.866] [akd:260] AKNativeAnisetteService.fetchAttestationData #2 -> baa=1
+[23:28:56.867] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:28:56.900] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:28:59.382] [akd:260] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[23:29:00.393] [akd:260] AKNativeAnisetteService.fetchAttestationData #3 -> baa=1
+[23:29:00.394] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:29:00.419] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:29:14.322] [akd:260] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[23:29:16.340] [akd:260] AKNativeAnisetteService.fetchAttestationData #4 -> baa=1
+[23:29:16.340] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:29:16.361] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:29:18.359] [akd:260] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[23:29:22.375] [akd:260] AKNativeAnisetteService.fetchAttestationData #5 -> baa=1
+[23:29:22.376] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:29:22.414] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:29:24.870] [akd:260] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[23:29:32.884] [akd:260] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[23:29:32.926] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:29:35.848] [akd:260] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[23:29:51.900] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[23:29:54.368] [akd:260] nat_erase: GSA refused the identity 7 times in a row, giving up
+[23:30:48.968] [amsaccountsd:385] v0.7.0 loaded in pid=385 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:30:49.609] [amsaccountsd:385] HOOK   5 C function(s) hooked
+[23:30:49.704] [amsaccountsd:385] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:30:51.285] [amsaccountsd:385] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:31:01.453] [mobileactivationd:391] v0.7.0 loaded in pid=391 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:31:01.462] [mobileactivationd:391] installed 2 MAD hooks
+[23:31:49.345] [mobileactivationd:407] v0.7.0 loaded in pid=407 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:31:49.354] [mobileactivationd:407] installed 2 MAD hooks
+[23:34:22.422] [amsaccountsd:447] v0.7.0 loaded in pid=447 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:34:22.894] [amsaccountsd:447] HOOK   5 C function(s) hooked
+[23:34:22.960] [amsaccountsd:447] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:34:23.858] [amsaccountsd:447] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:40:30.209] [mobileactivationd:474] v0.7.0 loaded in pid=474 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:40:30.217] [mobileactivationd:474] installed 2 MAD hooks
+[23:40:31.834] [appstored:475] v0.7.0 loaded in pid=475 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:40:33.718] [appstored:475] HOOK   5 C function(s) hooked
+[23:40:33.782] [appstored:475] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:40:34.480] [appstored:475] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:40:35.007] [itunesstored:477] v0.7.0 loaded in pid=477 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:40:35.021] [itunesstored:477] HOOK   5 C function(s) hooked
+[23:40:35.026] [itunesstored:477] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:40:35.407] [installd:479] v0.7.0 loaded in pid=479 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:40:35.409] [installd:479] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:40:37.580] [akd:481] v0.7.0 loaded in pid=481 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:40:37.889] [akd:481] HOOK   2 C function(s) hooked
+[23:40:37.897] [akd:481] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:40:38.043] [akd:481] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:40:38.169] [akd:481] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:40:38.305] [akd:481] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:40:39.194] [akd:481] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:40:57.224] [mobileactivationd:488] v0.7.0 loaded in pid=488 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:40:57.238] [mobileactivationd:488] installed 2 MAD hooks
+[23:41:14.337] [amsaccountsd:495] v0.7.0 loaded in pid=495 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:41:14.924] [amsaccountsd:495] HOOK   5 C function(s) hooked
+[23:41:15.299] [amsaccountsd:495] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:41:18.337] [amsaccountsd:495] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:42:09.757] [WeatherWidget:547] v0.7.0 loaded in pid=547 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:42:10.695] [WeatherWidget:547] HOOK   3 C function(s) hooked
+[23:42:10.749] [WeatherWidget:547] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:42:15.825] [mobileactivationd:556] v0.7.0 loaded in pid=556 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:42:15.827] [mobileactivationd:556] installed 2 MAD hooks
+[23:42:36.665] [Preferences:561] v0.7.0 loaded in pid=561 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:42:40.104] [Preferences:561] HOOK   2 C function(s) hooked
+[23:42:40.220] [Preferences:561] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:42:53.071] [akd:570] v0.7.0 loaded in pid=570 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:42:53.569] [akd:570] HOOK   2 C function(s) hooked
+[23:42:53.665] [akd:570] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:42:53.865] [akd:570] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:42:53.936] [akd:570] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:42:54.177] [akd:570] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:43:42.185] [apsd:575] v0.7.0 loaded in pid=575 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:43:42.434] [apsd:575] HOOK   2 C function(s) hooked
+[23:43:47.292] [jetpackassetd:581] v0.7.0 loaded in pid=581 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:43:47.292] [amsaccountsd:577] v0.7.0 loaded in pid=577 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:43:47.737] [storekitd:587] v0.7.0 loaded in pid=587 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:43:48.329] [storekitd:587] HOOK   5 C function(s) hooked
+[23:43:48.346] [jetpackassetd:581] HOOK   5 C function(s) hooked
+[23:43:48.378] [amsaccountsd:577] HOOK   5 C function(s) hooked
+[23:43:48.400] [appleaccountd:589] v0.7.0 loaded in pid=589 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:43:48.409] [amsaccountsd:577] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:48.418] [jetpackassetd:581] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:48.444] [storekitd:587] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:49.447] [appleaccountd:589] HOOK   2 C function(s) hooked
+[23:43:49.513] [appleaccountd:589] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:43:49.885] [amsaccountsd:577] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:51.032] [appstored:584] v0.7.0 loaded in pid=584 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:43:52.055] [itunesstored:590] v0.7.0 loaded in pid=590 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:43:52.207] [cdpd:593] v0.7.0 loaded in pid=593 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:43:52.340] [itunesstored:590] HOOK   5 C function(s) hooked
+[23:43:52.342] [cdpd:593] HOOK   2 C function(s) hooked
+[23:43:52.363] [itunesstored:590] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:52.389] [cdpd:593] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:43:53.079] [appstored:584] HOOK   5 C function(s) hooked
+[23:43:53.149] [appstored:584] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:43:54.786] [akd:570] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:43:55.048] [appstored:584] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:43:56.491] [akd:570] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:44:05.907] [installd:608] v0.7.0 loaded in pid=608 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:44:05.953] [installd:608] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:47:35.987] [accountsd:68] v0.7.0 loaded in pid=68 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[23:47:36.106] [accountsd:68] HOOK   5 C function(s) hooked
+[23:47:36.130] [accountsd:68] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[23:47:36.619] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:47:36.667] [accountsd:68] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[23:47:36.711] [identityservicesd:74] HOOK   2 C function(s) hooked
+[23:47:36.712] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:47:38.803] [apsd:101] v0.7.0 loaded in pid=101 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:47:38.872] [apsd:101] HOOK   2 C function(s) hooked
+[23:47:39.640] [cdpd:105] v0.7.0 loaded in pid=105 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:47:39.718] [cdpd:105] HOOK   2 C function(s) hooked
+[23:47:39.719] [cdpd:105] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:47:40.127] [cloudd:99] v0.7.0 loaded in pid=99 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:47:40.273] [cloudd:99] HOOK   2 C function(s) hooked
+[23:47:40.274] [cloudd:99] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:47:40.587] [mobileactivationd:115] v0.7.0 loaded in pid=115 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:47:40.603] [mobileactivationd:115] installed 2 MAD hooks
+[23:47:44.159] [jetpackassetd:125] v0.7.0 loaded in pid=125 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:47:44.272] [jetpackassetd:125] HOOK   5 C function(s) hooked
+[23:47:44.286] [jetpackassetd:125] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:44.407] [storekitd:132] v0.7.0 loaded in pid=132 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:47:44.508] [storekitd:132] HOOK   5 C function(s) hooked
+[23:47:44.547] [storekitd:132] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:44.553] [amsaccountsd:121] v0.7.0 loaded in pid=121 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:47:44.587] [amsaccountsd:121] HOOK   5 C function(s) hooked
+[23:47:44.589] [amsaccountsd:121] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:45.175] [akd:128] v0.7.0 loaded in pid=128 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:47:45.363] [akd:128] HOOK   2 C function(s) hooked
+[23:47:45.426] [akd:128] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:47:45.723] [amsaccountsd:121] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:45.755] [appleaccountd:133] v0.7.0 loaded in pid=133 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:47:45.911] [appleaccountd:133] HOOK   2 C function(s) hooked
+[23:47:45.920] [appleaccountd:133] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:47:46.223] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:47:46.307] [appstored:130] v0.7.0 loaded in pid=130 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:47:46.378] [akd:128] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:47:46.587] [appstored:130] HOOK   5 C function(s) hooked
+[23:47:46.593] [appstored:130] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:46.801] [itunesstored:140] v0.7.0 loaded in pid=140 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:47:46.822] [itunesstored:140] HOOK   5 C function(s) hooked
+[23:47:46.825] [itunesstored:140] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:47:48.908] [akd:128] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:47:51.648] [appstored:130] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:47:55.879] [akd:128] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:47:56.793] [akd:128] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:47:56.807] [akd:128] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:47:58.152] [installd:170] v0.7.0 loaded in pid=170 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:47:58.155] [installd:170] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:51:03.294] [accountsd:65] v0.7.0 loaded in pid=65 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[23:51:03.379] [accountsd:65] HOOK   5 C function(s) hooked
+[23:51:03.386] [accountsd:65] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[23:51:03.638] [accountsd:65] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[23:51:04.953] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:51:05.101] [identityservicesd:74] HOOK   2 C function(s) hooked
+[23:51:05.137] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:51:06.041] [mobileactivationd:94] v0.7.0 loaded in pid=94 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:51:06.046] [mobileactivationd:94] installed 2 MAD hooks
+[23:51:06.280] [cloudd:96] v0.7.0 loaded in pid=96 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:51:06.298] [cloudd:96] HOOK   2 C function(s) hooked
+[23:51:06.299] [cloudd:96] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:51:06.636] [apsd:102] v0.7.0 loaded in pid=102 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:51:06.671] [apsd:102] HOOK   2 C function(s) hooked
+[23:51:07.150] [cdpd:100] v0.7.0 loaded in pid=100 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:51:07.189] [cdpd:100] HOOK   2 C function(s) hooked
+[23:51:07.192] [cdpd:100] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[23:51:10.997] [jetpackassetd:127] v0.7.0 loaded in pid=127 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:11.070] [jetpackassetd:127] HOOK   5 C function(s) hooked
+[23:51:11.082] [jetpackassetd:127] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:12.339] [akd:129] v0.7.0 loaded in pid=129 uid=501 (auth=1 store=0 akd=1 sf=none)
+[23:51:12.413] [akd:129] HOOK   2 C function(s) hooked
+[23:51:12.415] [akd:129] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[23:51:12.580] [amsaccountsd:124] v0.7.0 loaded in pid=124 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:12.631] [amsaccountsd:124] HOOK   5 C function(s) hooked
+[23:51:12.656] [amsaccountsd:124] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:12.750] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:51:12.805] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[23:51:13.128] [storekitd:134] v0.7.0 loaded in pid=134 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:13.165] [storekitd:134] HOOK   5 C function(s) hooked
+[23:51:13.177] [amsaccountsd:124] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:13.213] [storekitd:134] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:13.275] [appstored:132] v0.7.0 loaded in pid=132 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:13.664] [appstored:132] HOOK   5 C function(s) hooked
+[23:51:13.686] [appstored:132] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:14.545] [appleaccountd:135] v0.7.0 loaded in pid=135 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:51:14.655] [appleaccountd:135] HOOK   2 C function(s) hooked
+[23:51:14.704] [appleaccountd:135] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:51:16.378] [itunesstored:145] v0.7.0 loaded in pid=145 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:16.471] [itunesstored:145] HOOK   5 C function(s) hooked
+[23:51:16.496] [itunesstored:145] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:51:19.181] [appstored:132] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[23:51:19.789] [akd:129] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[23:51:23.450] [akd:129] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[23:51:26.258] [akd:129] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[23:51:26.270] [akd:129] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[23:51:26.300] [installd:169] v0.7.0 loaded in pid=169 uid=33 (auth=0 store=0 akd=0 sf=none)
+[23:51:26.317] [installd:169] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[23:51:34.103] [WeatherWidget:177] v0.7.0 loaded in pid=177 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:51:34.528] [WeatherWidget:177] HOOK   3 C function(s) hooked
+[23:51:34.605] [WeatherWidget:177] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:52:05.767] [weatherd:225] v0.7.0 loaded in pid=225 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:52:06.483] [weatherd:225] HOOK   3 C function(s) hooked
+[23:52:06.536] [weatherd:225] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:52:23.177] [cloudd:233] v0.7.0 loaded in pid=233 uid=501 (auth=1 store=0 akd=0 sf=none)
+[23:52:23.370] [cloudd:233] HOOK   2 C function(s) hooked
+[23:52:23.385] [cloudd:233] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[23:52:50.509] [amsaccountsd:254] v0.7.0 loaded in pid=254 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:52:50.779] [amsaccountsd:254] HOOK   5 C function(s) hooked
+[23:52:50.818] [amsaccountsd:254] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:52:51.799] [amsaccountsd:254] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:53:26.947] [mobileactivationd:300] v0.7.0 loaded in pid=300 uid=0 (auth=1 store=0 akd=0 sf=none)
+[23:53:26.952] [mobileactivationd:300] installed 2 MAD hooks
+[23:58:06.603] [WeatherWidget:337] v0.7.0 loaded in pid=337 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:58:11.674] [WeatherWidget:337] HOOK   3 C function(s) hooked
+[23:58:11.706] [WeatherWidget:337] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:58:16.373] [amsaccountsd:349] v0.7.0 loaded in pid=349 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[23:58:16.954] [amsaccountsd:349] HOOK   5 C function(s) hooked
+[23:58:17.017] [amsaccountsd:349] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[23:58:17.701] [amsaccountsd:349] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:48.617] [accountsd:68] v0.7.0 loaded in pid=68 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[00:48:48.821] [accountsd:68] HOOK   5 C function(s) hooked
+[00:48:48.841] [accountsd:68] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[00:48:49.074] [accountsd:68] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[00:48:50.153] [identityservicesd:74] v0.7.0 loaded in pid=74 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:48:50.255] [identityservicesd:74] HOOK   2 C function(s) hooked
+[00:48:50.256] [identityservicesd:74] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:48:51.802] [mobileactivationd:91] v0.7.0 loaded in pid=91 uid=0 (auth=1 store=0 akd=0 sf=none)
+[00:48:51.802] [mobileactivationd:91] installed 2 MAD hooks
+[00:48:52.489] [cloudd:96] v0.7.0 loaded in pid=96 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:48:52.517] [cloudd:96] HOOK   2 C function(s) hooked
+[00:48:52.528] [cloudd:96] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:48:52.731] [apsd:102] v0.7.0 loaded in pid=102 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:48:52.913] [apsd:102] HOOK   2 C function(s) hooked
+[00:48:54.445] [cdpd:107] v0.7.0 loaded in pid=107 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:48:54.497] [cdpd:107] HOOK   2 C function(s) hooked
+[00:48:54.504] [cdpd:107] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[00:48:56.364] [amsaccountsd:118] v0.7.0 loaded in pid=118 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:48:56.434] [amsaccountsd:118] HOOK   5 C function(s) hooked
+[00:48:56.473] [amsaccountsd:118] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:56.740] [akd:124] v0.7.0 loaded in pid=124 uid=501 (auth=1 store=0 akd=1 sf=none)
+[00:48:56.949] [jetpackassetd:122] v0.7.0 loaded in pid=122 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:48:56.980] [jetpackassetd:122] HOOK   5 C function(s) hooked
+[00:48:56.986] [jetpackassetd:122] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:56.994] [akd:124] HOOK   2 C function(s) hooked
+[00:48:57.080] [akd:124] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[00:48:57.351] [appleaccountd:131] v0.7.0 loaded in pid=131 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:48:57.505] [appleaccountd:131] HOOK   2 C function(s) hooked
+[00:48:57.509] [appleaccountd:131] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:48:57.629] [amsaccountsd:118] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:57.621] [storekitd:130] v0.7.0 loaded in pid=130 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:48:57.696] [storekitd:130] HOOK   5 C function(s) hooked
+[00:48:57.784] [storekitd:130] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:58.656] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[00:48:58.902] [akd:124] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[00:48:59.069] [appstored:126] v0.7.0 loaded in pid=126 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:48:59.265] [appstored:126] HOOK   5 C function(s) hooked
+[00:48:59.277] [appstored:126] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:48:59.914] [itunesstored:143] v0.7.0 loaded in pid=143 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:49:00.000] [itunesstored:143] HOOK   5 C function(s) hooked
+[00:49:00.002] [itunesstored:143] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:49:08.598] [appstored:126] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[00:49:14.430] [akd:124] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[00:49:14.439] [akd:124] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[00:49:15.971] [akd:124] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[00:49:18.287] [installd:180] v0.7.0 loaded in pid=180 uid=33 (auth=0 store=0 akd=0 sf=none)
+[00:49:18.303] [installd:180] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[00:49:24.251] [akd:124] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[00:49:24.340] [WeatherWidget:199] v0.7.0 loaded in pid=199 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:49:24.704] [WeatherWidget:199] HOOK   3 C function(s) hooked
+[00:49:24.724] [WeatherWidget:199] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:49:59.730] [weatherd:237] v0.7.0 loaded in pid=237 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:49:59.742] [weatherd:237] HOOK   3 C function(s) hooked
+[00:49:59.753] [weatherd:237] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:24.135] [accountsd:67] v0.7.0 loaded in pid=67 uid=501 (auth=1 store=1 akd=0 sf=143465-19,29)
+[00:50:24.181] [accountsd:67] HOOK   5 C function(s) hooked
+[00:50:24.188] [accountsd:67] installed 9 ObjC hooks (auth=1 store=1 cdpd=0 akd=0 installd=0)
+[00:50:24.481] [accountsd:67] accountsd: _addiTunesStoreAccountType saved=1 err=none
+[00:50:26.246] [identityservicesd:78] v0.7.0 loaded in pid=78 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:50:26.293] [identityservicesd:78] HOOK   2 C function(s) hooked
+[00:50:26.309] [identityservicesd:78] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:50:26.870] [mobileactivationd:94] v0.7.0 loaded in pid=94 uid=0 (auth=1 store=0 akd=0 sf=none)
+[00:50:26.871] [mobileactivationd:94] installed 2 MAD hooks
+[00:50:27.580] [cloudd:93] v0.7.0 loaded in pid=93 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:50:27.652] [cloudd:93] HOOK   2 C function(s) hooked
+[00:50:27.653] [cloudd:93] installed 28 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:50:28.197] [apsd:105] v0.7.0 loaded in pid=105 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:50:28.249] [cdpd:104] v0.7.0 loaded in pid=104 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:50:28.273] [apsd:105] HOOK   2 C function(s) hooked
+[00:50:28.286] [cdpd:104] HOOK   2 C function(s) hooked
+[00:50:28.294] [cdpd:104] installed 35 ObjC hooks (auth=1 store=0 cdpd=1 akd=0 installd=0)
+[00:50:31.960] [storekitd:134] v0.7.0 loaded in pid=134 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:50:32.042] [storekitd:134] HOOK   5 C function(s) hooked
+[00:50:32.082] [storekitd:134] installed 93 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:32.251] [akd:129] v0.7.0 loaded in pid=129 uid=501 (auth=1 store=0 akd=1 sf=none)
+[00:50:32.259] [akd:129] HOOK   2 C function(s) hooked
+[00:50:32.260] [akd:129] installed 50 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[00:50:32.428] [amsaccountsd:123] v0.7.0 loaded in pid=123 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:50:32.482] [amsaccountsd:123] HOOK   5 C function(s) hooked
+[00:50:32.511] [amsaccountsd:123] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:32.527] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[00:50:32.616] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/lookup/v2
+[00:50:32.687] [jetpackassetd:127] v0.7.0 loaded in pid=127 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:50:32.733] [jetpackassetd:127] HOOK   5 C function(s) hooked
+[00:50:32.740] [amsaccountsd:123] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:32.833] [jetpackassetd:127] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:33.125] [appleaccountd:135] v0.7.0 loaded in pid=135 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:50:33.354] [appleaccountd:135] HOOK   2 C function(s) hooked
+[00:50:33.356] [appleaccountd:135] installed 43 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:50:33.420] [itunesstored:142] v0.7.0 loaded in pid=142 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:50:33.482] [itunesstored:142] HOOK   5 C function(s) hooked
+[00:50:33.501] [itunesstored:142] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:34.995] [appstored:131] v0.7.0 loaded in pid=131 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:50:35.048] [appstored:131] HOOK   5 C function(s) hooked
+[00:50:35.066] [appstored:131] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:50:35.983] [akd:129] AKAnisetteProvisioningService.attestationReq #1 -> baa=1
+[00:50:37.677] [appstored:131] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[00:50:39.894] [akd:129] AKAnisetteProvisioningService.attestationReq #2 -> baa=1
+[00:50:43.134] [akd:129] AKAnisetteProvisioningService.attestationReq #3 -> baa=1
+[00:50:43.135] [akd:129] AKAnisetteProvisioningService.attestationReq #4 -> baa=1
+[00:50:43.629] [installd:165] v0.7.0 loaded in pid=165 uid=33 (auth=0 store=0 akd=0 sf=none)
+[00:50:43.668] [installd:165] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[00:51:20.020] [Preferences:207] v0.7.0 loaded in pid=207 uid=501 (auth=1 store=0 akd=0 sf=none)
+[00:51:20.317] [Preferences:207] HOOK   2 C function(s) hooked
+[00:51:20.354] [Preferences:207] installed 55 ObjC hooks (auth=1 store=0 cdpd=0 akd=0 installd=0)
+[00:51:25.494] [akd:129] AKAnisetteProvisioningService.attestationReq #5 -> baa=1
+[00:51:39.102] [weatherd:219] v0.7.0 loaded in pid=219 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:51:39.258] [weatherd:219] HOOK   3 C function(s) hooked
+[00:51:39.297] [weatherd:219] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:54:04.286] [Preferences:207] aligned AAReq host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge
+[00:54:04.387] [Preferences:207] AAURLSessionCtx path=/setup/familykit/childAccountCutOffAge resp=-1 retry=1 srlLen=10 in=[X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-TimeZone,X-MMe-Client-Info] out=[Device-UDID,X-Apple-Device-Id,X-Apple-I-Client-Time,X-Apple-I-Locale,X-Apple-I-MD,X-Apple-I-MD-LU,X-Apple-I-MD-M,X-Apple-I-MD-RINFO,X-Apple-I-Provisioning-Device-Id,X-Apple-I-SRL-NO,X-Apple-I-TimeZone,X-MMe-Client-Info,X-Mme-Device-Id]
+[00:54:05.603] [Preferences:207] AAResponse host=setup.icloud.com path=/setup/familykit/childAccountCutOffAge http=200 status=-9999 bytes=52 ct=application/json; charset=UTF-8 reasonCode=none part=60 mmeErr=none rhkeys=[access-control-expose-headers,Alt-Svc,Content-Length,Content-Type,Date,Server,Strict-Transport-Security,Via,x-apple-edge-response-time,x-apple-request-uuid,x-apple-user-partition,x-responding-instance] bkeys=[childCutOffAge,childCutOffAgeLocalized]
+[00:54:49.099] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[00:54:49.125] [akd:129] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[00:54:50.169] [akd:129] installed 3 ObjC hooks (auth=1 store=0 cdpd=0 akd=1 installd=0)
+[00:54:52.480] [akd:129] reprovision (nat_erase) -> ok=1
+[00:54:52.488] [akd:129] provision -> AKAnisetteData #1 ok=1
+[00:54:52.779] [akd:129] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[00:54:53.803] [akd:129] provision -> AKAnisetteData #2 ok=1
+[00:54:54.110] [akd:129] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[00:54:56.123] [akd:129] provision -> AKAnisetteData #3 ok=1
+[00:54:56.490] [akd:129] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[00:55:00.504] [akd:129] provision -> AKAnisetteData #4 ok=1
+[00:55:00.786] [akd:129] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[00:55:08.803] [akd:129] provision -> AKAnisetteData #5 ok=1
+[00:55:09.071] [akd:129] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[00:55:25.077] [akd:129] provision -> AKAnisetteData #6 ok=1
+[00:55:25.358] [akd:129] nat_erase: GSA refused the identity 7 times in a row, giving up
+[00:55:35.632] [akd:129] aligned ak_addDeviceUDID host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[00:55:35.637] [akd:129] aligned webview host=gsa.apple.com path=/grandslam/GsService2/fetchAuthMode
+[00:55:37.632] [akd:129] reprovision (nat_erase) -> ok=1
+[00:55:37.635] [akd:129] provision -> AKAnisetteData #7 ok=1
+[00:55:38.449] [akd:129] nat_erase: order 2 in a row, keeping the identity, retry in 1 s
+[00:55:39.455] [akd:129] provision -> AKAnisetteData #8 ok=1
+[00:55:39.833] [akd:129] nat_erase: order 3 in a row, keeping the identity, retry in 2 s
+[00:55:41.846] [akd:129] provision -> AKAnisetteData #9 ok=1
+[00:55:42.242] [akd:129] nat_erase: order 4 in a row, keeping the identity, retry in 4 s
+[00:55:45.015] [appstored:256] v0.7.0 loaded in pid=256 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:55:45.103] [appstored:256] HOOK   5 C function(s) hooked
+[00:55:45.116] [appstored:256] installed 105 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:55:45.642] [amsaccountsd:258] v0.7.0 loaded in pid=258 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:55:45.643] [itunesstored:259] v0.7.0 loaded in pid=259 uid=501 (auth=0 store=1 akd=0 sf=143465-19,29)
+[00:55:45.652] [amsaccountsd:258] HOOK   5 C function(s) hooked
+[00:55:45.653] [amsaccountsd:258] installed 77 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:55:45.656] [itunesstored:259] HOOK   5 C function(s) hooked
+[00:55:45.658] [itunesstored:259] installed 92 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:55:45.772] [amsaccountsd:258] installed 13 ObjC hooks (auth=0 store=1 cdpd=0 akd=0 installd=0)
+[00:55:45.924] [installd:261] v0.7.0 loaded in pid=261 uid=33 (auth=0 store=0 akd=0 sf=none)
+[00:55:45.924] [installd:261] installed 1 ObjC hooks (auth=0 store=0 cdpd=0 akd=0 installd=1)
+[00:55:45.939] [appstored:256] Store GUID aligned -> A3E3B1639E38 (12-hex hardware6)
+[00:55:46.247] [akd:129] provision -> AKAnisetteData #10 ok=1
+[00:55:47.047] [akd:129] nat_erase: order 5 in a row, keeping the identity, retry in 8 s
+[00:55:55.060] [akd:129] provision -> AKAnisetteData #11 ok=1
+[00:55:55.858] [akd:129] nat_erase: order 6 in a row, keeping the identity, retry in 16 s
+[00:56:11.873] [akd:129] provision -> AKAnisetteData #12 ok=1
+[00:56:12.449] [akd:129] nat_erase: GSA refused the identity 7 times in a row, giving up
+[00:56:12.472] [akd:129] AKNativeAnisetteService.fetchAttestationData #1 -> baa=1
+[00:56:12.475] [akd:129] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[00:56:12.521] [akd:129] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1
+[00:56:16.758] [akd:129] reprovision (nat_erase) -> ok=1
+[00:56:16.767] [akd:129] AKNativeAnisetteService.fetchAttestationData #2 -> baa=1
+[00:56:16.768] [akd:129] AKAppleIDPushHelperService._publicAPSToken fast-nil (conn=1)
+[00:56:16.811] [akd:129] AIASSession GSA path=/grandslam/GsService2 op=init has_cpd=1 aligned=1

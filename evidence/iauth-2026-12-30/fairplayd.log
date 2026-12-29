@@ -1,0 +1,28 @@
+[21:24:36.294] START  idroid-fairplayd v0.7.0 pid=108 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:24:36.295] READY  listening on http://127.0.0.1:6968
+[21:28:28.025] START  idroid-fairplayd v0.7.0 pid=109 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:28:28.030] READY  listening on http://127.0.0.1:6968
+[21:30:11.338] START  idroid-fairplayd v0.7.0 pid=103 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:30:11.364] READY  listening on http://127.0.0.1:6968
+[21:42:32.882] START  idroid-fairplayd v0.7.0 pid=103 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:42:32.897] READY  listening on http://127.0.0.1:6968
+[21:44:50.373] START  idroid-fairplayd v0.7.0 pid=101 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:44:50.374] READY  listening on http://127.0.0.1:6968
+[21:45:01.787] START  idroid-fairplayd v0.7.0 pid=92 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[21:45:01.797] READY  listening on http://127.0.0.1:6968
+[23:03:14.699] START  idroid-fairplayd v0.7.0 pid=94 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[23:03:14.712] READY  listening on http://127.0.0.1:6968
+[23:18:15.247] START  idroid-fairplayd v0.7.0 pid=100 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[23:18:15.266] READY  listening on http://127.0.0.1:6968
+[23:19:04.406] START  idroid-fairplayd v0.7.0 pid=98 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[23:19:04.418] READY  listening on http://127.0.0.1:6968
+[23:22:00.852] IMPORT ok kind=credential bytes=16
+[23:22:10.598] IMPORT ok kind=credential bytes=16
+[23:47:38.640] START  idroid-fairplayd v0.7.0 pid=98 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[23:47:38.652] READY  listening on http://127.0.0.1:6968
+[23:51:06.924] START  idroid-fairplayd v0.7.0 pid=104 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[23:51:06.940] READY  listening on http://127.0.0.1:6968
+[00:48:52.509] START  idroid-fairplayd v0.7.0 pid=100 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[00:48:52.518] READY  listening on http://127.0.0.1:6968
+[00:50:28.016] START  idroid-fairplayd v0.7.0 pid=108 state=/private/var/containers/Bundle/Application/.jbroot-000114514191980C/var/db/idroid-auth port=6968
+[00:50:28.021] READY  listening on http://127.0.0.1:6968
