@@ -86,3 +86,48 @@
 * `fetchAuthMode` 收到 433 时，iAuth 是否有可调项（例如换 GSA client-info 机型、
   或强制重新走 `midStartProvisioning` 之外的 ADI 路径）？
 * 是否需要 guest 侧 `/tmp/auth-selftest.log`？若需要，请教正确的取回方式。
+
+---
+
+## 追加实验（01:25–01:40）：改动 X-Idroid-GSA-Client-Info 里的机型，苹果的应答会变
+
+idroid_anisetted.mm L69 的 kClientInfoGsa 是硬编码：
+
+`
+<MacBookPro13,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>
+`
+
+MacBookPro13,3 是 2016 款 MacBook Pro，而声明运行 macOS 26.6 (25F84)，这个组合在真机上不存在。
+用**等长二进制替换**（只改机型那 14 字节，文件大小/偏移/签名结构均不变，实测未被签名校验拦截）试了三种：
+
+| 机型 | 结果 |
+|---|---|
+| MacBookPro13,3（官方） | fetchAuthMode → 立即 433，nat_erase ×7 放弃，**nacd 全程只有 START/READY**，约 90 s 后报错 |
+| **MacBookPro18,1** | **流程推进一层**：[Preferences] AAAbsintheSigner NAC relay OK data=7 sig=405，nacd 首次真正工作：NAC qualify/cert OK (2385 bytes) / NAC session established #1 in 1215ms / NAC sign #1 in=7 -> sig=405 B；随后仍是 nat_erase ×7 + AIASSession op=init 反复，op=complete 依旧 0 次，最终同样报错 |
+| Mac14,2（与 nacd 的 hw_model 对齐） | 退回到立即 433，nacd 不再被调用 |
+
+### 由此得到的两点
+
+1. **这个机型字符串是有作用的**：它直接决定苹果是「立刻要求重新 provision」还是「进入设备认证（Absinthe/NAC）」。
+   MacBookPro18,1 是三者中唯一能走到 NAC 的。
+2. 但**修好机型并不足以登录**。NAC 成功之后，失败点移到了 AIASSession：
+   etchAttestationData ×5、AIASSession op=init ×多数、_publicAPSToken fast-nil、op=complete 仍为 0。
+
+### 一个值得作者注意的不一致
+
+X-Idroid-GSA-Client-Info 的机型（anisetted，可改）与 hw.model（nacd 的
+SyntheticIdentity::hw_model，Mac14,2，7 字符硬编码、不读 identity.json）是两个独立来源，
+天然可能不一致；把 anisetted 改成与 nacd 相同的 Mac14,2 反而更差，说明苹果更在意
+client-info 里的机型是否与所报 macOS 版本自洽，而不是与 NAC 的 hw.model 一致。
+
+### 实验后已还原
+
+idroid-anisetted 已恢复官方 sha256 8f351c58…，X-Idroid-GSA-Client-Info 回到
+<MacBookPro13,3>，三个守护进程正常。补丁版（33a62e3… = MacBookPro18,1、
+13e46298… = Mac14,2）留在本地备查，未部署。
+
+### 补充提问
+
+* kClientInfoGsa 为什么选 MacBookPro13,3？换成 Apple Silicon 机型（如 MacBookPro18,1）
+  能让流程进入 NAC，是否说明该机型字符串需要随 macOS 版本调整？
+* _publicAPSToken fast-nil 之后 AIAS 会话始终无法 op=complete，是否与推送令牌缺失有关？
