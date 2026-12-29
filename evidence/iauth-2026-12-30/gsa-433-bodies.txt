@@ -1,0 +1,47 @@
+=== 433 at 02:39:21.754 ===
+[02:39:21.754] [akd:134] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=433 bytes=348 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-29004</integer>
+    <key>em</key>
+    <string>This action could not be completed due to possible environment mismatch.</string>
+</dict>
+</plist>
+
+=== 433 at 02:40:12.642 ===
+[02:40:12.642] [akd:134] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=433 bytes=348 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-29004</integer>
+    <key>em</key>
+    <string>This action could not be completed due to possible environment mismatch.</string>
+</dict>
+</plist>
+
+=== 433 at 02:48:16.013 ===
+[02:48:16.013] [akd:133] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=433 bytes=348 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-29004</integer>
+    <key>em</key>
+    <string>This action could not be completed due to possible environment mismatch.</string>
+</dict>
+</plist>
+
+=== 433 at 02:49:03.481 ===
+[02:49:03.481] [akd:133] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=433 bytes=348 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-29004</integer>
+    <key>em</key>
+    <string>This action could not be completed due to possible environment mismatch.</string>
+</dict>
+</plist>

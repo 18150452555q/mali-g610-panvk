@@ -131,3 +131,84 @@ idroid-anisetted 已恢复官方 sha256 8f351c58…，X-Idroid-GSA-Client-Info �
 * kClientInfoGsa 为什么选 MacBookPro13,3？换成 Apple Silicon 机型（如 MacBookPro18,1）
   能让流程进入 NAC，是否说明该机型字符串需要随 macOS 版本调整？
 * _publicAPSToken fast-nil 之后 AIAS 会话始终无法 op=complete，是否与推送令牌缺失有关？
+
+---
+
+## 决定性证据（2026-12-30 02:39）：抓到了 Apple 的完整拒绝正文
+
+前述所有推断都是在没有正文的情况下做的。为了拿到它，我用作者源码重新编译了
+`AuthCompat.dylib`（macOS 14.8.9 虚拟机 + `clang 16` + `iPhoneOS16.5.sdk`，
+`-target arm64e-apple-ios15.0`，9 秒编译），只加诊断、不改逻辑：
+
+1. hook `NSURLSession` 的 `dataTaskWithRequest:completionHandler:`；
+2. 探针 hook `dataTaskWithRequest:`，打印 `delegate` 的真实类名 →
+   **发现 akd 用的是 `__NSURLSessionLocal` + delegate `AKURLSession`**
+   （而不是 `AKAppleIDServerResourceLoadDelegate`，作者 hook 的是后者用来签名）；
+3. hook `AKURLSession` 的 `URLSession:dataTask:didReceiveData:` 累积正文、
+   `URLSession:task:didCompleteWithError:` 打印状态码与正文。
+
+结果（`evidence/iauth-2026-12-30/auth-compat-diag5.log`）：
+
+```
+[02:39:21.754] [akd:134] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=433 bytes=348 err=none
+body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-29004</integer>
+    <key>em</key>
+    <string>This action could not be completed due to possible environment mismatch.</string>
+</dict>
+</plist>
+```
+
+即 **HTTP 433 + `ec = -29004` + "possible environment mismatch"**。
+
+### 这条证据排除了什么
+
+用它重测了「机型与所报 macOS 版本不自洽」的假设：
+
+| client-info 机型 | 该机型能否运行 macOS 26 | `fetchAuthMode` 结果 |
+|---|---|---|
+| `MacBookPro13,3`（2016 Intel） | 不能 | **433 / -29004** |
+| `MacBookPro18,1`（2021 M1 Pro） | 能 | **433 / -29004（完全相同）** |
+
+两次的 `ec`、`em`、响应字节数（348）**逐字节一致**，因此
+「2016 款 MacBook Pro 假装跑 macOS 26.6」**不是** -29004 的成因。
+
+### -29004 在 Anisette 语境里的含义
+
+`environment mismatch` 表示 Apple 认为**当前呈报的环境与这次请求所依据的身份不是同一个**。
+已排除的候选（均有实测）：
+
+* 设备身份被限制 —— 已整体换新身份（serial `2B7YJS0EDJ` → `EXETTZ0AP6`），不变；
+* 机型与 OS 版本失配 —— 见上表，不变；
+* Anisette 数据缺失 —— `/v1/anisette` `provisioned:true`，OTP 正常，且
+  `midStartProvisioning OK` + `GSA Anisette provisioned!` 反复成功；
+* 网络 / DNS / TLS / 时钟 —— 均已单独排除；
+* 邮箱 vs 手机号 —— 用的是邮箱，文档说手机号才会触发 -29004，此处不符。
+
+尚未验证的候选（需要作者或更多实验）：
+
+1. **`routing_info` 恒为 `67437824`**，且 OTP 版本字节为 `05` 而 rinfo 首字节也是 `05`，
+   但换身份后 rinfo 不变 —— 若 Apple 期望 provisioning 返回的 rinfo 随身份变化，这里就对不上；
+2. `X-Apple-I-TimeZone: UTC`、`X-Apple-Locale: en_US` 与实际出口 IP（中国）不一致；
+3. `X-Apple-I-SRL-NO`（10 位随机串）与该机型真实序列号格式的匹配性；
+4. `X-Apple-I-MD-LU` / `mid` 与 `device_id` 的对应关系。
+
+### 给作者的可复现材料
+
+* 诊断版源码改动（三处，纯增量）在 issue 附件里；
+* 编译方法（无需完整 Xcode）：
+  `clang++ -target arm64e-apple-ios15.0 -isysroot iPhoneOS16.5.sdk -dynamiclib -std=c++20 -O2 -fobjc-arc -framework Foundation -framework Security src/auth_compat.mm src/function_hooks.mm`
+* 还加了**运行时覆盖 client-info** 的开关：把一行文本写进
+  `<jbroot>/var/db/idroid-auth/client_info.txt` 即生效，不必重编译 ——
+  方便逐个试环境串。
+
+### 一个额外收获
+
+`AKURLSession` 这个名字此前在源码里没有出现。如果作者想自己记录 GSA 响应，
+hook `AKURLSession` 的 `URLSession:dataTask:didReceiveData:` 与
+`URLSession:task:didCompleteWithError:` 即可，用
+`NSURLSession` 的 `dataTaskWithRequest:completionHandler:` 是抓不到的（akd 不走那条路径）。
