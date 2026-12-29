@@ -20,3 +20,4 @@ __pycache__/
 # adb captures that are not meant to be published
 captures/
 src_ref/
+_bt/
