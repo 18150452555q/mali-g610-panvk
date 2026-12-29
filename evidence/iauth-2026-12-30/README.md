@@ -117,3 +117,41 @@ iDroid v0.14.0 发布说明「已知问题」原文：
 
 1. 在 iOS 的 IRISIN 中刷新源，检查 `iDroid Apple Auth` 是否有 > 0.7.0 的版本（本机装的 0.7.0 构建于 12-28）。
 2. 若仍失败，把本目录日志附到 #2377。
+
+---
+
+## 追加（01:08）：作者文档给出的解法 + 已执行的设备身份重置
+
+拉到 \	iann/iauth\ 源码后发现，仓库 0.7.0 之后只改了仓库索引/网站/测试，
+\src/\ 一行未动 —— 没有等来的修复。但作者站点
+\site/pages/zh/troubleshooting.html\ 有一条标题与本次报错**逐字相同**：
+
+> ## 提示"验证失败：发生未知错误"
+> 请改用 Apple 账户的邮箱地址而不是手机号作为用户名登录：即使 iAuth 一切正常，
+> 手机号路径也可能触发 Apple 返回 433 / -29004 导致验证失败。如果开了 VPN 或代理，
+> 请先关闭重试。如果换不同账号在这台 iDroid 上都报此错误，可能是当前虚拟序列号
+> 已被 Apple 限制：请在 iDroid 设置里重新随机一个序列号，然后换一个设备身份重新开始。
+
+\site/pages/zh/sign-in.html\ 给出「换一个设备身份重新开始」的步骤：
+删除 \ar/db/idroid-auth/*\（fairplay 是目录，属于正常，会保留），
+再关闭所有实例、重新打开 iDroid。注意 \sign-in.html\ 里也写明
+**「请尽量不要用手机号作为用户名登录，手机号路径可能会触发"验证失败"」**。
+
+已执行（保留 fairplay 授权，其余备份到 /data/local/tmp/iauth-identity-backup）：
+
+| | 旧 | 新 |
+|---|---|---|
+| serial | 2B7YJS0EDJ | EXETTZ0AP6 |
+| device_id | AE58A866-2AB1-49BA-B6C9-E873ABE59BB5 | 0DD54E1A-4DB4-452B-B7D6-EAB7E984CF40 |
+| hardware_hex | 3f15da4e... | 7b6326bb... |
+| store_guid | A3E3B1639E38 | 7777D57D08F0 |
+| routing_info | 67437824 | **67437824（未变）** |
+
+重启后 anisetted 日志：\INIT created v2 identity ... serial=EXETTZ0AP6\ 随后
+\PROV midStartProvisioning OK\ → \PROV GSA Anisette provisioned! rinfo=67437824\。
+
+### 更正上一节第 3 条观察
+
+原先怀疑 \outing_info\ 从 84215040 → 67437824 是字节错位/解析 bug。
+换了全新设备身份后 rinfo 仍是 67437824，说明这是插件固定向 Apple 申请的
+routing 值，与设备身份无关，**不是 bug**。此项排除。
