@@ -13,7 +13,24 @@
 
 ---
 
-## 为什么需要它
+## ⚠️ 0.13.0 起已非必需
+
+iDroid **`0.13.0-98-ge0f0716f`（2026-12-29）** 自带的 Mesa 27 `git-9b6ad8beea` 已经能在本机
+正常工作（`vkCreateDevice -> VK_SUCCESS`，像素自检 4096/4096）。上游采纳了同样的 24→16 字节回退。
+
+所以本模块现在是**回退手段**：新版本上建议停用它，别让它把官方驱动降级成旧的 Mesa 26.3.0。
+
+```sh
+touch /data/adb/modules/panvk_g610/disable_apply      # 开机跳过替换
+# 官方哪天再退化时恢复：
+rm /data/adb/modules/panvk_g610/disable_apply
+/data/adb/modules/panvk_g610/bin/panvkctl apply
+```
+
+详见 [`../docs/10-0.13.0-官方驱动已可用.md`](../docs/10-0.13.0-官方驱动已可用.md)。
+
+## 为什么需要它（针对 0.12.x 及更早）
+
 
 iDroid（即使是最新的 `0.12.0-330-g3b16fdf4`，Mesa 27.0.0-devel git `94ae1fa1`）自带的 PanVK
 在这台机器上**创建设备就失败**，app 表现为 `no graphics device (status 5)`。两个原因：

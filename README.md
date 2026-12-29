@@ -187,17 +187,30 @@ evidence/                     vendor UAPI headers and captured logs (the raw fin
 
 Rebuilding the probes and the modules: see [`docs/03-复现与验证.md`](docs/03-复现与验证.md).
 
-## Status against the latest iDroid (0.12.0-330-g3b16fdf4, 2026-12-26)
+## Status: 0.13.0 ships a working driver — the driver module is now optional
 
-Tested the newest build on the same device: **neither problem is fixed upstream yet.**
+iDroid `0.13.0-98-ge0f0716f` (2026-12-29) bundles **Mesa 27.0.0-devel `git-9b6ad8beea`**, and it
+**works on this GPU**: `vkCreateDevice -> VK_SUCCESS`, and our pixel self-test gives 4096/4096.
+Upstream evidently adopted the same 24-byte → 16-byte fallback this repo documented.
 
-| | 0.12.0-135 (old) | 0.12.0-330 (new) |
+| version | bundled PanVK | `vkCreateDevice` |
 |---|---|---|
-| bundled PanVK | Mesa 27.0.0-devel `f43437501d` | Mesa 27.0.0-devel `94ae1fa154` |
-| `vkCreateDevice` | fails | **still fails** — sends the same 24-byte tiler-heap ioctl (`err=25`, `Unknown ioctl 0xc0188030 nr:48`) |
-| session leak | 107 sessions in 10 s, peak 177 | 84 in 10 s, **187 at 90 s and climbing** |
+| `0.12.0-135` | Mesa 27 `f43437501d` | fails |
+| `0.12.0-330` | Mesa 27 `94ae1fa154` | fails (still 24-byte tiler-heap) |
+| **`0.13.0-98`** | **Mesa 27 `9b6ad8beea`** | **works** |
 
-So both modules are still required. Full logs and numbers: [`docs/07-新版对比-2026-12-26.md`](docs/07-新版对比-2026-12-26.md).
+So **`驱动模块/` is now a fallback, not a requirement**. If you are on 0.13.0+, keep it disabled:
+
+```sh
+touch /data/adb/modules/panvk_g610/disable_apply     # boots skip the swap
+# to go back if a future update regresses:
+rm /data/adb/modules/panvk_g610/disable_apply && /data/adb/modules/panvk_g610/bin/panvkctl apply
+```
+
+`修复内存泄露/` is **still required**: the session leak is unchanged (112 sessions within 15 s of
+launch on 0.13.0, plateau 160–190), and that is what makes it stutter, not the driver.
+
+Details and numbers: [`docs/10-0.13.0-官方驱动已可用.md`](docs/10-0.13.0-官方驱动已可用.md).
 
 ## Performance — where the stutter actually comes from
 
