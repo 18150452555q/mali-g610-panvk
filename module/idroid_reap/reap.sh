@@ -34,6 +34,10 @@ MIN_PROCS=100
 MIN_AVAIL_MB=800
 MAX_SWAP_MB=2600
 PSI_FULL=2
+# 紧急兜底（默认关）：iDroid 在前台也允许回收，代价是会关掉正在跑的应用
+EMERGENCY=0
+EMERGENCY_PSI=25
+EMERGENCY_AVAIL_MB=400
 MAX_LOG_KB=64
 
 mkdir -p "$PERSIST" 2>/dev/null
@@ -53,6 +57,14 @@ MAX_SWAP_MB=2600
 PSI_FULL=2
 # 看门狗检查间隔（秒）
 INTERVAL=60
+
+# 紧急兜底：iDroid 在前台（你正在玩）也允许回收。
+# 实测前台跑久了会出现 kswapd0 占满 8 核、loadavg 25+，那时不回收就是一直卡。
+# 判据（满足任一 + 会话数达标）：PSI full avg10 > EMERGENCY_PSI，或可用内存 < EMERGENCY_AVAIL_MB
+# 代价：会 force-stop iDroid，正在跑的应用会被关掉。默认 0（关）。
+EMERGENCY=0
+EMERGENCY_PSI=25
+EMERGENCY_AVAIL_MB=400
 EOC
 
 # 读配置（只认 KEY=VALUE，忽略注释）
@@ -70,6 +82,9 @@ if [ -f "$CONF" ]; then
    ensure_key MIN_AVAIL_MB "可用内存低于这个值(MB)算有压力" 800
    ensure_key MAX_SWAP_MB  "swap 已用超过这个值(MB)算有压力" 2600
    ensure_key PSI_FULL     "PSI 内存 full avg10 超过这个值(%)算有压力" 2
+   ensure_key EMERGENCY    "1 = iDroid 在前台也允许紧急回收（会关掉正在跑的应用）" 0
+   ensure_key EMERGENCY_PSI        "紧急回收的 PSI 阈值(%)" 25
+   ensure_key EMERGENCY_AVAIL_MB   "紧急回收的可用内存阈值(MB)" 400
 fi
 
 ENABLED=1
@@ -79,6 +94,9 @@ if [ -f "$CONF" ]; then
    v=$(sed -n 's/^MIN_AVAIL_MB=//p' "$CONF" | tail -1);   [ -n "$v" ] && MIN_AVAIL_MB=$v
    v=$(sed -n 's/^MAX_SWAP_MB=//p' "$CONF" | tail -1);    [ -n "$v" ] && MAX_SWAP_MB=$v
    v=$(sed -n 's/^PSI_FULL=//p' "$CONF" | tail -1);       [ -n "$v" ] && PSI_FULL=$v
+   v=$(sed -n 's/^EMERGENCY=//p' "$CONF" | tail -1);      [ -n "$v" ] && EMERGENCY=$v
+   v=$(sed -n 's/^EMERGENCY_PSI=//p' "$CONF" | tail -1);  [ -n "$v" ] && EMERGENCY_PSI=$v
+   v=$(sed -n 's/^EMERGENCY_AVAIL_MB=//p' "$CONF" | tail -1); [ -n "$v" ] && EMERGENCY_AVAIL_MB=$v
 fi
 
 log() {
@@ -191,6 +209,16 @@ case "$1" in
       exit 0
    fi
    if is_foreground; then
+      # 前台默认不动手。但 EMERGENCY=1 时，若已经危急到换页占满 CPU，就硬回收一次。
+      if [ "$EMERGENCY" = 1 ]; then
+         ereason=
+         [ "$a" -lt "$EMERGENCY_AVAIL_MB" ] && ereason="available ${a}MB < ${EMERGENCY_AVAIL_MB}"
+         [ -z "$ereason" ] && [ "$p" -gt "$EMERGENCY_PSI" ] && ereason="psi ${p}% > ${EMERGENCY_PSI}%"
+         if [ -n "$ereason" ]; then
+            do_reap "EMERGENCY while foreground: $n sessions, $ereason (iDroid will exit)"
+            exit 0
+         fi
+      fi
       log "auto: $n sessions, $reason, but iDroid is foreground -- skipping"
       exit 0
    fi

@@ -78,6 +78,40 @@ iDroid 会话/内存状态
   配置            : /data/adb/idroid_reap/config
 ```
 
+## 紧急兜底（EMERGENCY，默认关）
+
+前台默认不动手，但实测**前台跑久了会出现交换死亡螺旋**：164 个会话时 `kswapd0` 占满
+8 个核、loadavg 25+、CPU 只剩 1 个可运行任务 —— 这种时候不回收就是一直卡。
+
+打开后，若**会话数达标**且（可用内存 < `EMERGENCY_AVAIL_MB` 或 PSI > `EMERGENCY_PSI`），
+**即使 iDroid 在前台也强制回收**。代价很明确：正在跑的应用会被关掉。
+
+```sh
+# 打开
+su -c 'sed -i "s/^EMERGENCY=0/EMERGENCY=1/" /data/adb/idroid_reap/config'
+# 关回去
+su -c 'sed -i "s/^EMERGENCY=1/EMERGENCY=0/" /data/adb/idroid_reap/config'
+```
+
+阈值：`EMERGENCY_PSI=25`（%）、`EMERGENCY_AVAIL_MB=400`（MB）。
+
+实测触发一次：
+
+```
+reaped (EMERGENCY while foreground: 164 sessions, available 1403MB < 99999):
+  sessions 164 -> 0, available 1418MB -> 4898MB, swap 2535MB -> 1695MB
+```
+
+开关判断流水（`--auto`）：
+
+```
+会话数 < MIN_PROCS                -> 什么都不做
+没有压力信号                      -> 记 holding
+有压力 + iDroid 在后台            -> 直接回收
+有压力 + iDroid 在前台 + EMERGENCY=0 -> 记 skipping
+有压力 + iDroid 在前台 + EMERGENCY=1 + 超过紧急阈值 -> 硬回收
+```
+
 ## 判断逻辑（三个信号缺一不可）
 
 **会话数 ≥ `MIN_PROCS`** 且 **iDroid 不在前台** 且 满足任一压力信号：
