@@ -86,12 +86,32 @@ iDroid 会话/内存状态
 打开后，若**会话数达标**且（可用内存 < `EMERGENCY_AVAIL_MB` 或 PSI > `EMERGENCY_PSI`），
 **即使 iDroid 在前台也强制回收**。代价很明确：正在跑的应用会被关掉。
 
+两种打开方式，按场景选：
+
+**① 按场景（推荐：只在开 iOS 虚拟机时开，日常关）** —— 用开关文件，不改配置
+
 ```sh
-# 打开
+su -c 'sh /data/adb/idroid_reap/emergency.sh on'      # 玩之前
+su -c 'sh /data/adb/idroid_reap/emergency.sh off'     # 玩完
+su -c 'sh /data/adb/idroid_reap/emergency.sh status'  # 看当前
+```
+
+或者一步到位（清内存 + 开兜底 + 启动 iDroid）：
+
+```sh
+su -c 'sh /data/adb/idroid_reap/idroid-launch.sh'
+su -c 'sh /data/adb/idroid_reap/idroid-launch.sh --off'   # 玩完关掉
+```
+
+**② 长期打开** —— 改配置
+
+```sh
 su -c 'sed -i "s/^EMERGENCY=0/EMERGENCY=1/" /data/adb/idroid_reap/config'
-# 关回去
 su -c 'sed -i "s/^EMERGENCY=1/EMERGENCY=0/" /data/adb/idroid_reap/config'
 ```
+
+判定是"或"关系：`EMERGENCY=1` **或** 存在 `/data/adb/idroid_reap/emergency` 文件，
+就认为紧急兜底已启用。所以日常保持 `EMERGENCY=0` + 没有场景文件 = 绝不打扰你。
 
 阈值：`EMERGENCY_PSI=25`（%）、`EMERGENCY_AVAIL_MB=400`（MB）。
 

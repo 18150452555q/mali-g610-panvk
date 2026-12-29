@@ -209,8 +209,10 @@ case "$1" in
       exit 0
    fi
    if is_foreground; then
-      # 前台默认不动手。但 EMERGENCY=1 时，若已经危急到换页占满 CPU，就硬回收一次。
-      if [ "$EMERGENCY" = 1 ]; then
+      # 前台默认不动手。紧急兜底可以按场景临时打开：
+      #   配置 EMERGENCY=1（长期开），或存在 /data/adb/idroid_reap/emergency（按场景开）
+      # 后者给"打开 iOS 虚拟机时开、日常关"这种用法用，不用改配置文件。
+      if [ "$EMERGENCY" = 1 ] || [ -f "$PERSIST/emergency" ]; then
          ereason=
          [ "$a" -lt "$EMERGENCY_AVAIL_MB" ] && ereason="available ${a}MB < ${EMERGENCY_AVAIL_MB}"
          [ -z "$ereason" ] && [ "$p" -gt "$EMERGENCY_PSI" ] && ereason="psi ${p}% > ${EMERGENCY_PSI}%"

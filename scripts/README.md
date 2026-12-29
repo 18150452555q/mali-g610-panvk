@@ -37,6 +37,8 @@ set ADB=F:\path\to\adb.exe && 一键部署.bat
 | `verify.sh` | 自检：`vkprobe` + `vkclear`，输出 `VERIFY OK` / `VERIFY FAILED` |
 | `prepare-gaming.sh` | 开游戏前清一遍：回收 iDroid 会话、可选停掉后台大户、丢页面缓存，前后各报 loadavg/内存/PSI/D 状态。停在最前的是 `BACKGROUND_APPS` 列表，按需改 |
 | `post-update-check.sh` | iDroid 更新后跑一次：版本、自带驱动能否建/渲染、模块有没有误覆盖官方驱动、会话泄漏是否仍存在 |
+| `emergency.sh` | 按场景开/关紧急兜底（`on`/`off`/`status`），靠 `/data/adb/idroid_reap/emergency` 开关文件，不改配置 |
+| `idroid-launch.sh` | 开 iOS 虚拟机专用：清内存 + 开紧急兜底 + 启动 iDroid；`--off` 用完后关闭 |
 | `idroid-reap.sh` | 单文件版回收器（不装模块时用）；默认 iDroid 在前台不动手；`--status` / `--force` |
 
 典型用法：
