@@ -77,3 +77,33 @@ python3 scripts/validate_templates.py    # issue 模板校验（需 pyyaml）
 
 这两个是踩坑之后加的：某次 `.ps1` 存成无 BOM 的 UTF-8，PowerShell 5.1 按 ANSI 读，
 中文把后面的引号吃掉，报了一堆假的"缺少 }"。
+
+
+## iAuth / Apple 账户（排查记录见 [docs/13](../docs/13-iAuth-Apple账户登录排查.md)）
+
+| 文件 | 用途 |
+|---|---|
+| `iauth-diag.sh` | **设备侧**只读诊断：越狱根、插件文件、三个守护进程、6969/6968/19836 端口、`/health`、注入日志、`GSA refused` / `op=init` / `op=complete` 计数、崩溃报告数量 |
+| `iauth-build-macos.sh` | **PC 侧（macOS）**编译 `AuthCompat.dylib`：只用 Command Line Tools 的 clang + theos 的 iPhoneOS SDK，约 9 秒，**不需要 30 GB 的完整 Xcode**；自带 `xcrun` 垫片让源码里的 `xcrun --sdk iphoneos` 能找到 SDK |
+| `iauth-patch-anisetted.py` | **等长**替换 `idroid-anisetted` 里写死的 GSA 机型字符串：只改机型那一段、用空格补齐到同长，因此不动任何偏移与签名结构；`--dry-run` 看当前机型，`--restore` 还原 |
+
+```sh
+# 设备侧诊断
+adb push scripts/iauth-diag.sh /data/local/tmp/
+adb shell su -c 'sh /data/local/tmp/iauth-diag.sh'
+
+# 编译一个只加日志的 AuthCompat（在 macOS 上）
+./scripts/iauth-build-macos.sh --src ~/build/iauth-main
+
+# 看/改设备身份里写死的机型
+python3 scripts/iauth-patch-anisetted.py --binary anisetted --dry-run
+python3 scripts/iauth-patch-anisetted.py --binary anisetted --model MacBookPro18,1
+```
+
+三条经验，都是踩出来的：
+
+* 插件装在 `.jbroot-*` 里，**不是** iOS 根目录的 `/usr/lib`；只看根目录会得出"没装"的错误结论；
+* `akd` 的 GSA 流量走 `__NSURLSessionLocal` + delegate **`AKURLSession`**，
+  hook `NSURLSession` 的 `dataTaskWithRequest:completionHandler:` **抓不到任何响应**；
+* **只改请求头里的机型没有意义**——`idroid-anisetted` 的 provisioning 与对外上报
+  用的是同一个写死的常量，两边不一致反而更容易被苹果拒（`-29004`）。
