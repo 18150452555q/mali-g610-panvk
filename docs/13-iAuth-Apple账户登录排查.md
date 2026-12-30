@@ -181,3 +181,77 @@ APNs 令牌是苹果按 **「设备 + 应用证书」** 签发给该设备本身
 2. `ICLOUD_INVALID_DEVICE_TOKEN` 与 `-800012 Push token is invalid` 是这条链路的指纹，
    可以直接写进排错文档；
 3. 若要支持 iCloud，需要 APNs 桥接，可在文档里作为「不支持」明确写出。
+
+
+## 合并实验（2026-12-31 01:44）：真正的墙是设备证明，不是推送令牌
+
+为了让一次重启同时回答三个问题，做了一个探针版 `AuthCompat`：
+
+1. 打印 iDroid 实际呈报的身份字段；
+2. 保留非 200 响应的完整正文（`AAFAIL`）；
+3. **只要 `<jbroot>/var/db/idroid-auth/fake_aps` 存在，
+   `_publicAPSToken` 就返回一个合成但格式合法的 32 字节令牌**，
+   用来区分"苹果没收到令牌"和"苹果不认这个令牌"。
+
+> 探针用完已撤销，`fake_aps` 已删除，设备恢复官方 `AuthCompat`（`861939d1`）。
+
+### 结果一：合成令牌让 `postdata` 从 401 变成 200
+
+```
+之前  postdata → 401  ec=-800012  em="Push token is invalid."
+之后  postdata → 200  返回 attestationNonce
+```
+
+说明在**这一层苹果并不校验令牌真伪，只要求格式合法**。
+
+### 结果二：但 `loginDelegates` 仍然拒绝
+
+同一次尝试里紧接着：
+
+```
+[01:45:11.380] AAURLSessionContext NAC relay OK data=538 flow=0 sig=933 b64=1244
+[01:45:08.542] AAFAIL .../loginDelegates http=400 reason=3005
+              ErrorID = ICLOUD_INVALID_DEVICE_TOKEN
+```
+
+即：苹果下发 `attestationNonce` → iDroid 用 nacd 对 nonce 签名（本地成功，
+`NAC relay OK sig=933`）→ **苹果仍然不接受**。
+
+### 因此要修正前面的说法
+
+之前把 `-800012 Push token is invalid.` 当成根本原因，**这个结论不完整**。
+实际是两道门：
+
+| 门 | 内容 | 状态 |
+|---|---|---|
+| 第 1 道 | 推送令牌格式合法 | ✅ 合成令牌即可通过 |
+| 第 2 道 | **设备证明（attestation / Absinthe-NAC）** | ❌ 苹果发 nonce、本机签名成功、苹果不接受 |
+
+`ICLOUD_INVALID_DEVICE_TOKEN` 里的 "DEVICE_TOKEN" 指的是**设备证明令牌**，
+不是推送令牌。
+
+### 为什么 macOS 过得去、iOS 过不去
+
+* **macOS（Intel）**：iCloud 只认「软件身份自洽」，不做硬件证明 —— 所以虚拟机可以登录；
+* **iOS**：要求由可信硬件 / SEP 背书的设备证明。iDroid 用 Unicorn 模拟 Apple 的
+  `AppleAccount` 二进制去签名，本地能产出签名，但苹果不承认。
+
+### 对照组给出的身份差异
+
+同一宿主上**已被苹果接受**的 macOS 虚拟机（`gxdianjianshe@qq.com` 已登录）：
+
+| 字段 | macOS 虚拟机（接受 ✅） | iAuth（拒绝 ❌） |
+|---|---|---|
+| `hw.model` | `iMac20,1` | `MacBookPro18,1` |
+| Serial | `C02HQGYHPN5T`（12 位 Intel 格式） | `EXETTZ0AP6`（10 位，`arc4random` 派生） |
+| **Board-ID** | `Mac-CFF7D910A743CAAF` | **没有这个概念** |
+| **ROM** | `52:54:00:1e:a3:0e`（网卡 MAC） | **没有** |
+| MLB | 未注入也能过 | 无 |
+| Hardware UUID | `48B3D9DD-5EFC-59D0-8D09-E65943E82E66` | `0DD54E1A-4DB4-452B-B7D6-EAB7E984CF40` |
+
+**这是唯一还没验证过的可测假设**：设备证明很可能绑定 `board-id` 与机型，
+而 iAuth 只伪造了 `hardware_hex` + `serial` + `model` 三样。
+
+难点：`board-id` / `ROM` 不是 HTTP 头，而是 `idroid-anisetted` 在 provisioning
+请求体（`cpd`）里带的，**运行时改不了**，必须重编译 anisetted
+（需先跑 `build_deps.sh` 构建 mbedtls + apple-auth + unicorn 静态库）。

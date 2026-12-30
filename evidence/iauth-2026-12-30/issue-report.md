@@ -367,3 +367,33 @@ APNs 令牌按「设备 + 应用证书」签发并由服务端校验，真 Mac �
 iDroid 的虚拟 iPhone。要支持 iCloud，必须由 iDroid 实现 APNs 桥接。
 
 原始日志见 `icloud-aafail-2026-12-31.log`。
+
+
+---
+
+## 追加（2026-12-31 01:44）：合成推送令牌只过了第一道门
+
+探针版让 `_publicAPSToken` 返回合成 32 字节令牌后：
+
+* `postdata` 从 **401 `-800012 Push token is invalid.`** 变为 **200**，返回 `attestationNonce`
+  → 这一层苹果只校验令牌格式，不校验真伪；
+* `loginDelegates` 仍然 **400 / `ICLOUD_INVALID_DEVICE_TOKEN`**；
+* 中间出现 `AAURLSessionContext NAC relay OK data=538 flow=0 sig=933 b64=1244`，
+  即本机确实对 nonce 签了名，但苹果不接受。
+
+因此真墙是**设备证明（attestation / Absinthe-NAC）**，`ICLOUD_INVALID_DEVICE_TOKEN`
+中的 "DEVICE_TOKEN" 指设备证明令牌，而非推送令牌。
+
+### 对照组身份差异（同一宿主、同一账号、已被苹果接受的 macOS 虚拟机）
+
+```
+hw.model   iMac20,1                          vs  MacBookPro18,1
+Serial     C02HQGYHPN5T (12 位 Intel)        vs  EXETTZ0AP6 (10 位随机)
+Board-ID   Mac-CFF7D910A743CAAF              vs  （无）
+ROM        52:54:00:1e:a3:0e                 vs  （无）
+MLB        （未注入也能过）                   vs  （无）
+HW UUID    48B3D9DD-5EFC-59D0-8D09-E65943E82E66 vs 0DD54E1A-...
+```
+
+待验证：若设备证明绑定 board-id/机型，补齐这两项后 `loginDelegates` 是否仍然拒绝。
+需要重编译 `idroid-anisetted`（`board-id`/`ROM` 位于 provisioning 请求体的 `cpd` 内，非 HTTP 头）。
