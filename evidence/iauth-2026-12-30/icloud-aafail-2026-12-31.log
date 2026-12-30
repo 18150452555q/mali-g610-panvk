@@ -1,0 +1,50 @@
+[01:20:13.117] [accountsd:68] AAFAIL host=setup.icloud.com path=/setup/prefpane/loginDelegates http=400 reason=3005 part=43 body=<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>protocolVersion</key>
+		<string>2</string>
+
+		<key>DefaultButtonLabel</key>
+		<string>好</string>
+
+		<key>Body</key>
+		<string>由于验证此 Mac 的身份时出现问题，因此你无法登录 iCloud。请尝试重新启动 Mac，然后重新登录。</string>
+
+		<key>ErrorID</key>
+		<string>ICLOUD_INVALID_DEVICE_TOKEN</string>
+
+		<key>DialogType</key>
+		<string>GenericDialog</string>
+
+		<key>AlternateButtonLink.skipped</key>
+		<string></string>
+
+		<key>AlternateButtonLabel.skipped</key>
+		<string></string>
+
+		<key>localizedError</key>
+		<string>ICLOUD_INVALID_DEVICE_TOKEN</string>
+
+		<key>DefaultButtonLink.skipped</key>
+		<string></string>
+
+		<key>Header</key>
+		<string>无法登录 iCloud。</string>
+
+		<key>desc
+[01:20:13.118] [accountsd:68] AAResponse host=setup.icloud.com path=/setup/prefpane/loginDelegates http=400 status=-9999 bytes=1065 ct=application/xml; charset=UTF-8 reasonCode=3005 part=43 mmeErr=none rhkeys=[access-control-expose-headers,Alt-Svc,Cache-Control,Content-Encoding,Content-Length,Content-Type,Date,Server,Strict-Transport-Security,Via,x-apple-edge-response-time,x-apple-reason-code,x-apple-request-uuid,x-apple-user-partition,x-responding-instance] bkeys=[AlternateButtonLabel.skipped,AlternateButtonLink.skipped,Body,DefaultButtonLabel,DefaultButtonLink.skipped,description,DialogType,ErrorID,Header,HelpLink.skipped,localizedError,protocolVersion]
+[01:20:13.698] [akd:137] GSA-RESP path=/grandslam/GsService2/postdata code=401 bytes=299 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+[00:59:08.538] [akd:260] GSA-RESP path=/grandslam/GsService2/postdata code=401 bytes=299 err=none body=<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>ec</key>
+    <integer>-800012</integer>
+    <key>em</key>
+    <string>Push token is invalid.</string>
+</dict>
+</plist>
