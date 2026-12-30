@@ -397,3 +397,25 @@ HW UUID    48B3D9DD-5EFC-59D0-8D09-E65943E82E66 vs 0DD54E1A-...
 
 待验证：若设备证明绑定 board-id/机型，补齐这两项后 `loginDelegates` 是否仍然拒绝。
 需要重编译 `idroid-anisetted`（`board-id`/`ROM` 位于 provisioning 请求体的 `cpd` 内，非 HTTP 头）。
+
+
+---
+
+## 追加（2026-12-31 02:00）：身份对齐四组实验，全部同样被拒
+
+重编译 `idroid-anisetted`（源码级，含运行时 client-info 覆盖），逐一测试：
+
+| client-info | loginDelegates |
+|---|---|
+| `MacBookPro13,3` / 26.6 / 25F84 | 400 `3005` |
+| `MacBookPro18,1` / 26.6 / 25F84 | 400 `3005` |
+| `MacBookPro18,1` / 26.0 / 26A434 | 400 `3005` |
+| `Mac14,2` / 26.0 / 26A434（与 nacd hw_model 完全一致） | 400 `3005` |
+
+同时从 `apple-auth` 源码确认：anisette 的 provisioning 只使用
+**20 字节 `hardware` + platform + serial + client-info**，
+**不含 board-id / ROM / MLB**（`X-Apple-Device-Model` 仅见于 testflight 与商店路径）。
+
+结论：被拒的是设备证明签名本身，不是元数据；iCloud 设备登记不可达。
+实验后已把 `idroid-anisetted`（`8f351c58`）与 `AuthCompat`（`861939d1`）恢复官方原版，
+并删除 `client_info.txt`。

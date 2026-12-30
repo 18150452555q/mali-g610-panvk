@@ -255,3 +255,67 @@ APNs 令牌是苹果按 **「设备 + 应用证书」** 签发给该设备本身
 难点：`board-id` / `ROM` 不是 HTTP 头，而是 `idroid-anisetted` 在 provisioning
 请求体（`cpd`）里带的，**运行时改不了**，必须重编译 anisetted
 （需先跑 `build_deps.sh` 构建 mbedtls + apple-auth + unicorn 静态库）。
+
+
+## 身份对齐实验（2026-12-31 02:00）：四组 client-info 全部同样被拒
+
+为了验证「签发 anisette 的身份」与「做设备证明的身份」不一致才是原因，
+从源码重新编译了 `idroid-anisetted`，并把 `kClientInfoGsa` 改成**运行时可覆盖**
+（`<jbroot>/var/db/idroid-auth/client_info.txt`，一行文本，重启守护进程生效），
+这样换环境串不必反复重编译。
+
+编译方式（不需要完整 Xcode，也不需要 unicorn）：
+
+```sh
+clang++ -arch arm64e -miphoneos-version-min=15.0 -isysroot <iPhoneOS16.5.sdk> \
+  -std=c++20 -O2 -fobjc-arc -DAPPLE_AUTH_STATIC_DEFINE -DIDROID_PKG_VERSION='"0.7.0-idx"' \
+  -Ibuild/deps/include -Ideps/apple-auth/include -framework Foundation \
+  src/idroid_anisetted.mm \
+  build/deps/lib/libapple_auth.a build/deps/lib/libmbedx509.a build/deps/lib/libmbedcrypto.a \
+  -o idroid-anisetted
+```
+
+`build_deps.sh` 会顺带尝试构建 unicorn（需要 cmake，本机没有），
+但 **anisetted 只需要 apple-auth + mbedtls 三个静态库**，所以不受影响。
+
+### 结果：四组全部 400 / 3005
+
+| client-info | `loginDelegates` |
+|---|---|
+| `<MacBookPro13,3> <Mac OS X;26.6;25F84>`（官方默认） | 400 / `3005` |
+| `<MacBookPro18,1> <Mac OS X;26.6;25F84>` | 400 / `3005` |
+| `<MacBookPro18,1> <Mac OS X;26.0;26A434>`（OS/构建号对齐 nacd 的 AppleAccount） | 400 / `3005` |
+| `<Mac14,2> <Mac OS X;26.0;26A434>`（**机型也与 nacd 的 hw_model 完全一致**） | 400 / `3005` |
+
+四次尝试的 `signin/v2/login` 都是 200，`loginDelegates` 都是 400 / `3005`。
+
+**结论：client-info（机型 / 系统版本 / 构建号）不是变量。** 与 nacd 完全对齐也没有任何变化，
+说明被拒的是**设备证明签名本身**，而不是我们呈报的元数据。
+
+### 同时排除：board-id / ROM / MLB 根本不在协议里
+
+读过 `apple-auth` 的 provisioning 实现后确认，anisette 只知道这些输入：
+
+```cpp
+lookup                GET  /GsService2/lookup
+midStartProvisioning  POST                      → spim（240 字节挑战）
+ProvisioningSession(spim, hardware, seconds, platform)
+midFinishProvisioning POST { cpim }             → ptm / tk / X-Apple-I-MD-RINFO
+```
+
+即：**20 字节 `hardware`（MID 的根）、platform（mac/ios）、serial、client-time、locale、client-info**。
+`X-Apple-Device-Model` 只出现在 testflight 与 App Store 路径，不在 anisette 里。
+
+所以「给 anisetted 补 board-id / ROM」是无效方向 —— 苹果不读这些字段。
+这一点在动手前就查清了，省掉了一次无用的重编译。
+
+### 最终结论
+
+| 关卡 | 可绕过？ | 依据 |
+|---|---|---|
+| 推送令牌 | ✅ 可以（合成 32 字节令牌即通过 `postdata` → 200） | 实测 |
+| **设备证明 attestation** | ❌ **不行** | 苹果发 nonce、本机 `NAC relay OK sig=933`、`loginDelegates` 仍 400 |
+
+因此 iCloud 设备登记在 iDroid 上不可达，且**不是靠改元数据能接近的**：
+它要求能通过苹果校验的设备证明。macOS（Intel）不需要这一层，所以同一宿主上的
+macOS 虚拟机可以正常登录——这也解释了此前观察到的 macOS / iOS 不对称。
