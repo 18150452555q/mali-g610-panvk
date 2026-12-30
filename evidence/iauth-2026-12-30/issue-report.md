@@ -249,3 +249,81 @@ Apple 账户 `gxdianjianshe@qq.com` 登录成功**（DSID 21915656838）。它�
   重建需要先跑 `build_deps.sh` 生成 mbedtls + apple-auth 静态库。
 * 或者先排除**账号维度**：用另一个 Apple ID 在这台 iDroid 上试一次。
   若另一个账号成功，则 -29004 与账号安全状态有关，而非环境伪造。
+
+---
+
+# 结论（2026-12-31 00:55）：已解决，原因在 iDroid 一侧，不在 iAuth
+
+用户安装了第二次更新后，Apple 账户**登录成功**。
+
+```
+iDroid 0.14.0-34-g3dd65408   versionCode 2094   2026-12-30 13:46  → 失败（433 / -29004）
+iDroid 0.14.1-81-ga3cceb6e   versionCode 2178   2026-12-31 00:50  → 成功
+```
+
+## 成功链路的完整证据（auth-compat.log）
+
+```
+[00:55:01.698] [akd:260] reprovision (nat_erase) -> ok=1
+[00:55:01.701] [akd:260] provision -> AKAnisetteData #1 ok=1
+[00:55:02.021] [akd:260] GSA-RESP path=/grandslam/GsService2/fetchAuthMode code=200 bytes=320
+[00:55:35.819] [akd:260] aligned ak_addDeviceUDID host=gsa.apple.com
+                         path=/grandslam/GsService2/lookup/v2/000375-08-d8285d7d-99a7-4d34-8286-096aa6f1973d
+[00:55:37.066] [akd:260] GSA-RESP path=/grandslam/GsService2/lookup/v2/000375-08-d8285d7d-... code=200 bytes=43367
+[00:55:46.209] [akd:260] AIASSession GSA path=/grandslam/GsService2 op=complete has_cpd=1 aligned=1
+[00:55:49.306] [akd:260] GSA-TASK path=/grandslam/GsService2/postdata ... delegate=AKURLSession
+[00:55:49.543] [akd:260] GSA-RESP path=/grandslam/GsService2/postdata code=401 bytes=299
+```
+
+四个在此之前从未出现过的里程碑：
+
+1. `fetchAuthMode` 返回 **200**（此前每次都 433）；
+2. 出现按账号查询 `/lookup/v2/<AccountAlternateDSID>`，返回 **200 / 43367 字节**；
+3. **`AIASSession ... op=complete`** —— 这正是之前判定「永远为 0」的那一项；
+4. 后续 `postdata` 401 属于未附凭据的探测请求，正常。
+
+其中 DSID `000375-08-d8285d7d-99a7-4d34-8286-096aa6f1973d` 与同一宿主上
+macOS 虚拟机里已登录该账号的 `AccountAlternateDSID` **完全一致**，说明苹果侧确认
+是同一个 Apple 账户。
+
+## 归因
+
+`-29004 / environment mismatch` 是 **iDroid 0.14.0 早期构建**造成的，不是 iAuth 0.7.0 的问题。
+依据：
+
+* 同一个 iAuth 0.7.0、同一个 Apple 账户、同一台手机，只把 iDroid 从
+  `0.14.0-34` 换成 `0.14.1-81`，结果从 433 变为 200；
+* 而且 iDroid 0.14.0 自己的发布说明就把
+  「Signing in to an Apple Account can fail with "Verification Failed" (#2377)」
+  列为已知问题；
+* 这也解释了为什么作者文档里关于 -29004 的说法（手机号路径、序列号被限）
+  与本次现象不完全吻合 —— 那些是 iAuth 侧的解释，本次是 iDroid 侧。
+
+### 归因上的一个保留
+
+成功那一刻机器上装的是**非原版**组合：
+
+* `AuthCompat.dylib` = 我编译的诊断版（只加日志，逻辑未改）；
+* `idroid-anisetted` = 我把 `kClientInfoGsa` 的机型从 `MacBookPro13,3` 换成
+  `MacBookPro18,1` 的补丁版（等长二进制替换，2 字节）。
+
+因此严格来说，不能 100% 排除机型补丁也有贡献。但可以排除它**单独**起作用：
+在 0.14.0-34 上，`MacBookPro13,3` 与 `MacBookPro18,1` 拿到的 433 响应
+**逐字节相同**（348 B，`ec=-29004`）。
+
+若要彻底隔离，可用原版 `idroid-anisetted`（`sha256 8f351c58…`）在 0.14.1-81 上
+退出登录后重新登一次；原版备份在 `/data/local/tmp/iauth-bin-backup/idroid-anisetted`。
+
+## 对 iAuth 项目的建议
+
+1. **这不是 iAuth 的 bug**，但 iAuth 的排错文档可以把「iDroid 版本过低」列进
+   -29004 的排查顺序，并在文档里给出**如何抓 GSA 真实响应**的方法；
+2. `-29004` 的正文信息（`ec` + `em`）只有 hook `AKURLSession` 才能拿到，
+   hook `NSURLSession` 的 `dataTaskWithRequest:completionHandler:` 是抓不到的；
+3. 建议 iAuth 内置一个「GSA 响应日志」开关（默认关），这能省掉大量往返。
+
+## 最终状态
+
+* iDroid `0.14.1-81-ga3cceb6e`，Apple 账户已登录；
+* `scripts/iauth-diag.sh` 保留为一键只读诊断；
+* 诊断补丁见 `gsa-response-logging.patch`，原始响应见 `gsa-433-bodies.txt`。
