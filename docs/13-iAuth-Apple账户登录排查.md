@@ -109,3 +109,75 @@ adb shell "su -c 'sh /data/local/tmp/iauth-diag.sh'"
    「GSA 响应日志」开关；
 2. 排错文档可以把「iDroid 版本过低」加进 `-29004` 的排查顺序；
 3. #2377 在 `0.14.1-81` 已修复。
+
+
+## 更深一层（2026-12-31 01:20）：iCloud 为什么挂不上 —— 是 APNs
+
+登录成功之后仍然有一个现象：这台设备在别的 iPhone 上看不到，家人共享不可用，「查找」也关不掉。
+把非 200 的 iCloud 响应正文打出来之后，原因就完全确定了。
+
+### 苹果的原始拒绝
+
+`setup.icloud.com/setup/prefpane/loginDelegates` → **HTTP 400，`reasonCode=3005`**：
+
+```xml
+<key>ErrorID</key>          <string>ICLOUD_INVALID_DEVICE_TOKEN</string>
+<key>localizedError</key>   <string>ICLOUD_INVALID_DEVICE_TOKEN</string>
+<key>Header</key>           <string>无法登录 iCloud。</string>
+<key>Body</key>
+<string>由于验证此 Mac 的身份时出现问题，因此你无法登录 iCloud。
+请尝试重新启动 Mac，然后重新登录。</string>
+<key>DialogType</key>       <string>GenericDialog</string>
+```
+
+同一份日志里紧接着给出了令牌为什么无效
+（`gsas.apple.com/grandslam/GsService2/postdata` → 401）：
+
+```xml
+<key>ec</key> <integer>-800012</integer>
+<key>em</key> <string>Push token is invalid.</string>
+```
+
+### 因果链
+
+```
+iDroid 没有真实的 APNs 连接
+  → akd 的 _publicAPSToken 返回 nil（AuthCompat 里那条 fast-nil 守卫正是为此而设）
+  → 苹果收到无效推送令牌：-800012 "Push token is invalid."
+  → iCloud 判定设备令牌无效：ICLOUD_INVALID_DEVICE_TOKEN
+  → loginDelegates 400 → 设备登记失败
+  → 设备列表不可见 / 查找不可切换 / 家人共享不可用
+```
+
+注意 `_publicAPSToken fast-nil` 在早期日志里就反复出现，当时被当成「避免 30 秒挂起的正常设计」，
+实际上它就是这个问题的源头。
+
+### 能力边界（实测）
+
+| 能力 | 状态 | 依据 |
+|---|---|---|
+| Apple 账户凭据验证 | ✅ | `signin/v2/login` 200 |
+| 账户名字显示 | ✅ | 设置内正常 |
+| App Store 登录 / 下载 / 购买 | ✅ | 用户实测；`amp-account` 付款摘要 200 |
+| **iCloud 设备登记** | ❌ | `loginDelegates` 400 / `ICLOUD_INVALID_DEVICE_TOKEN` |
+| 设备列表 / 查找我的 / 家人共享 | ❌ | 依赖设备登记 |
+| iCloud 云盘 / 备份同步 | ❌ | 同上 |
+
+这正是作者文档里 `ICLOUD_UNSUPPORTED_DEVICE` 写着「原因还没有完全查明」的那一件事。
+
+### 为什么换一台真 Mac、或者用 macOS 虚拟机，都救不了
+
+APNs 令牌是苹果按 **「设备 + 应用证书」** 签发给该设备本身的，服务端会校验其有效性：
+
+* 真 Mac / macOS 虚拟机各有自己的令牌，**无法转让**给 iDroid 里那台虚拟 iPhone；
+* 多一台 Mac 只是让账户的设备列表里多一台 Mac，iDroid 那台仍然登记不上；
+* 因此唯一可能的出路是 **iDroid 自己实现 APNs 桥接**（真实的推送连接 + 对应证书），
+  这是 iDroid 侧的功能开发，不是 iAuth 能补的。
+
+### 给作者的反馈
+
+1. iAuth 文档可以把能力边界写清楚：**覆盖账户与 App Store，不含 iCloud 设备登记**，
+   避免用户以为「登录成功 = iCloud 可用」；
+2. `ICLOUD_INVALID_DEVICE_TOKEN` 与 `-800012 Push token is invalid` 是这条链路的指纹，
+   可以直接写进排错文档；
+3. 若要支持 iCloud，需要 APNs 桥接，可在文档里作为「不支持」明确写出。

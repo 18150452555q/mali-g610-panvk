@@ -327,3 +327,43 @@ macOS 虚拟机里已登录该账号的 `AccountAlternateDSID` **完全一致**�
 * iDroid `0.14.1-81-ga3cceb6e`，Apple 账户已登录；
 * `scripts/iauth-diag.sh` 保留为一键只读诊断；
 * 诊断补丁见 `gsa-response-logging.patch`，原始响应见 `gsa-433-bodies.txt`。
+
+
+---
+
+## 追加（2026-12-31 01:20）：登录成功之后，iCloud 仍然挂不上
+
+账户登录通过、App Store 可用，但设备不出现在其他 iPhone 的设备列表里，家人共享与「查找」均不可用。
+把非 200 的 iCloud 响应正文打出来后，原因确定为 **APNs 推送令牌缺失**：
+
+`setup.icloud.com/setup/prefpane/loginDelegates` → 400 / `reasonCode=3005`
+
+```
+ErrorID        : ICLOUD_INVALID_DEVICE_TOKEN
+Header         : 无法登录 iCloud。
+Body           : 由于验证此 Mac 的身份时出现问题，因此你无法登录 iCloud。
+                 请尝试重新启动 Mac，然后重新登录。
+DialogType     : GenericDialog
+```
+
+`gsas.apple.com/grandslam/GsService2/postdata` → 401
+
+```
+ec = -800012
+em = "Push token is invalid."
+```
+
+即：iDroid 没有真实 APNs 连接 → `_publicAPSToken` 返回 nil（AuthCompat 的 fast-nil 守卫）
+→ 令牌无效 → iCloud 判定 `ICLOUD_INVALID_DEVICE_TOKEN` → 设备登记失败。
+
+### 能力边界
+
+* 可用：账户凭据验证、名字显示、App Store 登录/下载/购买；
+* 不可用：iCloud 设备登记、设备列表、查找我的、家人共享、云盘与备份同步。
+
+### 不是换设备能解决的
+
+APNs 令牌按「设备 + 应用证书」签发并由服务端校验，真 Mac 或 macOS 虚拟机的令牌不能转让给
+iDroid 的虚拟 iPhone。要支持 iCloud，必须由 iDroid 实现 APNs 桥接。
+
+原始日志见 `icloud-aafail-2026-12-31.log`。
