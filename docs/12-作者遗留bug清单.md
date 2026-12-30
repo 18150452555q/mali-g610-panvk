@@ -151,3 +151,86 @@ adb logcat -d | grep 'avc: denied' | grep -i idroid | tail
    现在完全没有上限，跑到 190 个。
 3. `MTLCompilerService` 那个 ioctl 如果要长期用，建议改成读 `/proc/self/maps` 的
    文本内容（`untrusted_app` 是可以直接读的），绕开 `FIOMAPSRANGES`。
+
+
+---
+
+## 🔴 4. iOS 守护进程在 ikernel 里忙循环，把 CPU 吃干净（2026-12-31 实测）
+
+这一条是「设备卡」的真正原因，和 GPU 没有任何关系。结论先说：**GPU 一直是好的，卡在 CPU。**
+
+### 证据一：GPU 从未失败
+
+`gpu-host.log` 全部 1649 条推帧记录里，**丢帧数为 0**：
+
+```
+gpu-host: the display: 57 frames to the app in 1.01 s (57 presents asked, 57 released, 0 dropped, 0 waits for release, 3 held)
+```
+
+`libgpuhost.so` 自身 CPU 占用只有 **7%**。当 CPU 被释放的瞬间，帧率立刻到 **54–57 fps**。
+所以「让 GPU 干活」这个目标其实是达成的。
+
+### 证据二：真正的消耗者是 iOS 守护进程
+
+用 `/proc/<pid>/stat` 的 `utime+stime` 差分实测（2 秒窗口）：
+
+```
+pid=19185  fileproviderd      1992%      ← 相当于 20 个核的 tick
+pid=19281  spaceattributio     458%
+pid=12799  backboardd          189%      ← iOS 合成器
+pid=28115  cfprefsd            166%
+pid=28105  cfprefsd            114%
+pid=12785  SpringBoard          94%
+```
+
+8 核机器上 loadavg 长期 **15–16**，大核锁在最高频 2850 MHz 仍然不够。
+
+### 证据三：忙循环来自 kevent
+
+`ikernel.log` 最近 400 行里 **355 行是 `kev`（89%）**，同一组事件被无限重触发：
+
+```
+kev W kq 3 ident 0x31050fa60 filter -17 flags 0x5 fflags 0x111 udata 0x31050fa60 err/owner 0
+kev W kq 3 ident 0x31050fa60 filter -17 flags 0x7 fflags 0x1   udata 0x31050fa60 err/owner 0
+kev C kq 3 ident 0x2b03      filter -8  flags 0x184 fflags 0x700080e udata 0xa81381d40 err/owner 0
+```
+
+即：内核侧某个 kqueue filter 被「立即返回」而不是按语义挂起，守护进程拿到返回值后
+立刻重试，形成不 sleep 的循环。
+
+### 证据四：杀进程与停用 plist 都无效
+
+* **杀**：45 秒内 `kill -9` 了 20 次（fileproviderd / spaceattributiond / cfprefsd），
+  进程立刻被 launchd 重新拉起，CPU 依然是 1992%，帧率没有改善；
+* **停 plist**：把 `com.apple.FileProvider.plist`、`com.apple.spaceattributiond.plist`
+  改名禁用后重启，进程照样出现 —— 说明 **ikernel 自己硬编码拉起这些守护进程，不走 plist**。
+
+### 影响
+
+* iOS 侧产帧迟到 → `late-frame-guest` 持续增长（718 → 1341 → 1613），拖累显示；
+* `backboardd`（iOS 合成器）被挤到 189%，跨页面滑动时帧率掉到 1–7 fps；
+* swap 被反复换入换出（`pswpin 967 万` / `pswpout 1862 万` / `pgmajfault 1088 万`），
+  `kswapd0` 一度 85% CPU；
+* 连带使 Android 侧 `surfaceflinger` 56%、`composer@2.3-se` 34%。
+
+### 给作者的建议
+
+1. 优先看 **`EVFILT_USER`（filter -17）/ `EVFILT_MACHPORT`（filter -8）的挂起语义**：
+   这类 filter 必须真的阻塞到事件到来，否则任何重试型守护进程都会变成忙循环；
+2. `fileproviderd` 会在启动后立刻枚举 FileProvider 域，如果 `Mobile Documents`
+   或共享目录不可达，容易走重试路径 —— 值得单独加一条「目录不可用时不重试」的路径；
+3. `cfprefsd` 出现两个实例同时各吃 120–170%，也指向 `CFPreferences` 的
+   文件监视（`kFSEventStream` 一类）没被正确挂起；
+4. 建议在 ikernel 里加一个「同一 pid 单位时间 kevent 次数」的告警，
+   这类问题在日志里表现为 `kev` 刷屏，很容易自动化发现。
+
+### 与「换 iOS 15 / 换固件」的关系
+
+这次实测说明：**卡顿不在 GPU、不在 Metal 翻译层、不在渲染分辨率**，
+而在 CPU 侧的 kevent 模拟。因此：
+
+* 换成 iOS 15 固件**不会**改善这条链路（老版本反而可能触发更多不同的守护进程）；
+* 调整渲染缩放 / 换驱动也影响不到它；
+* 唯一有效的是修 ikernel 的 kevent 挂起语义。
+
+（实验期间改动的 plist 已全部恢复，临时脚本已清理，设备回到原状。）
